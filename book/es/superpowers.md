@@ -4,12 +4,12 @@ kind: tool
 checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development, explore-plan-code-commit]
-source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
+source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
 ---
 
 # Superpowers
 
-_Comandos y capacidades de Superpowers [7.0.2](https://github.com/obra/superpowers/releases/tag/v7.0.2) comprobados el 4 de diciembre de 2026._
+_Verificado con la [documentación](https://github.com/obra/superpowers) el 4 de diciembre de 2026._
 
 [Superpowers](https://github.com/obra/superpowers), de Jesse Vincent (obra), implementa el [SDD](spec-driven-development.md) como un conjunto de [skills](skills-as-packaged-workflows.md). Apruebas el diseño antes de que el agente redacte el plan de implementación.
 
@@ -35,7 +35,7 @@ flowchart TB
   approval --> plan["Plan → implementación → comprobaciones"]
 ```
 
-En un proyecto, el builder check detecta preguntas que impedirían planificar la construcción. Normalmente lo hace un subagente con contexto nuevo; sin esa herramienta, lo hace el propio agente. Un cambio pequeño pasa directamente a tu revisión. Una petición trivial y clara puede ejecutarse directamente; un spike desechable acordado y el rechazo explícito de la entrevista también tienen excepciones propias. Consulta [brainstorming](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/SKILL.md).
+En un proyecto, el builder check detecta preguntas que impedirían planificar la construcción. Normalmente lo hace un subagente con contexto nuevo; sin esa herramienta, lo hace el propio agente. Un cambio pequeño pasa directamente a tu revisión. Una petición trivial y clara puede ejecutarse directamente; un spike desechable acordado y el rechazo explícito de la entrevista también tienen excepciones propias. Consulta [brainstorming](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md).
 
 Tras aprobar el diseño, `writing-plans` prepara tareas con acciones y comprobaciones. El aislamiento mediante `using-git-worktrees` pertenece a la preparación de la ejecución. `subagent-driven-development` o `executing-plans` ejecuta el plan; `test-driven-development` fija el ciclo TDD. `requesting-code-review` y `receiving-code-review` ayudan a revisar, y `finishing-a-development-branch` termina la rama verificada mediante merge o PR, según elijas. `verification-before-completion` exige comprobar antes de declarar el éxito.
 

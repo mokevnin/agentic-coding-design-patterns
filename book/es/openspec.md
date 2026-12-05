@@ -4,12 +4,12 @@ kind: tool
 checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development]
-source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
+source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
 ---
 
 # OpenSpec
 
-_Comandos y capacidades de OpenSpec [2.3.0](https://github.com/Fission-AI/OpenSpec/releases/tag/v2.3.0) comprobados el 4 de diciembre de 2026._
+_Verificado con la [documentación](https://openspec.dev/docs/quickstart) el 4 de diciembre de 2026._
 
 [OpenSpec](https://github.com/Fission-AI/OpenSpec), de Fission-AI, organiza el [SDD](spec-driven-development.md) alrededor de un **cambio** con las etapas propose, review, apply y archive. Las especificaciones permanentes describen el sistema, y los deltas registran los cambios propuestos a los requisitos.
 

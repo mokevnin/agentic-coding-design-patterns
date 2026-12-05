@@ -4,12 +4,12 @@ kind: tool
 checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development]
-source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
+source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
 ---
 
 # BMad Method
 
-_Revisión basada en la documentación de [BMad Method 7.2.0](https://github.com/bmad-code-org/BMAD-METHOD/releases/tag/v7.2.0), consultada el 4 de diciembre de 2026._
+_Verificado con la [documentación](https://docs.bmad-method.org/) el 4 de diciembre de 2026._
 
 BMad Method te ayuda a llevar una decisión de producto desde la conversación con el equipo hasta la implementación de una historia de usuario. Acuerdas los requisitos con ayuda del agente que desempeña el papel de product manager. El agente que actúa como product owner divide el trabajo en épicas e historias. En una sesión nueva, basta con indicar el número de historia para que el agente encuentre los criterios de aceptación y las decisiones relacionadas en el repositorio.
 
@@ -23,13 +23,27 @@ En la épica de entrega puedes asignar el identificador `E02-REQ-01` al requisit
 
 ## Implementación en una sesión nueva
 
-Por defecto, BMad guarda el árbol de tickets en `_bmad-output/`. Cada épica tiene su propia especificación y cada historia refinada tiene un archivo Markdown con los requisitos y las comprobaciones. Supón que la comprobación de acceso corresponde a la historia 2.1. En una sesión nueva, puedes pasarle ese número al skill de implementación. [Estructura del árbol de tickets](https://docs.bmad-method.org/reference/ticket-tree/)
+Por defecto, BMad guarda el árbol de tickets en `_bmad-output/`. Cada épica tiene su propia especificación y cada historia refinada tiene un archivo Markdown con los requisitos y las comprobaciones. [Estructura del árbol de tickets](https://docs.bmad-method.org/reference/ticket-tree/)
+
+Supón que la comprobación de acceso corresponde a la historia 2.1. Este es un fragmento de su archivo Markdown. [Plantilla de historias de BMad](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-agent-po/assets/story-template.md)
+
+```markdown
+## Requisitos
+
+- E02-REQ-01. Si el destinatario carece de acceso al informe en el momento del envío, el servicio debe omitir la entrega a ese destinatario.
+
+## Verificación
+
+Ejecuta la programación para un destinatario con acceso y comprueba que recibe el correo con el informe. Revoca el acceso y ejecuta de nuevo la misma programación. Tras las dos ejecuciones, el destinatario debe tener un solo correo con el informe en su bandeja de entrada.
+```
+
+En una sesión nueva, pasa el número de la historia al skill de implementación.
 
 ```text
 /bmad-build 2.1
 ```
 
-El skill lee la historia, la épica a la que pertenece y los documentos vinculados, examina el código y escribe un plan de implementación. Una vez hecho el cambio, ejecuta las comprobaciones, revisa el código y crea un commit local si todo pasa. Antes de aceptar la historia, fíjate en lo que cubre la prueba. En este ejemplo, el servicio debe entregar el primer informe y omitir el siguiente envío al mismo destinatario después de que pierda el acceso. Una prueba con un destinatario que nunca tuvo acceso pasaría por alto un fallo que reutilizara el permiso del primer envío. [Cómo funciona bmad-build](https://docs.bmad-method.org/build/build-a-change/)
+El skill lee la historia, la épica a la que pertenece y los documentos vinculados, examina el código y escribe un plan de implementación. Una vez hecho el cambio, ejecuta las comprobaciones, revisa el código y crea un commit local si todo pasa. Antes de aceptar la historia, fíjate en lo que cubre la prueba. Una prueba con un destinatario que nunca tuvo acceso pasaría por alto un fallo que reutilizara el permiso del primer envío. [Cómo funciona bmad-build](https://docs.bmad-method.org/build/build-a-change/)
 
 ## Cuándo elegirlo
 

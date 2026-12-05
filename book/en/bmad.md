@@ -4,12 +4,12 @@ kind: tool
 checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development]
-source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
+source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
 ---
 
 # BMad Method
 
-_Checked against the documentation for [BMad Method 7.2.0](https://github.com/bmad-code-org/BMAD-METHOD/releases/tag/v7.2.0) on December 4, 2026._
+_Checked against the [documentation](https://docs.bmad-method.org/) on December 4, 2026._
 
 BMad Method helps you carry a product decision from a team discussion into the implementation of a single user story. You agree on requirements with the help of the product manager agent. The product owner agent breaks the work into epics and stories. In a fresh session, you can give the agent a story number and it can find the acceptance criteria and related decisions in the repository.
 
@@ -23,13 +23,27 @@ In the delivery epic, you can give the access requirement the ID `E02-REQ-01`. B
 
 ## Building in a fresh session
 
-By default, BMad keeps its ticket tree under `_bmad-output/`. Each epic has its own spec, and each refined story has a Markdown file with requirements and checks. Suppose the access check is story 2.1. In a fresh session, you can pass it to the build skill by number. [Ticket tree reference](https://docs.bmad-method.org/reference/ticket-tree/)
+By default, BMad keeps its ticket tree under `_bmad-output/`. Each epic has its own spec, and each refined story has a Markdown file with requirements and checks. [Ticket tree reference](https://docs.bmad-method.org/reference/ticket-tree/)
+
+Suppose the access check is story 2.1. Here is an excerpt from its Markdown file. [BMad story template](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-agent-po/assets/story-template.md)
+
+```markdown
+## Requirements
+
+- E02-REQ-01. If the recipient lacks access to the report at delivery time, the service shall skip delivery to that recipient.
+
+## Verification
+
+Run the schedule for a recipient who has access and confirm that the report email arrives. Revoke access and run the same schedule again. After both runs, the recipient's inbox should contain one report email.
+```
+
+In a fresh session, pass the story number to the build skill.
 
 ```text
 /bmad-build 2.1
 ```
 
-The skill reads the story, its parent epic and linked documents, investigates the code and writes a build plan. After making the change, it runs checks, reviews the code and creates a local commit once the checks pass. Before accepting the story, look at what the test actually exercises. In this example, the service should deliver the first report, then skip delivery to the same recipient after access is revoked. A test where the recipient never had access would miss a bug that reused the permission granted on the first run. [How bmad-build works](https://docs.bmad-method.org/build/build-a-change/)
+The skill reads the story, its parent epic and linked documents, investigates the code and writes a build plan. After making the change, it runs checks, reviews the code and creates a local commit once the checks pass. Before accepting the story, look at what the test actually exercises. A test where the recipient never had access would miss a bug that reused the permission granted on the first run. [How bmad-build works](https://docs.bmad-method.org/build/build-a-change/)
 
 ## When to choose it
 

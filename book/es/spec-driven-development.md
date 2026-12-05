@@ -2,7 +2,7 @@
 group: sdd
 status: draft
 related: [big-spec-up-front, explore-plan-code-commit, premature-specification, give-agent-a-way-to-verify, writer-reviewer]
-source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
+source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
 ---
 
 # Desarrollo orientado a especificaciones
@@ -88,7 +88,7 @@ Para un cambio pequeño bastan las [cuatro fases](explore-plan-code-commit.md) o
 - ➕ Los requisitos están disponibles para la siguiente sesión y para otros participantes.
 - ➕ Las divergencias entre la implementación y la intención se pueden comprobar con el documento.
 - ➕ Los errores en los requisitos y en el enfoque pueden aparecer antes de escribir código.
-- ➕ Una especificación al día explica el comportamiento esperado una vez terminado el desarrollo.
+- ➕ Si mantienes una especificación permanente, puedes consultar la regla vigente después del lanzamiento.
 - ➖ Preparar los documentos encarece las tareas cortas.
 - ➖ Los documentos hay que actualizarlos cuando cambian los requisitos.
 - ➖ Demasiado detalle de implementación en la especificación lleva a la [especificación prematura](premature-specification.md).
@@ -121,7 +121,11 @@ Cuando un requisito afecta a varios tickets, conserva su identificador en cada u
 
 #### Flujos ya preparados
 
-Puedes montar el flujo de trabajo a mano o usar un toolkit ya hecho. [OpenSpec](openspec.md) guarda especificaciones permanentes y deltas de cambios. [Superpowers](superpowers.md) enlaza las fases mediante skills y puntos de control obligatorios. [Los skills de Matt Pocock](matt-pocock-skills.md) guardan las especificaciones y los tickets trazadores en el tracker. [BMad Method](bmad.md) ayuda al equipo a convertir requisitos de producto en épicas e historias con criterios de aceptación. Otras herramientas están reunidas en [Enlaces útiles](resources.md) y en la comparativa [spec-compare](https://cameronsjo.github.io/spec-compare/).
+Un mes después del lanzamiento, el equipo decide enviar todos los informes por enlace. ¿Dónde encuentras la regla de entrega vigente y qué tienes que actualizar?
+
+Con [OpenSpec](openspec.md), abre la especificación permanente de entrega, propón un delta e incorpora la regla aprobada a la especificación tras verificar el cambio. Con los [skills de Matt Pocock](matt-pocock-skills.md), busca en el tracker la especificación original y los tickets posteriores sobre la entrega. Un ticket cerrado explica la decisión que se tomó para ese cambio. Recoge la nueva regla y sus criterios de aceptación en un ticket vinculado.
+
+Con [Superpowers](superpowers.md), el diseño y el plan explican cómo llegó el equipo a la implementación. Contrástalos con las pruebas de entrega y acuerda el diseño del cambio. Con [BMad Method](bmad.md), parte del requisito de producto, usa su identificador para localizar las historias afectadas y actualiza sus comprobaciones. [Otras herramientas de SDD](resources.md)
 
 ## Ejemplo
 
@@ -141,7 +145,9 @@ Las **tareas** añaden uno tras otro escenarios verificables: crear una programa
 
 Durante la **implementación** se descubre que la pasarela de correo limita los adjuntos a 10 MB. Registras el límite en la especificación: los informes de hasta 10 MB inclusive se envían como adjuntos y los más grandes, mediante un enlace. Para la nueva forma de entrega añades un requisito y tareas: comprobar el acceso vigente al informe en cada descarga. Revocar el acceso o reenviar el enlace a un usuario sin permiso debe provocar el rechazo de la descarga. El requisito de acceso antes del envío se mantiene en ambas formas de entrega.
 
-En la **aceptación**, vinculas los escenarios con los resultados de las verificaciones: el cumplimiento del plazo de envío en la zona horaria elegida con una ejecución del planificador, el umbral de tamaño con tests de informes de 10 y 11 MB, la revocación de acceso con el rechazo del envío y de la descarga, el reenvío del enlace a un usuario sin permiso con el rechazo de la descarga, y la notificación de fallo con un test de error de generación. El registro muestra verificaciones correctas de estos casos y de la desactivación de las programaciones al eliminar el informe. La entrega mediante la pasarela de correo real todavía no se ha comprobado: el agente marca ese escenario como no verificado y realizas una ejecución de extremo a extremo antes de aceptar la exportación.
+En la **aceptación**, el agente muestra dos pruebas que pasan. Un informe de 10 MB se envía como adjunto y uno de 11 MB, por enlace. Te das cuenta de que ambas pasarían también con un umbral incorrecto de 10,5 MB. Precisas en la especificación el límite de la pasarela en bytes y pruebas dos tamaños consecutivos. El archivo de 10 000 000 bytes debe enviarse como adjunto y el de 10 000 001 bytes, por enlace.
+
+En el registro de las pruebas contrastas la hora de envío con la programación en la zona horaria elegida. Al revocar el acceso, el servicio omite el envío y deniega la descarga. Un usuario sin permiso tampoco puede abrir un enlace reenviado. Otras pruebas confirman que un fallo al generar el informe activa una notificación y que al eliminar el informe se desactiva su programación. Antes de aceptar el cambio, compruebas la entrega de extremo a extremo con la pasarela de correo real.
 
 ## Antipatrones y errores comunes
 

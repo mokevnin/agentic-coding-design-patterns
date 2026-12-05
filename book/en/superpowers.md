@@ -4,12 +4,12 @@ kind: tool
 checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development, explore-plan-code-commit]
-source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
+source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
 ---
 
 # Superpowers
 
-_Commands and capabilities of Superpowers [7.0.2](https://github.com/obra/superpowers/releases/tag/v7.0.2) checked on December 4, 2026._
+_Checked against the [documentation](https://github.com/obra/superpowers) on December 4, 2026._
 
 [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent (obra) implements [SDD](spec-driven-development.md) as a set of [skills](skills-as-packaged-workflows.md). You approve the design before the agent writes the implementation plan.
 
@@ -35,7 +35,7 @@ flowchart TB
   approval --> plan["Plan → implementation → checks"]
 ```
 
-For a project, the builder check finds questions that would prevent a builder from planning. A fresh subagent normally performs it; without that tool the agent checks it itself. A small change goes straight to your review. A clear trivial request can be handled directly; an agreed throwaway spike and an explicit opt-out from interviewing also have separate exceptions. See [brainstorming](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/SKILL.md).
+For a project, the builder check finds questions that would prevent a builder from planning. A fresh subagent normally performs it; without that tool the agent checks it itself. A small change goes straight to your review. A clear trivial request can be handled directly; an agreed throwaway spike and an explicit opt-out from interviewing also have separate exceptions. See [brainstorming](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md).
 
 After design approval, `writing-plans` prepares tasks with actions and checks. Isolation through `using-git-worktrees` belongs to execution preparation. `subagent-driven-development` or `executing-plans` executes the plan; `test-driven-development` sets the TDD cycle. `requesting-code-review` and `receiving-code-review` support review, and `finishing-a-development-branch` completes a verified branch through your choice of merge or PR. `verification-before-completion` requires checks before declaring success.
 

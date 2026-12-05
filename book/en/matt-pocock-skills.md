@@ -4,12 +4,12 @@ kind: tool
 checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development, explore-plan-code-commit]
-source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
+source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
 ---
 
 # Matt Pocock's Skills
 
-_Commands and capabilities of mattpocock/skills ([72188b2](https://github.com/mattpocock/skills/tree/72188b29f453b07d5759c56e303e1542cb1cea92)) checked on December 4, 2026._
+_Checked against the [documentation](https://github.com/mattpocock/skills) on December 4, 2026._
 
 [Matt Pocock's skill pack](https://github.com/mattpocock/skills) implements [spec-driven development](spec-driven-development.md) as a set of [procedures for a coding agent](skills-as-packaged-workflows.md). The specification and its linked tickets go into the **issue tracker**, where the team carries on with its usual work.
 
@@ -50,13 +50,13 @@ Additional skills support other stages of the work.
 - `/wayfinder` builds a map of investigation questions for a large idea.
 - `/triage` takes incoming issues to a brief and a ready status.
 - `/prototype` tests a design question. For logic it creates a standalone HTML file with controllable scenarios; for UI, several switchable variants. The prototype is kept in a separate branch linked from the task.
-- For a whole specification, `/implement-spec` assigns each unblocked ticket to an agent in its own worktree. The changes come together on an integration branch, where the skill runs a review against the full specification. [Implementation workflow](https://github.com/mattpocock/skills/blob/72188b29f453b07d5759c56e303e1542cb1cea92/skills/engineering/implement-spec/SKILL.md)
+- For a whole specification, `/implement-spec` assigns each unblocked ticket to an agent in its own worktree. The changes come together on an integration branch, where the skill runs a review against the full specification. [Implementation workflow](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md)
 - `/retro` examines a session and proposes workflow improvements.
 - `/handoff` passes the state of the work to the next session.
 - `/diagnosing-bugs` organizes [hypothesis-driven debugging](hypothesis-driven-debugging.md).
 - `/to-questionnaire` prepares a questionnaire for the person who has the missing information.
 - `/wizard` creates an interactive script for manual setup or migration steps.
-- `/writing-for-agents` helps write instructions and documents for an agent. It is the new name of the expanded `writing-great-skills`.
+- `/writing-for-agents` helps write instructions and documents for an agent.
 
 ## Artifacts
 

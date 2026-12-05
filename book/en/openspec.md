@@ -4,12 +4,12 @@ kind: tool
 checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development]
-source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
+source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
 ---
 
 # OpenSpec
 
-_Commands and capabilities of OpenSpec [2.3.0](https://github.com/Fission-AI/OpenSpec/releases/tag/v2.3.0) checked on December 4, 2026._
+_Checked against the [documentation](https://openspec.dev/docs/quickstart) on December 4, 2026._
 
 [OpenSpec](https://github.com/Fission-AI/OpenSpec) by Fission-AI organizes [SDD](spec-driven-development.md) around a **change** with propose, review, apply and archive stages. Standing specifications describe the system, and deltas record proposed changes to the requirements.
 
@@ -19,7 +19,7 @@ OpenSpec supports various coding agents and assistants, including Claude Code, C
 
 OpenSpec keeps requirements across tasks. You discuss a specific change, review the proposal, then move to implementation. Setup is covered in the [official guide](https://openspec.dev/docs/installation).
 
-Describe the change to `/openspec` and it will select the appropriate skill. In a fresh session you can also ask it what remains to be done. If a required skill is missing, the agent tells you which one to add. You can still invoke each workflow skill directly.
+Describe the change to `/openspec` and it will select the appropriate skill. In a fresh session you can also ask it what remains to be done. If a required skill is missing, the agent tells you which one to add. You can invoke each workflow skill directly.
 
 The `/openspec-explore` skill helps investigate the code and compare approaches. Once the task is clear, `/openspec-propose` prepares a package: the reason for the change, requirement deltas, the technical approach and tasks. You check that it describes the intended behavior, including errors and boundary cases.
 

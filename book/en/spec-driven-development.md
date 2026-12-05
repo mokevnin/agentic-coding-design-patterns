@@ -2,7 +2,7 @@
 group: sdd
 status: draft
 related: [big-spec-up-front, explore-plan-code-commit, premature-specification, give-agent-a-way-to-verify, writer-reviewer]
-source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
+source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
 ---
 
 # Spec-Driven Development
@@ -88,7 +88,7 @@ For a small edit, [four phases](explore-plan-code-commit.md) or a direct request
 - ➕ Requirements are available to the next session and to other participants.
 - ➕ Divergence between the implementation and the intent can be checked against the document.
 - ➕ Mistakes in requirements and approach can surface before any code is written.
-- ➕ An up-to-date specification explains the expected behavior after development is finished.
+- ➕ If you maintain a standing specification, you can look up the rule in force after release.
 - ➖ Preparing documents raises the cost of short tasks.
 - ➖ The documents have to be updated when requirements change.
 - ➖ Too much implementation detail in the specification leads to [premature specification](premature-specification.md).
@@ -121,7 +121,11 @@ When a requirement spans several tickets, carry its identifier into each one. Du
 
 #### Ready-made workflows
 
-You can assemble the workflow by hand or use a ready-made toolkit. [OpenSpec](openspec.md) keeps standing specifications and change deltas. [Superpowers](superpowers.md) links the phases through skills and mandatory checkpoints. [Matt Pocock's skills](matt-pocock-skills.md) keep specifications and tracer-bullet tickets in the issue tracker. [BMad Method](bmad.md) helps a team turn product requirements into epics and stories with acceptance criteria. Other tools are collected in [Useful Links](resources.md) and in the [spec-compare](https://cameronsjo.github.io/spec-compare/) comparison.
+A month after release, the team decides to deliver every report by link. Where do you find the delivery rule in force today, and what do you update?
+
+With [OpenSpec](openspec.md), open the standing delivery spec, propose a delta and merge the approved rule into the spec after verification. With [Matt Pocock's skills](matt-pocock-skills.md), look up the original spec and any later delivery tickets in the tracker. A closed ticket explains the decision made for that change. Record the new rule and its acceptance criteria in a linked ticket.
+
+With [Superpowers](superpowers.md), the design and plan explain how the team arrived at the implementation. Check them against the delivery tests and agree on a design for the change. With [BMad Method](bmad.md), start with the product requirement, use its identifier to find the affected stories and update their checks. [Other SDD tools](resources.md)
 
 ## Example
 
@@ -141,7 +145,9 @@ The **tasks** add verifiable scenarios one after another: creating a schedule, s
 
 During **implementation** it turns out the mail gateway limits attachments to 10 MB. You record the boundary in the specification: reports up to and including 10 MB are sent as attachments; larger reports are sent as links. For the new delivery method, you add a requirement and tasks to check current access to the report on every download. Revoked access or forwarding the link to a user without permission must result in denial. The access requirement before sending applies to both delivery methods.
 
-At **acceptance**, you match scenarios to verification results: meeting the delivery deadline in the chosen time zone to a scheduler run, the size threshold to tests with 10 and 11 MB reports, revoked access to denied sending and downloads, a link forwarded to an unauthorized user to a denied download, and failure notifications to a report-generation failure test. The log shows successful checks for these cases and for disabling schedules after a report is deleted. Delivery through the real mail gateway has not yet been checked: the agent marks this scenario as unverified, and you complete an end-to-end run before accepting the export feature.
+At **acceptance**, the agent shows two passing tests. A 10 MB report goes out as an attachment and an 11 MB report as a link. You notice that both would also pass with an incorrect cutoff of 10.5 MB. You record the gateway limit in bytes in the spec and test two adjacent sizes. A 10,000,000-byte file must go out as an attachment and a 10,000,001-byte file as a link.
+
+Using the verification log, you check the delivery time against the schedule in the chosen time zone. Once access is revoked, the service skips delivery and denies downloads. A forwarded link also denies access to a user without permission. Separate tests confirm that report generation failures trigger a notification and deleting a report disables its schedule. Before acceptance, you run an end-to-end delivery through the real mail gateway.
 
 ## Anti-patterns and common mistakes
 
