@@ -2,14 +2,13 @@
 group: sdd
 kind: tool
 checked_on: 2026-12-04
+checked_against: https://openspec.dev/docs/quickstart
 status: draft
 related: [spec-driven-development]
-source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # OpenSpec
-
-_Checked against the [documentation](https://openspec.dev/docs/quickstart) on December 4, 2026._
 
 [OpenSpec](https://github.com/Fission-AI/OpenSpec) by Fission-AI organizes [SDD](spec-driven-development.md) around a **change** with propose, review, apply and archive stages. Standing specifications describe the system, and deltas record proposed changes to the requirements.
 

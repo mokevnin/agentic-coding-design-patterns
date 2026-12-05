@@ -1,5 +1,5 @@
 ---
-source_rev: fe1545346b85ac54e99ec5bf9ffc44f2d7287100
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Frases para AGENTS.md
@@ -63,9 +63,9 @@ La regla permite al agente proponer una mejora estructural y explicar su utilida
 
 _Prefiere consultar las fuentes antes que recurrir al conocimiento aprendido por el modelo._
 
-Es la formulación literal de la [skill de Cloudflare Agents SDK](https://github.com/cloudflare/skills/blob/6eb6c781aa9b6438e0c7307bd102788a75fe1a6d/skills/agents-sdk/SKILL.md#L8). El agente puede recordar un método del SDK que ya cambió de nombre o un límite del servicio que ha cambiado. La regla lo lleva a abrir la documentación o el código fuente antes de elegir una API o citar límites.
+Es la formulación literal de la [skill de Cloudflare Agents SDK](https://github.com/cloudflare/skills/blob/main/skills/agents-sdk/SKILL.md). El agente puede recordar un método del SDK que ya cambió de nombre o un límite del servicio que ha cambiado. La regla lo lleva a abrir la documentación o el código fuente antes de elegir una API o citar límites.
 
-Comprueba la versión que usa el proyecto. La [skill general de Cloudflare](https://github.com/cloudflare/skills/blob/6eb6c781aa9b6438e0c7307bd102788a75fe1a6d/skills/cloudflare/SKILL.md#L157) menciona expresamente las versiones fijadas de los paquetes, los tipos instalados y el esquema de configuración. Si el proyecto usa la versión mayor anterior de una biblioteca, un ejemplo de la documentación más reciente puede no servirle.
+Comprueba la versión que usa el proyecto. La [skill general de Cloudflare](https://github.com/cloudflare/skills/blob/main/skills/cloudflare/SKILL.md) menciona expresamente las versiones fijadas de los paquetes, los tipos instalados y el esquema de configuración. Si el proyecto usa la versión mayor anterior de una biblioteca, un ejemplo de la documentación más reciente puede no servirle.
 
 Para tu proyecto, indica dónde encontrar la fuente primaria: documentación interna, el repositorio de la dependencia o una referencia oficial. Si la fuente no está disponible, el agente debe comunicar qué no pudo verificar. La regla ayuda al trabajar con API que cambian; no exige buscar en internet la confirmación de cada operación sencilla.
 
@@ -73,13 +73,13 @@ Para tu proyecto, indica dónde encontrar la fuente primaria: documentación int
 
 _Mantén los cambios dentro del alcance de la tarea._
 
-Es una adaptación de los [principios de trabajo de la skill de Cloudflare](https://github.com/cloudflare/skills/blob/6eb6c781aa9b6438e0c7307bd102788a75fe1a6d/skills/cloudflare/SKILL.md#L161). La regla conserva los cambios de implementación, llamadas, tests y documentación necesarios para la tarea y limita la limpieza de paso. [Refactorización](refactoring.md) explica cómo elegir el alcance de un cambio estructural.
+Es una adaptación de los [principios de trabajo de la skill de Cloudflare](https://github.com/cloudflare/skills/blob/main/skills/cloudflare/SKILL.md). La regla conserva los cambios de implementación, llamadas, tests y documentación necesarios para la tarea y limita la limpieza de paso. [Refactorización](refactoring.md) explica cómo elegir el alcance de un cambio estructural.
 
 ## Make behavior-changing assumptions explicit
 
 _Explicita los supuestos que cambian el comportamiento de la solución._
 
-Es una adaptación de una regla del [AGENTS.md de RustFS](https://github.com/rustfs/rustfs/blob/7b010ddd70903028dc5d5d1f00d2356472132403/AGENTS.md#L30), que exige declarar los supuestos que afecten al comportamiento o a la verificación. Si un requisito no define el huso horario del informe, el agente puede elegir UTC sin decirlo. El código y las pruebas serán coherentes entre sí, pero los usuarios recibirán un informe de otro día. La regla exige nombrar esa elección y sus consecuencias para que puedas revisarlas antes de la implementación.
+Es una adaptación de una regla del [AGENTS.md de RustFS](https://github.com/rustfs/rustfs/blob/main/AGENTS.md), que exige declarar los supuestos que afecten al comportamiento o a la verificación. Si un requisito no define el huso horario del informe, el agente puede elegir UTC sin decirlo. El código y las pruebas serán coherentes entre sí, pero los usuarios recibirán un informe de otro día. La regla exige nombrar esa elección y sus consecuencias para que puedas revisarlas antes de la implementación.
 
 No todas las decisiones requieren una pregunta. El agente primero busca la respuesta en los requisitos y el código del proyecto; si no la encuentra y equivocarse cambiaría sustancialmente el resultado, hace una pregunta concreta. Elegir el nombre de una variable local rara vez necesita discusión; los límites del día de un informe o el comportamiento ante solicitudes repetidas, sí.
 
@@ -87,7 +87,7 @@ No todas las decisiones requieren una pregunta. El agente primero busca la respu
 
 _Comunica qué verificaste y qué no pudiste verificar._
 
-Es una adaptación de la prohibición del [AGENTS.md de TransformerLens](https://github.com/TransformerLensOrg/TransformerLens/blob/6bea1fa7cfcbf9064aa8ac99bbd5fb1e4a6c2240/AGENTS.md#L160) de afirmar que las pruebas pasaron sin ejecutarlas. Decir «todo funciona» no aclara si el agente abrió la aplicación o solo leyó el código. La regla exige un informe con los límites de la verificación: por ejemplo, las pruebas de cálculo pasaron, pero no se comprobó el envío de correo mediante el servicio real porque el entorno no tiene acceso a él.
+Es una adaptación de la prohibición del [AGENTS.md de TransformerLens](https://github.com/TransformerLensOrg/TransformerLens/blob/main/AGENTS.md) de afirmar que las pruebas pasaron sin ejecutarlas. Decir «todo funciona» no aclara si el agente abrió la aplicación o solo leyó el código. La regla exige un informe con los límites de la verificación: por ejemplo, las pruebas de cálculo pasaron, pero no se comprobó el envío de correo mediante el servicio real porque el entorno no tiene acceso a él.
 
 La verificación debe corresponder al cambio. Para una edición de texto suelen bastar los linters y la compilación; cambiar un formulario requiere comprobar el escenario afectado. Si una comprobación falla o no puede ejecutarse, el agente indica la causa y lo que sigue sin verificar. Esto complementa [dar al agente una forma de verificar](give-agent-a-way-to-verify.md): puedes ver las pruebas en las que se basa la conclusión de que el trabajo está listo.
 

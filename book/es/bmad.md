@@ -2,14 +2,13 @@
 group: sdd
 kind: tool
 checked_on: 2026-12-04
+checked_against: https://docs.bmad-method.org/
 status: draft
 related: [spec-driven-development]
-source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # BMad Method
-
-_Verificado con la [documentación](https://docs.bmad-method.org/) el 4 de diciembre de 2026._
 
 BMad Method te ayuda a llevar una decisión de producto desde la conversación con el equipo hasta la implementación de una historia de usuario. Acuerdas los requisitos con ayuda del agente que desempeña el papel de product manager. El agente que actúa como product owner divide el trabajo en épicas e historias. En una sesión nueva, basta con indicar el número de historia para que el agente encuentre los criterios de aceptación y las decisiones relacionadas en el repositorio.
 

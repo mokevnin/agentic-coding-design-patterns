@@ -94,7 +94,7 @@ flowchart TB
 
 ### Claude Code
 
-Сверено с Claude Code 2.1.316 на 2026-10-31.
+Сверено с Claude Code на 2026-10-31.
 
 #### Загрузка AGENTS.md
 
@@ -108,7 +108,7 @@ Claude Code поддерживает нативную загрузку _AGENTS.m
 
 ### Codex
 
-Сверено с Codex CLI 0.166.0 на 2026-10-31.
+Сверено с Codex CLI на 2026-10-31.
 
 #### Загрузка AGENTS.md
 

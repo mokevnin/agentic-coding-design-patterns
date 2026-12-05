@@ -101,7 +101,7 @@ flowchart LR
 
 ### Claude Code
 
-Сверено с Claude Code 2.1.330 и [документацией эвалов плагинов](https://code.claude.com/docs/en/plugin-evals) на 2026-11-21.
+Сверено с Claude Code и [документацией эвалов плагинов](https://code.claude.com/docs/en/plugin-evals) на 2026-11-21.
 
 #### Вклад скилла: `claude plugin eval`
 

@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, agent-workflow-evals, hypothesis-driven-debugging, isolated-parallel-work]
-source_rev: 69c3b83798fe8e07ccb9fdac82f17f380d4ab751
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Measured Optimization
@@ -154,7 +154,7 @@ The second attempt preserves the exact order of tied scores and selects the requ
 ## Known uses
 
 - **Google's [ADK optimization case study](https://developers.googleblog.com/optimizing-a-200000-line-python-codebase-overnight-with-gemini-4-argon/)** describes six agent proposals, of which two were accepted. An independent benchmark found no end-to-end gain from one rewrite; reviewers rejected fragile solutions. Internal tests required a compatibility fix to the import optimization before acceptance. This is one project's experience.
-- **Andrej Karpathy's autoresearch** specifies a [fixed evaluation, editable file, and experiment log](https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md). The original experiment concerns model training and continues until manually stopped. Here, the mechanism is adapted to program optimization with an explicit total budget.
+- **Andrej Karpathy's autoresearch** specifies a [fixed evaluation, editable file, and experiment log](https://github.com/karpathy/autoresearch/blob/master/program.md). The original experiment concerns model training and continues until manually stopped. Here, the mechanism is adapted to program optimization with an explicit total budget.
 
 ## Related patterns
 

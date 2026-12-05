@@ -1,5 +1,5 @@
 ---
-source_rev: fe1545346b85ac54e99ec5bf9ffc44f2d7287100
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Phrases for AGENTS.md
@@ -51,25 +51,25 @@ The rule permits the agent to propose a structural improvement and explain its b
 
 ## Prefer retrieval over pre-training
 
-This is the exact wording from the [Cloudflare Agents SDK skill](https://github.com/cloudflare/skills/blob/6eb6c781aa9b6438e0c7307bd102788a75fe1a6d/skills/agents-sdk/SKILL.md#L8). The agent may remember an SDK method that has since been renamed or a service limit that has changed. The rule prompts it to open documentation or source code before choosing an API or citing limits.
+This is the exact wording from the [Cloudflare Agents SDK skill](https://github.com/cloudflare/skills/blob/main/skills/agents-sdk/SKILL.md). The agent may remember an SDK method that has since been renamed or a service limit that has changed. The rule prompts it to open documentation or source code before choosing an API or citing limits.
 
-Check the version the project actually uses. The [general Cloudflare skill](https://github.com/cloudflare/skills/blob/6eb6c781aa9b6438e0c7307bd102788a75fe1a6d/skills/cloudflare/SKILL.md#L157) explicitly mentions pinned package versions, installed types, and the configuration schema. If the project uses the previous major version of a library, an example from the latest documentation may not apply.
+Check the version the project actually uses. The [general Cloudflare skill](https://github.com/cloudflare/skills/blob/main/skills/cloudflare/SKILL.md) explicitly mentions pinned package versions, installed types, and the configuration schema. If the project uses the previous major version of a library, an example from the latest documentation may not apply.
 
 For your project, specify where to find the primary source: internal documentation, the dependency's repository, or an official reference. If the source is unavailable, the agent should say what it could not verify. The rule helps with changing APIs; it does not require a web search for every simple operation.
 
 ## Keep changes focused on the requested task
 
-This adapts the [Cloudflare skill's working principles](https://github.com/cloudflare/skills/blob/6eb6c781aa9b6438e0c7307bd102788a75fe1a6d/skills/cloudflare/SKILL.md#L161). The rule retains implementation, caller, test, and documentation changes needed for the task while limiting incidental cleanup. [Refactoring](refactoring.md) covers choosing the scope of a structural change.
+This adapts the [Cloudflare skill's working principles](https://github.com/cloudflare/skills/blob/main/skills/cloudflare/SKILL.md). The rule retains implementation, caller, test, and documentation changes needed for the task while limiting incidental cleanup. [Refactoring](refactoring.md) covers choosing the scope of a structural change.
 
 ## Make behavior-changing assumptions explicit
 
-This adapts a rule in the [RustFS project's AGENTS.md](https://github.com/rustfs/rustfs/blob/7b010ddd70903028dc5d5d1f00d2356472132403/AGENTS.md#L30) that requires stating assumptions affecting behavior or verification. If a requirement does not specify the report's time zone, the agent may silently choose UTC. The code and tests will agree, but users will get a report for a different day. The rule requires naming that choice and its consequences so you can review them before implementation.
+This adapts a rule in the [RustFS project's AGENTS.md](https://github.com/rustfs/rustfs/blob/main/AGENTS.md) that requires stating assumptions affecting behavior or verification. If a requirement does not specify the report's time zone, the agent may silently choose UTC. The code and tests will agree, but users will get a report for a different day. The rule requires naming that choice and its consequences so you can review them before implementation.
 
 Not every decision needs a question. The agent first looks for an answer in the requirements and project code; if none exists and a mistaken choice would materially change the result, it asks a specific question. Choosing a local variable name rarely needs discussion; reporting-day boundaries or repeated-request behavior do.
 
 ## Report what you verified and what you could not verify
 
-This adapts a prohibition in the [TransformerLens project's AGENTS.md](https://github.com/TransformerLensOrg/TransformerLens/blob/6bea1fa7cfcbf9064aa8ac99bbd5fb1e4a6c2240/AGENTS.md#L160) against claiming tests passed without running them. Saying "everything works" does not tell you whether the agent launched the application or only read the code. The rule requires a report with clear verification limits: for example, calculation tests passed, but sending email through the real service was not checked because the environment has no access to it.
+This adapts a prohibition in the [TransformerLens project's AGENTS.md](https://github.com/TransformerLensOrg/TransformerLens/blob/main/AGENTS.md) against claiming tests passed without running them. Saying "everything works" does not tell you whether the agent launched the application or only read the code. The rule requires a report with clear verification limits: for example, calculation tests passed, but sending email through the real service was not checked because the environment has no access to it.
 
 Verification should match the change. Linters and a build are usually enough for a text edit, while a form change needs the affected scenario checked. If a check fails or cannot run, the agent names the cause and the remaining gap. This complements [giving the agent a way to verify](give-agent-a-way-to-verify.md): you can see the evidence behind the conclusion that the work is ready.
 

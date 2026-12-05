@@ -2,7 +2,7 @@
 group: context
 status: draft
 related: [context-engineering, domain-context-file, bloated-agents-md, private-agent-memory, scheduled-maintenance]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Project Memory
@@ -94,7 +94,7 @@ If a rule is not followed, distinguish file presence, loading and the agent's ac
 
 ### Claude Code
 
-Checked against Claude Code 2.1.316 on 2026-10-31.
+Checked against Claude Code on 2026-10-31.
 
 #### Loading AGENTS.md
 
@@ -108,7 +108,7 @@ Claude Code supports native _AGENTS.md_ loading. In a new session, `/context` le
 
 ### Codex
 
-Checked against Codex CLI 0.166.0 on 2026-10-31.
+Checked against Codex CLI on 2026-10-31.
 
 #### Loading AGENTS.md
 

@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [refactoring, agents-md-memory, domain-context-file, bloated-agents-md, private-agent-memory, skills-as-packaged-workflows, writer-reviewer, executable-guardrails, design-it-twice, give-agent-a-way-to-verify, tracer-bullet-tickets]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Scheduled Maintenance
@@ -216,7 +216,7 @@ Clean up your memory for this project
 
 ### Claude Code
 
-This block was checked against Claude Code 2.1.330 and the [command reference](https://code.claude.com/docs/en/commands) on 2026-11-21. Installation and memory upkeep run locally. `/schedule` starts cloud tasks; review also has a cloud mode, `/code-review ultra`.
+This block was checked against Claude Code and the [command reference](https://code.claude.com/docs/en/commands) on 2026-11-21. Installation and memory upkeep run locally. `/schedule` starts cloud tasks; review also has a cloud mode, `/code-review ultra`.
 
 #### Schedule: `/schedule`
 
@@ -334,7 +334,7 @@ Run it monthly, and whenever `/run` reports that the skill is stale.
 
 ### Codex
 
-This block was checked against Codex CLI 0.171.0 and documentation on learn.chatgpt.com on 2026-11-21.
+This block was checked against Codex CLI and documentation on learn.chatgpt.com on 2026-11-21.
 
 #### Schedule: Scheduled tasks and `codex-action`
 

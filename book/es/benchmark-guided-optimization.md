@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, agent-workflow-evals, hypothesis-driven-debugging, isolated-parallel-work]
-source_rev: 69c3b83798fe8e07ccb9fdac82f17f380d4ab751
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Optimización medida
@@ -154,7 +154,7 @@ El segundo intento conserva el orden exacto entre puntuaciones iguales y selecci
 ## Usos conocidos
 
 - **Google**, en su [caso de optimización de ADK](https://developers.googleblog.com/optimizing-a-200000-line-python-codebase-overnight-with-gemini-4-argon/), describe seis propuestas del agente, de las que se aceptaron dos. Un benchmark independiente no encontró mejora de extremo a extremo en una reescritura; los revisores rechazaron soluciones frágiles. Los tests internos exigieron corregir la compatibilidad de la optimización de imports antes de aceptarla. Es la experiencia de un proyecto.
-- **autoresearch de Andrej Karpathy** define una [evaluación fija, un archivo modificable y un registro de experimentos](https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md). El experimento original trata del entrenamiento de modelos y continúa hasta que alguien lo detiene. Aquí se adapta el mecanismo a la optimización de programas con un presupuesto total explícito.
+- **autoresearch de Andrej Karpathy** define una [evaluación fija, un archivo modificable y un registro de experimentos](https://github.com/karpathy/autoresearch/blob/master/program.md). El experimento original trata del entrenamiento de modelos y continúa hasta que alguien lo detiene. Aquí se adapta el mecanismo a la optimización de programas con un presupuesto total explícito.
 
 ## Patrones relacionados
 

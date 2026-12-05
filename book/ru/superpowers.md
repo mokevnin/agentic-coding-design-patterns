@@ -2,14 +2,13 @@
 group: sdd
 kind: tool
 checked_on: 2026-12-04
+checked_against: https://github.com/obra/superpowers
 status: draft
 related: [spec-driven-development, explore-plan-code-commit]
 source_rev:
 ---
 
 # Superpowers
-
-_Сверено с [документацией](https://github.com/obra/superpowers) 4 декабря 2026 года._
 
 [Superpowers](https://github.com/obra/superpowers) Джесси Винсента (obra) реализует [SDD](spec-driven-development.md) набором [скиллов](skills-as-packaged-workflows.md). Вы согласуете дизайн до того, как агент составит план реализации.
 

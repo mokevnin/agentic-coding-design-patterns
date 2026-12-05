@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, executable-guardrails, agents-md-memory, writer-reviewer, bloated-agents-md]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Puertas de calidad
@@ -111,7 +111,7 @@ Convierte este comentario en una comprobación para que la CI lo detecte sola
 
 ### Claude Code
 
-Comprobado con Claude Code 2.1.330 y la [documentación de hooks](https://code.claude.com/docs/en/hooks) el 2026-11-21.
+Comprobado con Claude Code y la [documentación de hooks](https://code.claude.com/docs/en/hooks) el 2026-11-21.
 
 #### Una comprobación antes de terminar la respuesta
 
@@ -125,7 +125,7 @@ Crea un hook para todo el equipo: antes de terminar la respuesta ejecuta las com
 
 ### Codex
 
-Comprobado con Codex CLI 0.171.0 y la [documentación de hooks](https://learn.chatgpt.com/docs/hooks) el 2026-11-21.
+Comprobado con Codex CLI y la [documentación de hooks](https://learn.chatgpt.com/docs/hooks) el 2026-11-21.
 
 #### Una comprobación antes de terminar la respuesta
 

@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [tdd-with-agent, quality-gates, writer-reviewer, reflection, explore-plan-code-commit, premature-success, one-shotting]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Bucle de retroalimentación
@@ -118,7 +118,7 @@ Apruebas un plan con el p95 de referencia, la tasa de errores aceptable y una ve
 
 ### Claude Code
 
-Comprobado con Claude Code 2.1.330 y la [documentación de skills](https://code.claude.com/docs/en/skills) el 2026-11-21.
+Comprobado con Claude Code y la [documentación de skills](https://code.claude.com/docs/en/skills) el 2026-11-21.
 
 #### Comprobar la aplicación: `/verify`
 

@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [one-feature-at-a-time, writer-reviewer, give-agent-a-way-to-verify]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Isolated Parallel Work
@@ -136,7 +136,7 @@ For example, one branch adds a request timeout and another limits retries. Choos
 
 ### Claude Code
 
-Checked against Claude Code 2.1.330 and the [command reference](https://code.claude.com/docs/en/commands) on 2026-11-21.
+Checked against Claude Code and the [command reference](https://code.claude.com/docs/en/commands) on 2026-11-21.
 
 #### A parallel change: `/batch`
 

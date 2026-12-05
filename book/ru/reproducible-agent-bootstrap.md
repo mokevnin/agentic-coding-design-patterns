@@ -120,7 +120,7 @@ setup:
 
 ```console
 $ make setup
-runtime: node 24.8.0 ✓
+runtime: node ✓
 dependencies: lockfile unchanged ✓
 database: agent_auth_42 ready ✓
 smoke: create and read note ✓

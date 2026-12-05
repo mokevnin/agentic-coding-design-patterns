@@ -2,14 +2,13 @@
 group: sdd
 kind: tool
 checked_on: 2026-12-04
+checked_against: https://github.com/mattpocock/skills
 status: draft
 related: [spec-driven-development, explore-plan-code-commit]
-source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Skills de Matt Pocock
-
-_Verificado con la [documentación](https://github.com/mattpocock/skills) el 4 de diciembre de 2026._
 
 [El pack de skills de Matt Pocock](https://github.com/mattpocock/skills) implementa el [desarrollo orientado a especificaciones](spec-driven-development.md) mediante un conjunto de [procedimientos para el agente de código](skills-as-packaged-workflows.md). La especificación y los tickets vinculados van al **tracker**, donde el equipo sigue con su trabajo habitual.
 

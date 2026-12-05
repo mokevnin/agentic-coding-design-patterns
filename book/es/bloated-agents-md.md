@@ -2,7 +2,7 @@
 kind: anti-pattern
 status: draft
 related: [agents-md-memory, skills-as-packaged-workflows, context-engineering, scheduled-maintenance]
-source_rev: 8b49e83488f16f3ca7d9690fd31bb9be3ef9720b
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Memoria hinchada
@@ -52,7 +52,7 @@ Revisa la memoria con la regla del [patrón del mismo nombre](agents-md-memory.m
 > En AGENTS.md se han acumulado 420 líneas. La mayor parte la ocupan un panorama de la arquitectura, la lista de paquetes y reglas del linter copiadas. Entre ellas, en la línea 287, está la prohibición de tocar el código legacy que el agente incumplió ayer.
 
 ```mermaid
-%% TODO: etiquetas en inglés — sankey-beta (mermaid 12.0.0) no admite caracteres no ASCII
+%% TODO: etiquetas en inglés — sankey-beta (mermaid) no admite caracteres no ASCII
 %% en los nombres de nodo. Volver al español cuando se corrija.
 sankey-beta
 

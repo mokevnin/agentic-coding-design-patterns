@@ -2,7 +2,7 @@
 kind: anti-pattern
 status: draft
 related: [agents-md-memory, skills-as-packaged-workflows, context-engineering, scheduled-maintenance]
-source_rev: 8b49e83488f16f3ca7d9690fd31bb9be3ef9720b
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Bloated Memory
@@ -52,7 +52,7 @@ Review the memory using the rule from [the pattern of the same name](agents-md-m
 > AGENTS.md has accumulated 420 lines. Most of it is an architecture overview, a list of packages, and copied linter rules. Among them, on line 287, is a ban on changing legacy code that the agent violated yesterday.
 
 ```mermaid
-%% TODO: node labels in English — sankey-beta (mermaid 12.0.0) does not parse non-ASCII
+%% TODO: node labels in English — sankey-beta (mermaid) does not parse non-ASCII
 %% in node names. Localize them once this is fixed.
 sankey-beta
 

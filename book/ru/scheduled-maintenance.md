@@ -216,7 +216,7 @@ ADR проверяет тот же `domain-modeling`. Скил читает _doc
 
 ### Claude Code
 
-Блок сверен с Claude Code 2.1.330 и [справочником команд](https://code.claude.com/docs/en/commands) на 2026-11-21. Обслуживание установки и памяти выполняется локально. `/schedule` запускает облачные задачи; у ревью также есть облачный режим `/code-review ultra`.
+Блок сверен с Claude Code и [справочником команд](https://code.claude.com/docs/en/commands) на 2026-11-21. Обслуживание установки и памяти выполняется локально. `/schedule` запускает облачные задачи; у ревью также есть облачный режим `/code-review ultra`.
 
 #### Расписание: `/schedule`
 
@@ -334,7 +334,7 @@ ADR проверяет тот же `domain-modeling`. Скил читает _doc
 
 ### Codex
 
-Блок сверен с Codex CLI 0.171.0 и документацией на learn.chatgpt.com на 2026-11-21.
+Блок сверен с Codex CLI и документацией на learn.chatgpt.com на 2026-11-21.
 
 #### Расписание: Scheduled tasks и `codex-action`
 

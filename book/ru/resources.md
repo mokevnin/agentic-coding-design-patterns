@@ -17,7 +17,7 @@
 - **Kiro** поддерживает SDD в IDE. См. [официальный сайт](https://kiro.dev/).
 - **Tessl** использует спецификации при разработке. См. [официальный сайт](https://tessl.io/).
 - **Spec Kitty** развивает Spec Kit с поддержкой git worktree. См. [репозиторий](https://github.com/spec-kitty/spec-kitty).
-- **Traycer Desktop** объединяет агентов, планы, выполнение и ревью в отдельном рабочем пространстве. IDE-расширение прекращает работу 31 октября 2026 года; см. [переход на Desktop](https://docs.traycer.ai/extension).
+- **Traycer Desktop** объединяет агентов, планы, выполнение и ревью в отдельном рабочем пространстве. [Руководство Traycer](https://docs.traycer.ai/).
 - **Get Shit Done** ведёт проект по фазам: обсуждение, спецификация, план, выполнение и проверка. См. [репозиторий](https://github.com/gsd-build/get-shit-done).
 - **Compound Engineering** от Every завершает каждый цикл шагом, который сохраняет усвоенное для следующих задач. См. [репозиторий](https://github.com/EveryInc/compound-engineering-plugin).
 - **HumanLayer** предлагает команды для цикла исследование → план → реализация. См. [репозиторий](https://github.com/humanlayer/humanlayer).

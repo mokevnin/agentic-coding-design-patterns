@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, executable-guardrails, agents-md-memory, writer-reviewer, bloated-agents-md]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Quality Gates
@@ -111,7 +111,7 @@ Turn this comment into a check so CI catches it on its own
 
 ### Claude Code
 
-Checked against Claude Code 2.1.330 and the [hooks documentation](https://code.claude.com/docs/en/hooks) on 2026-11-21.
+Checked against Claude Code and the [hooks documentation](https://code.claude.com/docs/en/hooks) on 2026-11-21.
 
 #### A check before the reply ends
 
@@ -125,7 +125,7 @@ Add a hook for the whole team: run the fast checks before finishing a reply and 
 
 ### Codex
 
-Checked against Codex CLI 0.171.0 and the [hooks documentation](https://learn.chatgpt.com/docs/hooks) on 2026-11-21.
+Checked against Codex CLI and the [hooks documentation](https://learn.chatgpt.com/docs/hooks) on 2026-11-21.
 
 #### A check before the reply ends
 

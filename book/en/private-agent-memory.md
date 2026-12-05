@@ -2,7 +2,7 @@
 kind: anti-pattern
 status: draft
 related: [agents-md-memory, bloated-agents-md, domain-context-file, scheduled-maintenance]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Private Memory
@@ -70,7 +70,7 @@ Add to AGENTS.md: install dependencies with pnpm only
 
 #### Session retrospective: `retro`
 
-After a session with repeated corrections, run `retro`, a third-party skill from [Matt Pocock's pack](matt-pocock-skills.md). It reads the transcript and suggests improvements to the agent's environment: where to add a documentation pointer, fix a procedure, or enforce a constraint with an automated check. You choose the proposals, then ask the agent to implement the accepted changes. Session experience becomes a reviewable change available to the whole team. The skill's behavior is described in its [source](https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/retro/SKILL.md).
+After a session with repeated corrections, run `retro`, a third-party skill from [Matt Pocock's pack](matt-pocock-skills.md). It reads the transcript and suggests improvements to the agent's environment: where to add a documentation pointer, fix a procedure, or enforce a constraint with an automated check. You choose the proposals, then ask the agent to implement the accepted changes. Session experience becomes a reviewable change available to the whole team. The skill's behavior is described in its [source](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md).
 
 ##### Example
 
@@ -82,7 +82,7 @@ For example, you repeatedly corrected attempts to install dependencies with npm.
 
 ### Claude Code
 
-Checked against Claude Code 2.1.330 and the [memory documentation](https://code.claude.com/docs/en/memory) on 2026-11-21.
+Checked against Claude Code and the [memory documentation](https://code.claude.com/docs/en/memory) on 2026-11-21.
 
 #### Auto memory
 
@@ -98,13 +98,13 @@ Turn off auto memory in this project for the whole team
 
 ### Codex
 
-Checked against Codex CLI 0.171.0 and the [Memories documentation](https://learn.chatgpt.com/docs/customization/memories) on 2026-11-21.
+Checked against Codex CLI and the [Memories documentation](https://learn.chatgpt.com/docs/customization/memories) on 2026-11-21.
 
 #### Memories
 
 Memories is a built-in feature that is off by default. If you turned it on, Codex generates entries from past sessions and stores them locally, outside the repository. The documentation itself advises keeping required team rules in _AGENTS.md_ and calls Memories a helpful recall layer.
 
-If Memories is on globally for you, ask Codex to turn it off in the team project. It writes this into the project config; commit it so the setting applies to your teammates. Codex reads project config only in trusted projects, and there it overrides the user config. We checked this in practice on Codex CLI 0.166.0.
+If Memories is on globally for you, ask Codex to turn it off in the team project. It writes this into the project config; commit it so the setting applies to your teammates. Codex reads project config only in trusted projects, and there it overrides the user config.
 
 ##### Example
 

@@ -34,16 +34,18 @@ Operating guide for agents (and humans) working in this repository.
 
 ## Chapter content
 
+- Throughout the book, describe the latest available release of each tool in the present tense as the only workflow the reader needs to know. Link to current documentation or the default source branch. Keep tool version numbers, revision hashes, release-specific links, and comparisons with earlier releases out of prose, examples, and captions.
 - Write from practice: say what the reader does and why. No procedural filler such as «составьте список проходов и для каждого определите четыре вещи».
 - Example prompts are what practitioners actually type. A skill is invoked bare or with a few generic words: `/retro`, `/code-review за последние 3 дня`, `/writing-for-agents проверь доки`. Never tell a skill what to do step by step, never enumerate checks in a prompt, and never use a skill's internal jargon (e.g. "Standards axis") — the skill already knows its job.
 - Show prompts, not configs. Readers ask the agent to change its own settings («выключи автопамять в этом проекте»), so a chapter shows that request and what it achieves (scope, who it affects, what to commit) — never a settings key, a JSON/TOML/YAML snippet, or the file it goes into. This covers agent, tool and CI setup; content artifacts the chapter is about (a feature list, an eval spec, a script's output, a guardrail script being demonstrated) stay as code blocks.
-- Tool profiles explain purpose, workflow, artifacts and selection criteria. Leave installation commands, runtime prerequisites and package-manager details to linked upstream documentation; they do not belong in the book. Describe the current workflow and show the date it was checked. Omit release numbers, revision hashes and past product behavior from reader-facing prose.
+- Tool profiles explain purpose, workflow, artifacts and selection criteria. Leave installation commands, runtime prerequisites and package-manager details to linked upstream documentation; they do not belong in the book. The site renders the verification date from `checked_on`.
 - Planning mode is assumed everywhere; call it «режим планирования» with no per-tool parentheticals. Prompts carry only the task (ideally just a ticket id); no «код не пиши», «план утверждаю» or front-loaded constraints — plan approval is the tool's confirmation, shown as narration.
 - Tool-specific material comes in three blocks, in this order: what doesn't depend on the agent, then Claude Code, then Codex. Nothing agent-specific goes into the first block; each agent's built-ins live in its own block. State the check date at the top of each agent block.
 - In a practical how-to section, each tool or pass gets its own subheading one level below its block, and each example gets its own subheading one level lower still (`##### Пример`, or `##### Пример: …` when there are several). Write the body as prose — no tables, no bullet lists, no bold pseudo-labels like «**Что это.**». Say what it is (built-in command, bundled skill, third-party skill, app feature, or a plain prompt), how it works, when to run it, and link its source or docs.
 
 ## Commits
 
+- Publish changes to `main` through a pull request. Enable auto-merge so the required checks and book build pass before merging.
 - Follow [Conventional Commits](https://www.conventionalcommits.org/), written in **English**.
 - Enforced by [commitlint](https://commitlint.js.org/) in the `commit-msg` git hook ([hk](https://hk.jdx.dev), `hk.pkl`, installed by `mise run setup`) and over the PR range in CI.
 - Examples: `feat: add reflection pattern`, `docs: translate preface to es`, `ci: bump actions to latest`.
@@ -51,7 +53,7 @@ Operating guide for agents (and humans) working in this repository.
 ## Checks
 
 - `mise run check` runs every check (jactionlint, betterleaks, typos, rumdl, agnix, oxlint, oxfmt, syncpack, local links, merge/case conflicts and symlinks) and must pass before a change is done; CI runs the same task, and the hk `pre-commit` hook runs the same steps on staged files. Steps live in `hk.pkl`. `mise run fix` applies the safe autofixes. Tool versions are pinned in `mise.toml` and `mise.lock`; pnpm is read from `package.json`. Oxfmt formats code and configuration; rumdl owns Markdown.
-- `.agents/skills/` (and the `.claude/skills/` symlinks into it) are vendored and pinned by hash in `skills-lock.json`: never edit them by hand.
+- `.agents/skills/` (and the `.claude/skills/` symlinks into it) are vendored and pinned by hash in `skills-lock.json`: refresh the Engineering and Productivity collections with `mise run update-skills`. Never edit vendored skills by hand.
 - Prefer an existing tool over a hand-written script, and install tools through `mise`, never through shell fallback chains.
 - Never disable a lint rule to get a change through. An exception is narrow (one path, one rule), carries a reason in the config, and needs a human decision.
 

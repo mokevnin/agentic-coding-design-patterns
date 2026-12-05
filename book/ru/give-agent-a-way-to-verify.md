@@ -118,7 +118,7 @@ flowchart TB
 
 ### Claude Code
 
-Сверено с Claude Code 2.1.330 и [документацией скиллов](https://code.claude.com/docs/en/skills) на 2026-11-21.
+Сверено с Claude Code и [документацией скиллов](https://code.claude.com/docs/en/skills) на 2026-11-21.
 
 #### Проверка приложения: `/verify`
 

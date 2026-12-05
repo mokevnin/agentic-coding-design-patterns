@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, writer-reviewer, skills-as-packaged-workflows]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Agent Workflow Evals
@@ -101,7 +101,7 @@ For a one-off prompt, a full harness often does not pay off. Start with a repeat
 
 ### Claude Code
 
-Checked against Claude Code 2.1.330 and the [plugin eval documentation](https://code.claude.com/docs/en/plugin-evals) on 2026-11-21.
+Checked against Claude Code and the [plugin eval documentation](https://code.claude.com/docs/en/plugin-evals) on 2026-11-21.
 
 #### A skill's contribution: `claude plugin eval`
 

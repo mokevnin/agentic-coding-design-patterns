@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [one-feature-at-a-time, writer-reviewer, give-agent-a-way-to-verify]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Trabajo paralelo aislado
@@ -136,7 +136,7 @@ Por ejemplo, una rama añade un tiempo límite a las peticiones y otra limita lo
 
 ### Claude Code
 
-Comprobado con Claude Code 2.1.330 y la [referencia de comandos](https://code.claude.com/docs/en/commands) el 2026-11-21.
+Comprobado con Claude Code y la [referencia de comandos](https://code.claude.com/docs/en/commands) el 2026-11-21.
 
 #### Un cambio en paralelo: `/batch`
 
