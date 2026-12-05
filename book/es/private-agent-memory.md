@@ -2,7 +2,7 @@
 kind: anti-pattern
 status: draft
 related: [agents-md-memory, bloated-agents-md, domain-context-file, scheduled-maintenance]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Memoria privada

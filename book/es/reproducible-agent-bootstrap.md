@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [isolated-parallel-work, progress-file, give-agent-a-way-to-verify]
-source_rev: 8b49e83488f16f3ca7d9690fd31bb9be3ef9720b
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Inicio reproducible del agente

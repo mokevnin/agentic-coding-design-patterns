@@ -1,5 +1,5 @@
 ---
-source_rev: fe1545346b85ac54e99ec5bf9ffc44f2d7287100
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Frases para AGENTS.md

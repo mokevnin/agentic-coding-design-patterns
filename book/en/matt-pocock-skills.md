@@ -5,7 +5,7 @@ checked_on: 2026-12-04
 checked_against: https://github.com/mattpocock/skills
 status: draft
 related: [spec-driven-development, explore-plan-code-commit]
-source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
+source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
 ---
 
 # Matt Pocock's Skills
