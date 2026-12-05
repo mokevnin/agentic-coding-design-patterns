@@ -118,7 +118,7 @@ You approve a plan with the baseline p95, acceptable error rate, and a half-hour
 
 ### Claude Code
 
-Checked against Claude Code 2.1.330 and the [skills documentation](https://code.claude.com/docs/en/skills) on 2026-11-21.
+Checked against Claude Code and the [skills documentation](https://code.claude.com/docs/en/skills) on 2026-11-21.
 
 #### Checking the app: `/verify`
 

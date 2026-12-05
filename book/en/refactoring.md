@@ -184,7 +184,7 @@ Propose how to finish moving payments to the new HTTP client
 
 #### Architecture
 
-This is the `improve-codebase-architecture` skill from [Matt Pocock's pack](matt-pocock-skills.md) ([source](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture)). It loads `codebase-design` and `grilling` itself. The plan becomes tickets with the `to-tickets` skill ([source](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/to-tickets)).
+This is the `improve-codebase-architecture` skill from [Matt Pocock's pack](matt-pocock-skills.md) ([source](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture)). It loads `codebase-design` and `grilling` itself. The plan becomes tickets with the `to-tickets` skill ([source](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets)).
 
 The skill takes its vocabulary from `codebase-design`: module, interface, depth, seam, adapter. Then it reads _GLOSSARY.md_ and the ADRs of the chosen area, and a sub-agent walks the code looking for friction: understanding one concept means bouncing between many small modules; an interface is nearly as complex as its implementation; modules leak into each other across seams. Suspicious modules get the deletion test: if you deleted the module, would the complexity concentrate in one place or just move? The skill presents candidates as an HTML report in a temp folder. For the chosen candidate it runs `grilling` and, if you want, compares interface options with [Design It Twice](design-it-twice.md). `to-tickets` turns the agreed plan into verifiable tickets with blocking edges and publishes them to the tracker.
 
@@ -200,7 +200,7 @@ After working through the chosen place, run `/to-tickets`.
 
 ### Claude Code
 
-Simplification details were checked against Claude Code 2.1.319 and the [command reference](https://code.claude.com/docs/en/commands) on 2026-11-07.
+Simplification details were checked against Claude Code and the [command reference](https://code.claude.com/docs/en/commands) on 2026-11-07.
 
 #### Simplification: `/simplify`
 
@@ -216,7 +216,7 @@ Run it to simplify a selected area after understanding its behavior. Before invo
 
 ### Codex
 
-This block was checked against Codex CLI 0.167.0 and the [refactoring guide](https://learn.chatgpt.com/use-cases/refactor-your-codebase) on 2026-11-07.
+This block was checked against Codex CLI and the [refactoring guide](https://learn.chatgpt.com/use-cases/refactor-your-codebase) on 2026-11-07.
 
 [OpenAI's refactoring guide](https://learn.chatgpt.com/use-cases/refactor-your-codebase) describes small passes with behavior checks. The general requests above work in Codex too.
 
@@ -301,7 +301,7 @@ flowchart TB
 
 - [OpenAI's refactoring guide](https://learn.chatgpt.com/use-cases/refactor-your-codebase) describes working on an existing codebase through small, verifiable passes.
 - [Claude Code's bundled `/simplify` skill](https://code.claude.com/docs/en/commands) reviews selected code for simplification opportunities.
-- [Matt Pocock's `improve-codebase-architecture` skill](https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture/SKILL.md) connects codebase investigation to choosing an improvement with you.
+- [Matt Pocock's `improve-codebase-architecture` skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md) connects codebase investigation to choosing an improvement with you.
 
 ## Related patterns
 

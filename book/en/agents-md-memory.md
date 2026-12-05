@@ -94,7 +94,7 @@ If a rule is not followed, distinguish file presence, loading and the agent's ac
 
 ### Claude Code
 
-Checked against Claude Code 2.1.316 on 2026-10-31.
+Checked against Claude Code on 2026-10-31.
 
 #### Loading AGENTS.md
 
@@ -108,7 +108,7 @@ Claude Code supports native _AGENTS.md_ loading. In a new session, `/context` le
 
 ### Codex
 
-Checked against Codex CLI 0.166.0 on 2026-10-31.
+Checked against Codex CLI on 2026-10-31.
 
 #### Loading AGENTS.md
 

@@ -2,14 +2,13 @@
 group: sdd
 kind: tool
 checked_on: 2026-12-04
+checked_against: https://github.com/obra/superpowers
 status: draft
 related: [spec-driven-development, explore-plan-code-commit]
 source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
 ---
 
 # Superpowers
-
-_Verificado con la [documentación](https://github.com/obra/superpowers) el 4 de diciembre de 2026._
 
 [Superpowers](https://github.com/obra/superpowers), de Jesse Vincent (obra), implementa el [SDD](spec-driven-development.md) como un conjunto de [skills](skills-as-packaged-workflows.md). Apruebas el diseño antes de que el agente redacte el plan de implementación.
 

@@ -118,7 +118,7 @@ Apruebas un plan con el p95 de referencia, la tasa de errores aceptable y una ve
 
 ### Claude Code
 
-Comprobado con Claude Code 2.1.330 y la [documentación de skills](https://code.claude.com/docs/en/skills) el 2026-11-21.
+Comprobado con Claude Code y la [documentación de skills](https://code.claude.com/docs/en/skills) el 2026-11-21.
 
 #### Comprobar la aplicación: `/verify`
 

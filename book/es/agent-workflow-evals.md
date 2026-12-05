@@ -101,7 +101,7 @@ Para un prompt de un solo uso, un harness completo a menudo no compensa. Empieza
 
 ### Claude Code
 
-Comprobado con Claude Code 2.1.330 y la [documentación de evals de plugins](https://code.claude.com/docs/en/plugin-evals) el 2026-11-21.
+Comprobado con Claude Code y la [documentación de evals de plugins](https://code.claude.com/docs/en/plugin-evals) el 2026-11-21.
 
 #### La aportación del skill: `claude plugin eval`
 

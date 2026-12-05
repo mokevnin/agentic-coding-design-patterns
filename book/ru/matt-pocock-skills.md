@@ -2,14 +2,13 @@
 group: sdd
 kind: tool
 checked_on: 2026-12-04
+checked_against: https://github.com/mattpocock/skills
 status: draft
 related: [spec-driven-development, explore-plan-code-commit]
 source_rev:
 ---
 
 # Скиллы Мэтта Покока
-
-_Сверено с [документацией](https://github.com/mattpocock/skills) 4 декабря 2026 года._
 
 [Пак скиллов Мэтта Покока](https://github.com/mattpocock/skills) реализует [спеко-ориентированную разработку](spec-driven-development.md) через набор [процедур для кодинг-агента](skills-as-packaged-workflows.md). Спецификация и связанные тикеты попадают в **трекер задач**, где команда продолжает привычную работу.
 

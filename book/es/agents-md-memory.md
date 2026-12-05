@@ -94,7 +94,7 @@ Si no se aplica una regla, distingue la presencia del archivo, su carga y las ac
 
 ### Claude Code
 
-Comprobado con Claude Code 2.1.316 el 2026-10-31.
+Comprobado con Claude Code el 2026-10-31.
 
 #### Carga de AGENTS.md
 
@@ -108,7 +108,7 @@ Claude Code admite la carga nativa de _AGENTS.md_. En una sesión nueva, `/conte
 
 ### Codex
 
-Comprobado con Codex CLI 0.166.0 el 2026-10-31.
+Comprobado con Codex CLI el 2026-10-31.
 
 #### Carga de AGENTS.md
 

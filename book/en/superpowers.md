@@ -2,14 +2,13 @@
 group: sdd
 kind: tool
 checked_on: 2026-12-04
+checked_against: https://github.com/obra/superpowers
 status: draft
 related: [spec-driven-development, explore-plan-code-commit]
 source_rev: fe7fd1976f1ba92b9da7ecc785ecbf4f0a3af5fd
 ---
 
 # Superpowers
-
-_Checked against the [documentation](https://github.com/obra/superpowers) on December 4, 2026._
 
 [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent (obra) implements [SDD](spec-driven-development.md) as a set of [skills](skills-as-packaged-workflows.md). You approve the design before the agent writes the implementation plan.
 

@@ -184,7 +184,7 @@ flowchart TB
 
 #### Архитектура
 
-Это скил `improve-codebase-architecture` из [пака Мэтта Покока](matt-pocock-skills.md) ([исходник](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture)). Он сам подгружает `codebase-design` и `grilling`. План превращается в тикеты скилом `to-tickets` ([исходник](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/to-tickets)).
+Это скил `improve-codebase-architecture` из [пака Мэтта Покока](matt-pocock-skills.md) ([исходник](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture)). Он сам подгружает `codebase-design` и `grilling`. План превращается в тикеты скилом `to-tickets` ([исходник](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets)).
 
 Скил берёт из `codebase-design` словарь: модуль, интерфейс, глубина, шов, адаптер. Затем читает _GLOSSARY.md_ и ADR выбранной области, и сабагент обходит код в поисках трения: чтобы понять одно понятие, приходится прыгать по многим мелким модулям; интерфейс почти так же сложен, как реализация; модули протекают друг в друга через швы. Подозрительные модули проверяются тестом удаления: если удалить модуль, сложность соберётся в одном месте или просто переедет? Кандидатов скил показывает HTML-отчётом во временной папке. По выбранному проводит `grilling` и при желании сравнивает варианты интерфейса через [«Спроектируй дважды»](design-it-twice.md). `to-tickets` превращает согласованный план в проверяемые тикеты с блокирующими связями и публикует их в трекер.
 
@@ -200,7 +200,7 @@ flowchart TB
 
 ### Claude Code
 
-Сведения об упрощении сверены с Claude Code 2.1.319 и [справочником команд](https://code.claude.com/docs/en/commands) на 2026-11-07.
+Сведения об упрощении сверены с Claude Code и [справочником команд](https://code.claude.com/docs/en/commands) на 2026-11-07.
 
 #### Упрощение: `/simplify`
 
@@ -216,7 +216,7 @@ flowchart TB
 
 ### Codex
 
-Блок сверен с Codex CLI 0.167.0 и [руководством по рефакторингу](https://learn.chatgpt.com/use-cases/refactor-your-codebase) на 2026-11-07.
+Блок сверен с Codex CLI и [руководством по рефакторингу](https://learn.chatgpt.com/use-cases/refactor-your-codebase) на 2026-11-07.
 
 [Руководство OpenAI по рефакторингу](https://learn.chatgpt.com/use-cases/refactor-your-codebase) описывает небольшие проходы с проверкой поведения. Общие запросы выше подходят и для Codex.
 
@@ -301,7 +301,7 @@ flowchart TB
 
 - [Руководство OpenAI по рефакторингу](https://learn.chatgpt.com/use-cases/refactor-your-codebase) описывает работу с существующей кодовой базой небольшими проверяемыми проходами.
 - [Встроенный скил Claude Code `/simplify`](https://code.claude.com/docs/en/commands) выполняет проход по возможностям упрощения выбранного кода.
-- [Скил `improve-codebase-architecture` Мэтта Покока](https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture/SKILL.md) связывает исследование кодовой базы с выбором улучшения вместе с вами.
+- [Скил `improve-codebase-architecture` Мэтта Покока](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md) связывает исследование кодовой базы с выбором улучшения вместе с вами.
 
 ## Связанные паттерны
 

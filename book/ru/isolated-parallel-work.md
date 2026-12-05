@@ -136,7 +136,7 @@ flowchart LR
 
 ### Claude Code
 
-Сверено с Claude Code 2.1.330 и [справочником команд](https://code.claude.com/docs/en/commands) на 2026-11-21.
+Сверено с Claude Code и [справочником команд](https://code.claude.com/docs/en/commands) на 2026-11-21.
 
 #### Параллельное изменение: `/batch`
 

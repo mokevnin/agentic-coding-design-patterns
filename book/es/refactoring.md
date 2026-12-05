@@ -184,7 +184,7 @@ Propón cómo terminar el traslado de pagos al nuevo cliente HTTP
 
 #### Arquitectura
 
-Es el skill `improve-codebase-architecture` del [paquete de Matt Pocock](matt-pocock-skills.md) ([código fuente](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture)). Carga por sí mismo `codebase-design` y `grilling`. El plan se convierte en tickets con el skill `to-tickets` ([código fuente](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/to-tickets)).
+Es el skill `improve-codebase-architecture` del [paquete de Matt Pocock](matt-pocock-skills.md) ([código fuente](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture)). Carga por sí mismo `codebase-design` y `grilling`. El plan se convierte en tickets con el skill `to-tickets` ([código fuente](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets)).
 
 El skill toma su vocabulario de `codebase-design`: módulo, interfaz, profundidad, costura, adaptador. Luego lee _GLOSSARY.md_ y los ADR del área elegida, y un subagente recorre el código buscando fricción: para entender un concepto hay que saltar entre muchos módulos pequeños; una interfaz es casi tan compleja como su implementación; los módulos se filtran unos en otros a través de las costuras. A los módulos sospechosos se les aplica la prueba de borrado: si borraras el módulo, ¿la complejidad se concentraría en un sitio o solo se movería? El skill presenta los candidatos en un informe HTML en una carpeta temporal. Para el candidato elegido hace un `grilling` y, si quieres, compara variantes de interfaz con [Diseña dos veces](design-it-twice.md). `to-tickets` convierte el plan acordado en tickets verificables con dependencias de bloqueo y los publica en el tracker.
 
@@ -200,7 +200,7 @@ Después de trabajar el sitio elegido, lanza `/to-tickets`.
 
 ### Claude Code
 
-Los datos de simplificación se comprobaron con Claude Code 2.1.319 y la [referencia de comandos](https://code.claude.com/docs/en/commands) el 2026-11-07.
+Los datos de simplificación se comprobaron con Claude Code y la [referencia de comandos](https://code.claude.com/docs/en/commands) el 2026-11-07.
 
 #### Simplificación: `/simplify`
 
@@ -216,7 +216,7 @@ Ejecútalo para simplificar un área elegida tras entender su comportamiento. An
 
 ### Codex
 
-Este bloque se comprobó con Codex CLI 0.167.0 y la [guía de refactorización](https://learn.chatgpt.com/use-cases/refactor-your-codebase) el 2026-11-07.
+Este bloque se comprobó con Codex CLI y la [guía de refactorización](https://learn.chatgpt.com/use-cases/refactor-your-codebase) el 2026-11-07.
 
 La [guía de refactorización de OpenAI](https://learn.chatgpt.com/use-cases/refactor-your-codebase) describe pasadas pequeñas con comprobaciones de comportamiento. Las peticiones generales anteriores también sirven en Codex.
 
@@ -301,7 +301,7 @@ flowchart TB
 
 - La [guía de refactorización de OpenAI](https://learn.chatgpt.com/use-cases/refactor-your-codebase) describe el trabajo con código existente mediante pasadas pequeñas y verificables.
 - El [skill integrado `/simplify` de Claude Code](https://code.claude.com/docs/en/commands) revisa oportunidades de simplificación en el código elegido.
-- El [skill `improve-codebase-architecture` de Matt Pocock](https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture/SKILL.md) conecta la investigación del código con la elección de una mejora contigo.
+- El [skill `improve-codebase-architecture` de Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md) conecta la investigación del código con la elección de una mejora contigo.
 
 ## Patrones relacionados
 

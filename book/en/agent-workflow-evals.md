@@ -101,7 +101,7 @@ For a one-off prompt, a full harness often does not pay off. Start with a repeat
 
 ### Claude Code
 
-Checked against Claude Code 2.1.330 and the [plugin eval documentation](https://code.claude.com/docs/en/plugin-evals) on 2026-11-21.
+Checked against Claude Code and the [plugin eval documentation](https://code.claude.com/docs/en/plugin-evals) on 2026-11-21.
 
 #### A skill's contribution: `claude plugin eval`
 

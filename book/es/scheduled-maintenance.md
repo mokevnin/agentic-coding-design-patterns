@@ -216,7 +216,7 @@ Limpia tu memoria de este proyecto
 
 ### Claude Code
 
-Este bloque se comprobó con Claude Code 2.1.330 y la [referencia de comandos](https://code.claude.com/docs/en/commands) el 2026-11-21. El mantenimiento de instalación y memoria se ejecuta en local. `/schedule` inicia tareas en la nube; la revisión también tiene el modo en la nube `/code-review ultra`.
+Este bloque se comprobó con Claude Code y la [referencia de comandos](https://code.claude.com/docs/en/commands) el 2026-11-21. El mantenimiento de instalación y memoria se ejecuta en local. `/schedule` inicia tareas en la nube; la revisión también tiene el modo en la nube `/code-review ultra`.
 
 #### Calendario: `/schedule`
 
@@ -334,7 +334,7 @@ Lánzalo cada mes y cada vez que `/run` avise de que el skill está obsoleto.
 
 ### Codex
 
-Este bloque se comprobó con Codex CLI 0.171.0 y la documentación de learn.chatgpt.com el 2026-11-21.
+Este bloque se comprobó con Codex CLI y la documentación de learn.chatgpt.com el 2026-11-21.
 
 #### Calendario: Scheduled tasks y `codex-action`
 

@@ -70,7 +70,7 @@ Añade a AGENTS.md: las dependencias se instalan solo con pnpm
 
 #### Retrospectiva de la sesión: `retro`
 
-Después de una sesión con correcciones repetidas, ejecuta `retro`, un skill de terceros del [paquete de Matt Pocock](matt-pocock-skills.md). Lee la transcripción y propone mejoras en el entorno del agente: dónde añadir una referencia a la documentación, corregir un procedimiento o hacer cumplir una restricción con una comprobación automática. Eliges las propuestas y después pides al agente que implemente los cambios aceptados. La experiencia de la sesión se convierte en un cambio revisable disponible para todo el equipo. El comportamiento del skill se describe en su [código fuente](https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/retro/SKILL.md).
+Después de una sesión con correcciones repetidas, ejecuta `retro`, un skill de terceros del [paquete de Matt Pocock](matt-pocock-skills.md). Lee la transcripción y propone mejoras en el entorno del agente: dónde añadir una referencia a la documentación, corregir un procedimiento o hacer cumplir una restricción con una comprobación automática. Eliges las propuestas y después pides al agente que implemente los cambios aceptados. La experiencia de la sesión se convierte en un cambio revisable disponible para todo el equipo. El comportamiento del skill se describe en su [código fuente](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md).
 
 ##### Ejemplo
 
@@ -82,7 +82,7 @@ Por ejemplo, has corregido varias veces los intentos de instalar dependencias co
 
 ### Claude Code
 
-Comprobado con Claude Code 2.1.330 y la [documentación de memoria](https://code.claude.com/docs/en/memory) el 2026-11-21.
+Comprobado con Claude Code y la [documentación de memoria](https://code.claude.com/docs/en/memory) el 2026-11-21.
 
 #### Auto memory
 
@@ -98,13 +98,13 @@ Desactiva auto memory en este proyecto para todo el equipo
 
 ### Codex
 
-Comprobado con Codex CLI 0.171.0 y la [documentación de Memories](https://learn.chatgpt.com/docs/customization/memories) el 2026-11-21.
+Comprobado con Codex CLI y la [documentación de Memories](https://learn.chatgpt.com/docs/customization/memories) el 2026-11-21.
 
 #### Memories
 
 Memories es una función integrada, desactivada por defecto. Si la activaste, Codex genera entradas a partir de sesiones anteriores y las guarda localmente, fuera del repositorio. La propia documentación aconseja mantener las reglas obligatorias del equipo en _AGENTS.md_ y llama a Memories una capa auxiliar de recuerdo.
 
-Si tienes Memories activada globalmente, pide a Codex que la desactive en el proyecto de equipo. Lo escribe en la configuración del proyecto; súbela al repositorio para que el ajuste se aplique a tus compañeros. Codex lee la configuración del proyecto solo en proyectos de confianza, y ahí tiene prioridad sobre la de usuario. Lo comprobamos en la práctica con Codex CLI 0.166.0.
+Si tienes Memories activada globalmente, pide a Codex que la desactive en el proyecto de equipo. Lo escribe en la configuración del proyecto; súbela al repositorio para que el ajuste se aplique a tus compañeros. Codex lee la configuración del proyecto solo en proyectos de confianza, y ahí tiene prioridad sobre la de usuario.
 
 ##### Ejemplo
 

@@ -52,7 +52,7 @@ Revisa la memoria con la regla del [patrón del mismo nombre](agents-md-memory.m
 > En AGENTS.md se han acumulado 420 líneas. La mayor parte la ocupan un panorama de la arquitectura, la lista de paquetes y reglas del linter copiadas. Entre ellas, en la línea 287, está la prohibición de tocar el código legacy que el agente incumplió ayer.
 
 ```mermaid
-%% TODO: etiquetas en inglés — sankey-beta (mermaid 12.0.0) no admite caracteres no ASCII
+%% TODO: etiquetas en inglés — sankey-beta (mermaid) no admite caracteres no ASCII
 %% en los nombres de nodo. Volver al español cuando se corrija.
 sankey-beta
 

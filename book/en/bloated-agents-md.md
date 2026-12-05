@@ -52,7 +52,7 @@ Review the memory using the rule from [the pattern of the same name](agents-md-m
 > AGENTS.md has accumulated 420 lines. Most of it is an architecture overview, a list of packages, and copied linter rules. Among them, on line 287, is a ban on changing legacy code that the agent violated yesterday.
 
 ```mermaid
-%% TODO: node labels in English — sankey-beta (mermaid 12.0.0) does not parse non-ASCII
+%% TODO: node labels in English — sankey-beta (mermaid) does not parse non-ASCII
 %% in node names. Localize them once this is fixed.
 sankey-beta
 

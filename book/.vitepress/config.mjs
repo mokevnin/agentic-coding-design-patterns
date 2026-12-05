@@ -10,6 +10,7 @@ import { defineConfig } from 'vitepress';
 
 import { createSeo } from './seo.mjs';
 import { readSummary } from './summary.mjs';
+import { toolProfile } from './tool-profile.mjs';
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const bookRoot = path.join(repoRoot, 'book');
@@ -182,6 +183,7 @@ export default defineConfig({
     anchor: { slugify: (text) => slugid(text.trim()) },
     config: (md) => {
       md.use(mermaidMarkdown);
+      md.use(toolProfile);
       md.use(seo.markdown);
       const linkOpen = md.renderer.rules.link_open;
       md.renderer.rules.link_open = (tokens, index, options, env, self) => {

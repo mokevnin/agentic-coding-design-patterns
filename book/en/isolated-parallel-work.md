@@ -136,7 +136,7 @@ For example, one branch adds a request timeout and another limits retries. Choos
 
 ### Claude Code
 
-Checked against Claude Code 2.1.330 and the [command reference](https://code.claude.com/docs/en/commands) on 2026-11-21.
+Checked against Claude Code and the [command reference](https://code.claude.com/docs/en/commands) on 2026-11-21.
 
 #### A parallel change: `/batch`
 

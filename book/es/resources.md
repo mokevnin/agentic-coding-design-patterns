@@ -21,7 +21,7 @@ Las siguientes herramientas se mencionan en el libro sin reseñas propias.
 - **Kiro** da soporte a SDD en un IDE. Consulta el [sitio oficial](https://kiro.dev/).
 - **Tessl** usa especificaciones durante el desarrollo. Consulta el [sitio oficial](https://tessl.io/).
 - **Spec Kitty** amplía Spec Kit con soporte para git worktree. Consulta el [repositorio](https://github.com/spec-kitty/spec-kitty).
-- **Traycer Desktop** reúne agentes, planes, ejecución y revisión en un espacio de trabajo. La extensión de IDE se retira el 31 de octubre de 2026; consulta la [migración a Desktop](https://docs.traycer.ai/extension).
+- **Traycer Desktop** reúne agentes, planes, ejecución y revisión en un espacio de trabajo. [Documentación de Traycer](https://docs.traycer.ai/).
 - **Get Shit Done** lleva el proyecto por fases: discusión, especificación, plan, ejecución y verificación. Consulta el [repositorio](https://github.com/gsd-build/get-shit-done).
 - **Compound Engineering** de Every cierra cada ciclo con un paso que guarda lo aprendido para las tareas siguientes. Consulta el [repositorio](https://github.com/EveryInc/compound-engineering-plugin).
 - **HumanLayer** ofrece comandos para el ciclo investigación → plan → implementación. Consulta el [repositorio](https://github.com/humanlayer/humanlayer).

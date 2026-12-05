@@ -60,6 +60,13 @@ run = "osv-scanner scan source -r ."
 description = "Bump project tools and all workspace dependencies to latest"
 run = ["mise upgrade --bump --no-global --no-prune", "pnpm deps:update", "mise lock"]
 
+[tasks.update-skills]
+description = "Refresh Matt Pocock's engineering and productivity skills for Codex and Claude Code"
+run = [
+  "mise x npm:skills@1.8.1 -- skills add https://github.com/mattpocock/skills/tree/main/skills/engineering -a codex claude-code -s '*' -y",
+  "mise x npm:skills@1.8.1 -- skills add https://github.com/mattpocock/skills/tree/main/skills/productivity -a codex claude-code -s '*' -y"
+]
+
 [tasks.clean]
 description = "Remove build output and installed deps"
 run = "rm -rf dist node_modules"

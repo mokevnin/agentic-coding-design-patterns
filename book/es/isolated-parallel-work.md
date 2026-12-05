@@ -136,7 +136,7 @@ Por ejemplo, una rama añade un tiempo límite a las peticiones y otra limita lo
 
 ### Claude Code
 
-Comprobado con Claude Code 2.1.330 y la [referencia de comandos](https://code.claude.com/docs/en/commands) el 2026-11-21.
+Comprobado con Claude Code y la [referencia de comandos](https://code.claude.com/docs/en/commands) el 2026-11-21.
 
 #### Un cambio en paralelo: `/batch`
 
