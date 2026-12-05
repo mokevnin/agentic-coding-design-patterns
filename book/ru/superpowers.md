@@ -9,7 +9,7 @@ source_rev:
 
 # Superpowers
 
-_Команды и возможности Superpowers [7.0.2](https://github.com/obra/superpowers/releases/tag/v7.0.2) проверены 4 декабря 2026 года._
+_Сверено с [документацией](https://github.com/obra/superpowers) 4 декабря 2026 года._
 
 [Superpowers](https://github.com/obra/superpowers) Джесси Винсента (obra) реализует [SDD](spec-driven-development.md) набором [скиллов](skills-as-packaged-workflows.md). Вы согласуете дизайн до того, как агент составит план реализации.
 
@@ -35,7 +35,7 @@ flowchart TB
   approval --> plan["План → реализация → проверки"]
 ```
 
-Для проекта `builder check` ищет вопросы, которые помешают исполнителю составить план. Обычно его выполняет свежий сабагент; без такого инструмента агент проводит проверку сам. Небольшая правка проходит сразу к вашему ревью. Однозначную мелкую задачу можно выполнить сразу; согласованный одноразовый spike и явный отказ от интервью также имеют отдельные исключения. См. [brainstorming](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/SKILL.md).
+Для проекта `builder check` ищет вопросы, которые помешают исполнителю составить план. Обычно его выполняет свежий сабагент; без такого инструмента агент проводит проверку сам. Небольшая правка проходит сразу к вашему ревью. Однозначную мелкую задачу можно выполнить сразу; согласованный одноразовый spike и явный отказ от интервью также имеют отдельные исключения. См. [brainstorming](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md).
 
 После согласования дизайна `writing-plans` готовит задачи с действиями и проверками. Изоляция через `using-git-worktrees` относится к подготовке исполнения. `subagent-driven-development` или `executing-plans` выполняет план; `test-driven-development` задаёт цикл TDD. `requesting-code-review` и `receiving-code-review` поддерживают ревью, а `finishing-a-development-branch` завершает проверенную ветку через выбранный вами merge или PR. `verification-before-completion` требует запускать проверки перед объявлением готовности.
 
