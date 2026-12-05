@@ -24,7 +24,7 @@ La parte principal del libro son capítulos de tres tipos: patrones, antipatrone
 
 Un antipatrón es una acción tentadora pero errónea. En un capítulo sobre un antipatrón verás a qué conduce y qué hacer en su lugar.
 
-En los perfiles de [OpenSpec](openspec.md), [Superpowers](superpowers.md) y los [skills de Matt Pocock](matt-pocock-skills.md) verás cómo trabajar con cada herramienta y cuándo elegirla. Los comandos dependen de la versión de la herramienta, por eso cada perfil indica cuándo se comprobaron.
+En los perfiles de [OpenSpec](openspec.md), [BMad Method](bmad.md), [Superpowers](superpowers.md) y los [skills de Matt Pocock](matt-pocock-skills.md) verás cómo trabajar con cada herramienta y cuándo elegirla. Los comandos dependen de la versión de la herramienta, por eso cada perfil indica cuándo se comprobaron.
 
 ## Grupos
 

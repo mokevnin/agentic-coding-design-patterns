@@ -119,7 +119,7 @@ Si el código incumple los requisitos vigentes, corrige la implementación. Si c
 
 #### Flujos ya preparados
 
-Puedes montar el flujo de trabajo a mano o usar un toolkit ya hecho. [OpenSpec](openspec.md) guarda especificaciones permanentes y deltas de cambios. [Superpowers](superpowers.md) enlaza las fases mediante skills y puntos de control obligatorios. [Los skills de Matt Pocock](matt-pocock-skills.md) guardan las especificaciones y los tickets trazadores en el tracker. Otras herramientas están reunidas en [Enlaces útiles](resources.md) y en la comparativa [spec-compare](https://cameronsjo.github.io/spec-compare/).
+Puedes montar el flujo de trabajo a mano o usar un toolkit ya hecho. [OpenSpec](openspec.md) guarda especificaciones permanentes y deltas de cambios. [Superpowers](superpowers.md) enlaza las fases mediante skills y puntos de control obligatorios. [Los skills de Matt Pocock](matt-pocock-skills.md) guardan las especificaciones y los tickets trazadores en el tracker. [BMad Method](bmad.md) ayuda al equipo a convertir requisitos de producto en épicas e historias con criterios de aceptación. Otras herramientas están reunidas en [Enlaces útiles](resources.md) y en la comparativa [spec-compare](https://cameronsjo.github.io/spec-compare/).
 
 ## Ejemplo
 
@@ -153,7 +153,7 @@ En la **aceptación**, vinculas los escenarios con los resultados de las verific
 
 ## Usos conocidos
 
-- [OpenSpec](openspec.md), [Superpowers](superpowers.md) y [los skills de Matt Pocock](matt-pocock-skills.md) se analizan en esta sección. El enfoque general también se describe en el [anuncio de Spec Kit](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/).
+- [OpenSpec](openspec.md), [BMad Method](bmad.md), [Superpowers](superpowers.md) y [los skills de Matt Pocock](matt-pocock-skills.md) se analizan en esta sección. El enfoque general también se describe en el [anuncio de Spec Kit](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/).
 - [Microsoft](https://developer.microsoft.com/blog/spec-driven-development-ai-native-engineering/) incluye la aclaración de requisitos y la validación final en el ciclo de SDD y recomienda empezar con un proceso ligero, ampliándolo según haga falta.
 - Hay una comparativa de otras herramientas en [spec-compare](https://cameronsjo.github.io/spec-compare/) y en la [recopilación de enlaces](resources.md).
 

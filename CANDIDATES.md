@@ -63,6 +63,7 @@ article per framework.
 | tessl | rejected | Chapter removed 2026-07-24 — section trimmed to OpenSpec/Superpowers/Matt Pocock; tool still linked from `resources.md` and named in the overview. | [tessl] |
 | superpowers | done | SDD as a Claude Code skill pack: brainstorm → plan → subagent TDD implementation with mandatory checkpoints. | [superpowers] |
 | matt-pocock-skills | done | SDD on top of the issue tracker: grill interview → spec → tracer-bullet tickets → implement with TDD and two-axis review. | [mp] |
+| bmad | done | Product manager and product owner agents turn requirements into epics and stories that a coding agent can build and verify in a fresh session. | [bmad] |
 
 ## Context
 
@@ -276,6 +277,7 @@ The [screening notes](research/claude-code-best-practice-2026-09-26.md) list the
 - `[kiro]` — AWS, *Kiro — Specs* (spec sessions: EARS requirements → design → tasks; steering; hooks) — <https://kiro.dev/docs/specs/>
 - `[tessl]` — Tessl (spec as the source of code; SDD plugin on a "context as code" platform) — <https://docs.tessl.io>
 - `[superpowers]` — Jesse Vincent (obra), *Superpowers* (Claude Code skill pack: brainstorm → plan → subagent TDD → review) — <https://github.com/obra/superpowers>
+- `[bmad]` — BMad Method, *Plan a Feature as a Team* — <https://docs.bmad-method.org/scenarios/plan-a-feature-as-a-team/>
 - `[mp]` — Matt Pocock, *skills* (engineering/productivity skill pack; vendored in this repo under `.agents/skills/`) — <https://github.com/mattpocock/skills>
 - `[ousterhout]` — John Ousterhout, *A Philosophy of Software Design* and CS 190 discussion of Design It Twice — <https://web.stanford.edu/~ouster/cgi-bin/aposd.php> and <https://web.stanford.edu/~ouster/cs190-winter24/lectures/aposd/>
 - `[addy]` — Addy Osmani, *What makes a good AI spec* — <https://addyosmani.com/blog/good-spec/>

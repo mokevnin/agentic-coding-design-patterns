@@ -11,6 +11,7 @@ Una colección de enlaces a herramientas de [desarrollo orientado a especificaci
 - [OpenSpec](openspec.md). El sitio oficial es [openspec.dev](https://openspec.dev/) y hay un [repositorio](https://github.com/Fission-AI/OpenSpec).
 - [Superpowers](superpowers.md). El código fuente y las instrucciones están en el [repositorio](https://github.com/obra/superpowers).
 - [Skills de Matt Pocock](matt-pocock-skills.md). El conjunto de procedimientos está en el [repositorio](https://github.com/mattpocock/skills).
+- [BMad Method](bmad.md). La [documentación oficial](https://docs.bmad-method.org/) muestra cómo trabajar con épicas e historias.
 
 ## Otras herramientas de SDD
 
@@ -19,7 +20,6 @@ Las siguientes herramientas se mencionan en el libro sin reseñas propias.
 - **GitHub Spec Kit** conecta las fases de SDD con comandos separados. Consulta el [sitio](https://speckit.org/) y el [repositorio](https://github.com/github/spec-kit).
 - **Kiro** da soporte a SDD en un IDE. Consulta el [sitio oficial](https://kiro.dev/).
 - **Tessl** usa especificaciones durante el desarrollo. Consulta el [sitio oficial](https://tessl.io/).
-- **BMAD-Method** organiza el trabajo de agentes con roles. Consulta el [repositorio](https://github.com/bmad-code-org/BMAD-METHOD).
 - **Spec Kitty** amplía Spec Kit con soporte para git worktree. Consulta el [repositorio](https://github.com/spec-kitty/spec-kitty).
 - **Traycer Desktop** reúne agentes, planes, ejecución y revisión en un espacio de trabajo. La extensión de IDE se retira el 31 de octubre de 2026; consulta la [migración a Desktop](https://docs.traycer.ai/extension).
 - **Get Shit Done** lleva el proyecto por fases: discusión, especificación, plan, ejecución y verificación. Consulta el [repositorio](https://github.com/gsd-build/get-shit-done).

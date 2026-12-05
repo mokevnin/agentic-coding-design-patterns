@@ -21,6 +21,7 @@
 * [OpenSpec](openspec.md)
 * [Superpowers](superpowers.md)
 * [Skills de Matt Pocock](matt-pocock-skills.md)
+* [BMad Method](bmad.md)
 
 ## Trabajo con el contexto
 

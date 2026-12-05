@@ -24,7 +24,7 @@ The main part of the book consists of three kinds of chapters: patterns, anti-pa
 
 An anti-pattern is a tempting but mistaken move. In an anti-pattern chapter you will learn what it leads to and what to do instead.
 
-From the profiles of [OpenSpec](openspec.md), [Superpowers](superpowers.md), and [Matt Pocock's Skills](matt-pocock-skills.md) you will learn how to work with each tool and when to choose it. Commands depend on the tool version, so each profile states when they were checked.
+From the profiles of [OpenSpec](openspec.md), [BMad Method](bmad.md), [Superpowers](superpowers.md), and [Matt Pocock's Skills](matt-pocock-skills.md) you will learn how to work with each tool and when to choose it. Commands depend on the tool version, so each profile states when they were checked.
 
 ## Groups
 

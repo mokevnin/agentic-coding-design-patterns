@@ -1,0 +1,34 @@
+---
+group: sdd
+kind: tool
+checked_on: 2026-12-04
+status: draft
+related: [spec-driven-development]
+source_rev:
+---
+
+# BMad Method
+
+_Checked against the documentation for [BMad Method 7.2.0](https://github.com/bmad-code-org/BMAD-METHOD/releases/tag/v7.2.0) on December 4, 2026._
+
+BMad Method helps you carry a product decision from a team discussion into the implementation of a single user story. You agree on requirements with the help of the product manager agent. The product owner agent breaks the work into epics and stories. In a fresh session, you can give the agent a story number and it can find the acceptance criteria and related decisions in the repository.
+
+## From requirement to story
+
+Suppose you're adding scheduled report delivery. The team needs to decide what happens if a recipient loses access after someone creates the schedule. With the `bmad-agent-pm` skill, you record the rule you agreed on with the report owner in a product requirements document (PRD). At each delivery, the service checks whether the recipient still has access.
+
+With `bmad-agent-po`, you split the initiative into two epics, one for configuring schedules and one for delivering reports. When the team picks up delivery, you refine that epic's stories. For the access check, you agree on an acceptance criterion. If access is revoked between two runs, the recipient gets no email on the second run. The team now has an outcome it can test. [BMad's team workflow](https://docs.bmad-method.org/scenarios/plan-a-feature-as-a-team/)
+
+## Building in a fresh session
+
+By default, BMad keeps its ticket tree under `_bmad-output/`. Each epic has its own spec, and each refined story has a Markdown file with requirements and checks. Suppose the access check is story 2.1. In a fresh session, you can pass it to the build skill by number. [Ticket tree reference](https://docs.bmad-method.org/reference/ticket-tree/)
+
+```text
+/bmad-build 2.1
+```
+
+The skill reads the story, its parent epic and linked documents, investigates the code and writes a build plan. After making the change, it runs checks, reviews the code and creates a local commit once the checks pass. Before accepting the story, look at what the test actually exercises. In this example, the service should deliver the first report, then skip delivery to the same recipient after access is revoked. A test where the recipient never had access would miss a bug that reused the permission granted on the first run. [How bmad-build works](https://docs.bmad-method.org/build/build-a-change/)
+
+## When to choose it
+
+BMad fits work where several people own different parts of a feature and need to agree on a shared rule. Keeping the documents consistent takes work. If the team decides that revoking access should disable the entire schedule, update the PRD and revisit the affected stories in both epics. For a single well-understood change, you can give the task directly to `bmad-build`. To connect the skills to your agent, see the [BMad setup guide](https://docs.bmad-method.org/start/install-bmad/).

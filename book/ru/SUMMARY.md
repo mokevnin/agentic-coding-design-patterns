@@ -21,6 +21,7 @@
 * [OpenSpec](openspec.md)
 * [Superpowers](superpowers.md)
 * [Скиллы Мэтта Покока](matt-pocock-skills.md)
+* [BMad Method](bmad.md)
 
 ## Работа с контекстом
 

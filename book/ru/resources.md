@@ -7,6 +7,7 @@
 - [OpenSpec](openspec.md). Официальный сайт [openspec.dev](https://openspec.dev/) и [репозиторий](https://github.com/Fission-AI/OpenSpec).
 - [Superpowers](superpowers.md). Исходный код и инструкции доступны в [репозитории](https://github.com/obra/superpowers).
 - [Скиллы Мэтта Покока](matt-pocock-skills.md). Набор процедур доступен в [репозитории](https://github.com/mattpocock/skills).
+- [BMad Method](bmad.md). Официальные примеры работы с эпиками и историями есть в [документации](https://docs.bmad-method.org/).
 
 ## Другие инструменты SDD
 
@@ -15,7 +16,6 @@
 - **GitHub Spec Kit** связывает фазы SDD отдельными командами. См. [сайт](https://speckit.org/) и [репозиторий](https://github.com/github/spec-kit).
 - **Kiro** поддерживает SDD в IDE. См. [официальный сайт](https://kiro.dev/).
 - **Tessl** использует спецификации при разработке. См. [официальный сайт](https://tessl.io/).
-- **BMAD-Method** организует работу ролевых агентов. См. [репозиторий](https://github.com/bmad-code-org/BMAD-METHOD).
 - **Spec Kitty** развивает Spec Kit с поддержкой git worktree. См. [репозиторий](https://github.com/spec-kitty/spec-kitty).
 - **Traycer Desktop** объединяет агентов, планы, выполнение и ревью в отдельном рабочем пространстве. IDE-расширение прекращает работу 31 октября 2026 года; см. [переход на Desktop](https://docs.traycer.ai/extension).
 - **Get Shit Done** ведёт проект по фазам: обсуждение, спецификация, план, выполнение и проверка. См. [репозиторий](https://github.com/gsd-build/get-shit-done).

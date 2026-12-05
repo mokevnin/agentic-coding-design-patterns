@@ -119,7 +119,7 @@ flowchart TB
 
 #### Готовые процессы
 
-Рабочий процесс можно собрать вручную или использовать готовый тулкит. [OpenSpec](openspec.md) хранит постоянные спецификации и дельты изменений. [Superpowers](superpowers.md) связывает фазы через скиллы и обязательные контрольные точки. [Скиллы Мэтта Покока](matt-pocock-skills.md) сохраняют спецификации и трассирующие тикеты в трекере. Другие инструменты собраны в [полезных ссылках](resources.md) и сравнении [spec-compare](https://cameronsjo.github.io/spec-compare/).
+Рабочий процесс можно собрать вручную или использовать готовый тулкит. [OpenSpec](openspec.md) хранит постоянные спецификации и дельты изменений. [Superpowers](superpowers.md) связывает фазы через скиллы и обязательные контрольные точки. [Скиллы Мэтта Покока](matt-pocock-skills.md) сохраняют спецификации и трассирующие тикеты в трекере. [BMad Method](bmad.md) помогает команде разложить продуктовые требования на эпики и истории с критериями приёмки. Другие инструменты собраны в [полезных ссылках](resources.md) и сравнении [spec-compare](https://cameronsjo.github.io/spec-compare/).
 
 ## Пример
 
@@ -153,7 +153,7 @@ flowchart TB
 
 ## Известные применения
 
-- [OpenSpec](openspec.md), [Superpowers](superpowers.md) и [скиллы Мэтта Покока](matt-pocock-skills.md) разобраны в этом разделе. Общий подход также описан в [анонсе Spec Kit](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/).
+- [OpenSpec](openspec.md), [BMad Method](bmad.md), [Superpowers](superpowers.md) и [скиллы Мэтта Покока](matt-pocock-skills.md) разобраны в этом разделе. Общий подход также описан в [анонсе Spec Kit](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/).
 - [Microsoft](https://developer.microsoft.com/blog/spec-driven-development-ai-native-engineering/) включает уточнение требований и итоговую валидацию в цикл SDD и рекомендует начинать с лёгкого процесса, расширяя его по необходимости.
 - Сравнение других инструментов доступно в [spec-compare](https://cameronsjo.github.io/spec-compare/) и [подборке ссылок](resources.md).
 

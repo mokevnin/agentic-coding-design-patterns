@@ -119,7 +119,7 @@ If the code violates current requirements, fix the implementation. If the requir
 
 #### Ready-made workflows
 
-You can assemble the workflow by hand or use a ready-made toolkit. [OpenSpec](openspec.md) keeps standing specifications and change deltas. [Superpowers](superpowers.md) links the phases through skills and mandatory checkpoints. [Matt Pocock's skills](matt-pocock-skills.md) keep specifications and tracer-bullet tickets in the issue tracker. Other tools are collected in [Useful Links](resources.md) and in the [spec-compare](https://cameronsjo.github.io/spec-compare/) comparison.
+You can assemble the workflow by hand or use a ready-made toolkit. [OpenSpec](openspec.md) keeps standing specifications and change deltas. [Superpowers](superpowers.md) links the phases through skills and mandatory checkpoints. [Matt Pocock's skills](matt-pocock-skills.md) keep specifications and tracer-bullet tickets in the issue tracker. [BMad Method](bmad.md) helps a team turn product requirements into epics and stories with acceptance criteria. Other tools are collected in [Useful Links](resources.md) and in the [spec-compare](https://cameronsjo.github.io/spec-compare/) comparison.
 
 ## Example
 
@@ -153,7 +153,7 @@ At **acceptance**, you match scenarios to verification results: meeting the deli
 
 ## Known uses
 
-- [OpenSpec](openspec.md), [Superpowers](superpowers.md) and [Matt Pocock's skills](matt-pocock-skills.md) are covered in this section. The general approach is also described in the [Spec Kit announcement](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/).
+- [OpenSpec](openspec.md), [BMad Method](bmad.md), [Superpowers](superpowers.md) and [Matt Pocock's skills](matt-pocock-skills.md) are covered in this section. The general approach is also described in the [Spec Kit announcement](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/).
 - [Microsoft](https://developer.microsoft.com/blog/spec-driven-development-ai-native-engineering/) includes requirements clarification and final validation in the SDD lifecycle and recommends starting with a lightweight process, expanding it as needed.
 - A comparison of other tools is available in [spec-compare](https://cameronsjo.github.io/spec-compare/) and the [collection of links](resources.md).
 
