@@ -4,7 +4,7 @@ kind: tool
 checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development]
-source_rev:
+source_rev: 033ff8de58bdd81e425b7b8e8a7acfaff1d008e4
 ---
 
 # BMad Method

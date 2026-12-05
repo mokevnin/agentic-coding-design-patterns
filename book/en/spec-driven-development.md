@@ -2,7 +2,7 @@
 group: sdd
 status: draft
 related: [big-spec-up-front, explore-plan-code-commit, premature-specification, give-agent-a-way-to-verify, writer-reviewer]
-source_rev: 2120ac2dd7e347455215b88163b0a90c9c49e739
+source_rev: 033ff8de58bdd81e425b7b8e8a7acfaff1d008e4
 ---
 
 # Spec-Driven Development
