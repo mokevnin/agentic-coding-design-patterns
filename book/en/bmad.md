@@ -4,7 +4,7 @@ kind: tool
 checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development]
-source_rev: 033ff8de58bdd81e425b7b8e8a7acfaff1d008e4
+source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
 ---
 
 # BMad Method
@@ -18,6 +18,8 @@ BMad Method helps you carry a product decision from a team discussion into the i
 Suppose you're adding scheduled report delivery. The team needs to decide what happens if a recipient loses access after someone creates the schedule. With the `bmad-agent-pm` skill, you record the rule you agreed on with the report owner in a product requirements document (PRD). At each delivery, the service checks whether the recipient still has access.
 
 With `bmad-agent-po`, you split the initiative into two epics, one for configuring schedules and one for delivering reports. When the team picks up delivery, you refine that epic's stories. For the access check, you agree on an acceptance criterion. If access is revoked between two runs, the recipient gets no email on the second run. The team now has an outcome it can test. [BMad's team workflow](https://docs.bmad-method.org/scenarios/plan-a-feature-as-a-team/)
+
+In the delivery epic, you can give the access requirement the ID `E02-REQ-01`. BMad carries that ID into the story and its build plan. If the requirement gets lost when the epic is split, the coverage check shows that no story references it. [Requirement coverage](https://docs.bmad-method.org/reference/ticket-tree/#ticketspy-subcommands)
 
 ## Building in a fresh session
 

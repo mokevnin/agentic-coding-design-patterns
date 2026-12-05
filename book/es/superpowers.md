@@ -1,17 +1,17 @@
 ---
 group: sdd
 kind: tool
-checked_on: 2026-10-31
+checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development, explore-plan-code-commit]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
 ---
 
 # Superpowers
 
-_Comandos y capacidades de Superpowers 7.0.1 comprobados el 31 de octubre de 2026._
+_Comandos y capacidades de Superpowers [7.0.2](https://github.com/obra/superpowers/releases/tag/v7.0.2) comprobados el 4 de diciembre de 2026._
 
-[Superpowers](https://github.com/obra/superpowers), de Jesse Vincent (obra), implementa el [SDD](spec-driven-development.md) como un conjunto de [skills](skills-as-packaged-workflows.md). Entre el diseño y la implementación, las instrucciones fijan puntos de control obligatorios llamados HARD-GATE.
+[Superpowers](https://github.com/obra/superpowers), de Jesse Vincent (obra), implementa el [SDD](spec-driven-development.md) como un conjunto de [skills](skills-as-packaged-workflows.md). Apruebas el diseño antes de que el agente redacte el plan de implementación.
 
 La [guía de Superpowers](https://github.com/obra/superpowers#installation) explica cómo conectarlo a tu agente. Una vez conectado, el pack ayuda a elegir el procedimiento según la tarea: discutir una función nueva, investigar un fallo o ejecutar un plan acordado.
 
@@ -19,7 +19,7 @@ La [guía de Superpowers](https://github.com/obra/superpowers#installation) expl
 
 Al iniciar la sesión, un hook carga `using-superpowers`, que exige comprobar si algún skill es aplicable antes de responder. El agente trata una funcionalidad nueva con `brainstorming` e investiga un bug con `systematic-debugging`.
 
-En `brainstorming` aclaras el objetivo y eliges un enfoque. Un cambio pequeño recibe un diseño escrito breve; un proyecto recibe uno completo. Ambos guardan las alternativas y los motivos de la elección. Revisas el documento antes de implementar.
+Si el objetivo aún no está claro, `brainstorming` te pregunta primero para qué quieres el cambio. Una vez conocido el objetivo, el agente te pregunta de una en una por las decisiones que afectarían al resultado. Si de la petición y del código se desprende un único enfoque, en la primera respuesta recibes un diseño breve para que lo apruebes. Un cambio pequeño recibe un diseño escrito breve; un proyecto recibe uno completo. Ambos guardan las alternativas y los motivos de la elección. Revisas el documento antes de implementar.
 
 ```mermaid
 ---
@@ -35,7 +35,7 @@ flowchart TB
   approval --> plan["Plan → implementación → comprobaciones"]
 ```
 
-En un proyecto, el builder check detecta preguntas que impedirían planificar la construcción. Normalmente lo hace un subagente con contexto nuevo; sin esa herramienta, lo hace el propio agente. Un cambio pequeño pasa directamente a tu revisión. Una petición trivial y clara puede ejecutarse directamente; un spike desechable acordado y el rechazo explícito de la entrevista también tienen excepciones propias. Consulta [brainstorming](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md).
+En un proyecto, el builder check detecta preguntas que impedirían planificar la construcción. Normalmente lo hace un subagente con contexto nuevo; sin esa herramienta, lo hace el propio agente. Un cambio pequeño pasa directamente a tu revisión. Una petición trivial y clara puede ejecutarse directamente; un spike desechable acordado y el rechazo explícito de la entrevista también tienen excepciones propias. Consulta [brainstorming](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/SKILL.md).
 
 Tras aprobar el diseño, `writing-plans` prepara tareas con acciones y comprobaciones. El aislamiento mediante `using-git-worktrees` pertenece a la preparación de la ejecución. `subagent-driven-development` o `executing-plans` ejecuta el plan; `test-driven-development` fija el ciclo TDD. `requesting-code-review` y `receiving-code-review` ayudan a revisar, y `finishing-a-development-branch` termina la rama verificada mediante merge o PR, según elijas. `verification-before-completion` exige comprobar antes de declarar el éxito.
 

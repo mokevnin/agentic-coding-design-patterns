@@ -1,15 +1,15 @@
 ---
 group: sdd
 kind: tool
-checked_on: 2026-11-21
+checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
 ---
 
 # OpenSpec
 
-_Comandos y capacidades de OpenSpec 2.1.1 comprobados el 21 de noviembre de 2026._
+_Comandos y capacidades de OpenSpec [2.3.0](https://github.com/Fission-AI/OpenSpec/releases/tag/v2.3.0) comprobados el 4 de diciembre de 2026._
 
 [OpenSpec](https://github.com/Fission-AI/OpenSpec), de Fission-AI, organiza el [SDD](spec-driven-development.md) alrededor de un **cambio** con las etapas propose, review, apply y archive. Las especificaciones permanentes describen el sistema, y los deltas registran los cambios propuestos a los requisitos.
 
@@ -18,6 +18,8 @@ OpenSpec soporta distintos agentes y asistentes de código, incluidos Claude Cod
 ## Flujo de trabajo
 
 OpenSpec conserva los requisitos entre tareas. Discutes un cambio concreto, revisas la propuesta y después pasas a la implementación. La preparación está descrita en la [guía oficial](https://openspec.dev/docs/installation).
+
+Describe el cambio a `/openspec` para que elija el skill adecuado. En una sesión nueva también puedes preguntarle qué queda por hacer. Si falta un skill, el agente te indica cuál debes añadir. También puedes invocar cada procedimiento directamente.
 
 El skill `/openspec-explore` ayuda a investigar el código y comparar enfoques. Cuando la tarea está clara, `/openspec-propose` prepara un paquete: el motivo del cambio, los deltas de requisitos, el enfoque técnico y las tareas. Compruebas que describe el comportamiento esperado, incluidos los errores y los casos límite.
 
@@ -49,10 +51,12 @@ Hasta que se acepta el delta, la especificación permanente describe el comporta
 Por ejemplo, quieres cambiar la política de desactivación de webhooks:
 
 ```text
-/openspec-propose desactivar el webhook tras diez fallos seguidos
+/openspec desactivar el webhook tras diez fallos seguidos
 ```
 
-El agente prepara la propuesta, revisas el nuevo umbral y los escenarios, y después pasas a la implementación. En Codex, los skills se invocan con `$`, como `$openspec-propose`; elige el skill disponible en el menú de tu agente.
+El agente prepara la propuesta, revisas el nuevo umbral y los escenarios, y después pasas a la implementación. En Codex, los skills se invocan con `$`, como `$openspec`; elige el skill disponible en el menú de tu agente.
+
+Si los requisitos del webhook están en un ticket vinculado, pídele al agente que contraste la propuesta con el ticket antes de empezar la implementación. Puedes asociar esa acción a ese momento del proceso y elegir si el agente la ejecuta directamente o si te pide permiso primero. El agente necesita acceso al tracker para hacer la comparación. [Acciones del ciclo de vida de OpenSpec](https://openspec.dev/docs/lifecycle-actions)
 
 ## Artefactos
 

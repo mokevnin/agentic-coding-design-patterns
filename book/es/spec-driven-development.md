@@ -2,7 +2,7 @@
 group: sdd
 status: draft
 related: [big-spec-up-front, explore-plan-code-commit, premature-specification, give-agent-a-way-to-verify, writer-reviewer]
-source_rev: 033ff8de58bdd81e425b7b8e8a7acfaff1d008e4
+source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
 ---
 
 # Desarrollo orientado a especificaciones
@@ -116,6 +116,8 @@ Las variantes de entrada se describen en [Kiro](https://kiro.dev/blog/specs-bugf
 El agente implementa el alcance acordado y ejecuta las verificaciones de los criterios de aceptación. Al terminar, vincula cada escenario importante con un test, una ejecución de extremo a extremo u otro resultado observable. Los [registros del entorno](give-agent-a-way-to-verify.md) deben mostrar qué se comprobó, qué falló y qué aún no se ha ejecutado. Una lista de tareas completada y una compilación correcta no confirman por sí solas todos los requisitos.
 
 Si el código incumple los requisitos vigentes, corrige la implementación. Si cambian los propios requisitos, acuerda la especificación y actualiza las verificaciones junto con el código. Un [revisor independiente](writer-reviewer.md) contrasta el resultado con la intención y busca casos omitidos. Las evidencias de cumplimiento de los criterios ayudan a esta revisión, pero no hacen innecesaria la revisión de la implementación.
+
+Cuando un requisito afecta a varios tickets, conserva su identificador en cada uno. Así, al revisar el resultado, puedes ver qué tareas deben cumplir el requisito y de qué escenarios aún faltan pruebas.
 
 #### Flujos ya preparados
 

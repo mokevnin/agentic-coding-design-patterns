@@ -4,7 +4,7 @@ kind: tool
 checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development]
-source_rev: 033ff8de58bdd81e425b7b8e8a7acfaff1d008e4
+source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
 ---
 
 # BMad Method
@@ -18,6 +18,8 @@ BMad Method te ayuda a llevar una decisión de producto desde la conversación c
 Imagina que vas a añadir el envío programado de informes. El equipo tiene que decidir qué ocurre si un destinatario pierde el acceso después de que alguien programe el envío. Con el skill `bmad-agent-pm`, recoges en el documento de requisitos del producto (PRD) la regla que has acordado con la persona responsable del informe. En cada envío, el servicio comprueba si el destinatario aún tiene acceso.
 
 Con `bmad-agent-po`, divides la iniciativa en dos épicas, una para programar los envíos y otra para entregar los informes. Cuando el equipo empieza a trabajar en la entrega, detallas las historias de esa épica. Para la comprobación de acceso, acuerdas un criterio de aceptación. Si se revoca el acceso entre dos envíos, el destinatario no recibe el segundo correo. El equipo ya puede verificar ese resultado. [Flujo de trabajo en equipo con BMad](https://docs.bmad-method.org/scenarios/plan-a-feature-as-a-team/)
+
+En la épica de entrega puedes asignar el identificador `E02-REQ-01` al requisito de acceso. BMad conserva ese identificador en la historia y en el plan de implementación. Si el requisito se pierde al dividir la épica, la comprobación de cobertura muestra que ninguna historia lo referencia. [Cobertura de requisitos](https://docs.bmad-method.org/reference/ticket-tree/#ticketspy-subcommands)
 
 ## Implementación en una sesión nueva
 

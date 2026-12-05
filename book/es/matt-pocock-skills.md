@@ -1,21 +1,21 @@
 ---
 group: sdd
 kind: tool
-checked_on: 2026-10-31
+checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development, explore-plan-code-commit]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
 ---
 
 # Skills de Matt Pocock
 
-_Comandos y capacidades de mattpocock/skills (4ae2317) comprobados el 31 de octubre de 2026._
+_Comandos y capacidades de mattpocock/skills ([72188b2](https://github.com/mattpocock/skills/tree/72188b29f453b07d5759c56e303e1542cb1cea92)) comprobados el 4 de diciembre de 2026._
 
 [El pack de skills de Matt Pocock](https://github.com/mattpocock/skills) implementa el [desarrollo orientado a especificaciones](spec-driven-development.md) mediante un conjunto de [procedimientos para el agente de código](skills-as-packaged-workflows.md). La especificación y los tickets vinculados van al **tracker**, donde el equipo sigue con su trabajo habitual.
 
 ## Preparar el proceso
 
-Conecta el pack siguiendo la [guía del autor](https://github.com/mattpocock/skills#installation-30-second-setup). Después ejecuta una vez `/setup-matt-pocock-skills`: acordará contigo el tracker, las etiquetas de triaje y la ubicación de los documentos del dominio. Los procedimientos posteriores usan esos acuerdos, de modo que las especificaciones y los tickets llegan al lugar habitual del equipo.
+Conecta el pack siguiendo la [guía del autor](https://github.com/mattpocock/skills#installation-30-second-setup). Después ejecuta una vez `/setup-matt-pocock-skills`. El skill comprueba dónde gestiona el equipo las tareas y dónde guarda los documentos de dominio. Si tienes instalado `triage`, también acuerda contigo las etiquetas del tracker.
 
 ## Flujo de trabajo
 
@@ -24,8 +24,8 @@ El proceso principal consta de varias fases.
 1. **Entrevista.** `/grill-me` plantea, mediante `grilling`, rondas de preguntas independientes con recomendaciones. Las preguntas que dependen de puntos sin resolver pasan a la siguiente ronda. Los hechos los busca el skill en el código; las decisiones las acuerda con el humano. `/grill-with-docs` guarda además los términos en _GLOSSARY.md_ y las decisiones arquitectónicas en ADR mediante `domain-modeling`.
 2. **Especificación.** `/to-spec` reúne los requisitos de la discusión y publica un documento con la etiqueta `ready-for-agent`. No incluye rutas de archivos concretas ni listados ordinarios, porque caducan rápido. La excepción es un fragmento breve de un prototipo que fija con más precisión una decisión tomada, por ejemplo un modelo de estados. Los límites de testing el skill los acuerda con el usuario.
 3. **Tareas.** `/to-tickets` crea tickets trazadores, cada uno con un resultado verificable propio y enlaces de bloqueo. El agente elige un ticket cuyas dependencias estén cerradas. Para una refactorización mecánica amplia se usa expand–contract.
-4. **Implementación.** `/implement` ejecuta la tarea con `/tdd` en los límites acordados y lanza la comprobación de tipos y los tests.
-5. **Revisión.** `/code-review` comprueba los estándares del proyecto y los requisitos de la especificación en contextos separados.
+4. **Implementación.** `/implement` busca el ticket y su especificación por la referencia, usa `tdd` en los límites acordados y ejecuta las comprobaciones. Después crea un commit en la rama actual y llama a `code-review`. Las correcciones de la revisión van en otro commit.
+5. **Revisión.** `/code-review` comprueba los estándares del proyecto y los requisitos de la especificación en contextos separados. Si el skill no encuentra la especificación original y confirmas que no existe, el informe recoge solo la revisión de estándares.
 
 El diagrama muestra qué artefactos conectan la conversación con la implementación.
 
@@ -50,7 +50,7 @@ Otros skills dan soporte a etapas adicionales del trabajo.
 - `/wayfinder` crea un mapa de preguntas de investigación para una idea grande.
 - `/triage` lleva las incidencias entrantes hasta un brief y el estado de lista para trabajar.
 - `/prototype` pone a prueba una pregunta de diseño. Para la lógica crea un archivo HTML independiente con escenarios controlables; para la UI, varias variantes intercambiables. El prototipo se conserva en una rama separada enlazada desde la tarea.
-- `/implement-spec` lleva una especificación completa a través de sus tickets, implementación y verificación.
+- Para una especificación completa, `/implement-spec` asigna cada ticket desbloqueado a un agente con su propio árbol de trabajo. Los cambios se reúnen en una rama de integración, donde el skill revisa el resultado frente a toda la especificación. [Flujo de implementación](https://github.com/mattpocock/skills/blob/72188b29f453b07d5759c56e303e1542cb1cea92/skills/engineering/implement-spec/SKILL.md)
 - `/retro` analiza una sesión y propone mejoras del flujo de trabajo.
 - `/handoff` traspasa el estado del trabajo a la siguiente sesión.
 - `/diagnosing-bugs` organiza el [diagnóstico mediante hipótesis](hypothesis-driven-debugging.md).
@@ -62,7 +62,7 @@ Otros skills dan soporte a etapas adicionales del trabajo.
 
 | Artefacto | Dónde vive |
 | ---------- | ----------- |
-| Especificación (PRD) | Una issue del tracker con la etiqueta `ready-for-agent` |
+| Especificación (PRD) | Un ticket con la etiqueta `ready-for-agent` o un archivo _spec.md_ en el directorio de la funcionalidad del tracker local |
 | Tickets con enlaces de bloqueo | El tracker (o archivos en _.scratch/\<funcionalidad\>/issues/_, si el tracker es local) |
 | _GLOSSARY.md_ | Raíz del repositorio: el glosario de dominio |
 | ADR | _docs/adr/_: decisiones arquitectónicas |

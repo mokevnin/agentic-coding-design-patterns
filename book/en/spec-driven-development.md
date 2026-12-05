@@ -2,7 +2,7 @@
 group: sdd
 status: draft
 related: [big-spec-up-front, explore-plan-code-commit, premature-specification, give-agent-a-way-to-verify, writer-reviewer]
-source_rev: 033ff8de58bdd81e425b7b8e8a7acfaff1d008e4
+source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
 ---
 
 # Spec-Driven Development
@@ -116,6 +116,8 @@ Entry-point variants are described by [Kiro](https://kiro.dev/blog/specs-bugfix-
 The agent implements the agreed scope and runs checks for the acceptance criteria. At completion, match each significant scenario to a test, an end-to-end run or another observable result. The [environment's records](give-agent-a-way-to-verify.md) should show what was checked, what failed and what has not been run. A completed task list and a successful build do not by themselves confirm every requirement.
 
 If the code violates current requirements, fix the implementation. If the requirements themselves change, agree on the specification and update checks together with the code. An [independent reviewer](writer-reviewer.md) compares the result with the intent and looks for missed cases. Evidence that criteria were met helps this review, but does not make implementation review unnecessary.
+
+When a requirement spans several tickets, carry its identifier into each one. During review you can then see which tasks should deliver the requirement and which scenarios still need evidence.
 
 #### Ready-made workflows
 

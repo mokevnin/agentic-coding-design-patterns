@@ -1,21 +1,21 @@
 ---
 group: sdd
 kind: tool
-checked_on: 2026-10-31
+checked_on: 2026-12-04
 status: draft
 related: [spec-driven-development, explore-plan-code-commit]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: cfd9096d486434273a57b9cd2ac54deabd0bc72e
 ---
 
 # Matt Pocock's Skills
 
-_Commands and capabilities of mattpocock/skills (4ae2317) checked on October 31, 2026._
+_Commands and capabilities of mattpocock/skills ([72188b2](https://github.com/mattpocock/skills/tree/72188b29f453b07d5759c56e303e1542cb1cea92)) checked on December 4, 2026._
 
 [Matt Pocock's skill pack](https://github.com/mattpocock/skills) implements [spec-driven development](spec-driven-development.md) as a set of [procedures for a coding agent](skills-as-packaged-workflows.md). The specification and its linked tickets go into the **issue tracker**, where the team carries on with its usual work.
 
 ## Preparing the workflow
 
-Connect the pack using the [author's guide](https://github.com/mattpocock/skills#installation-30-second-setup). Then run `/setup-matt-pocock-skills` once: it agrees the tracker, triage labels and domain-document locations with you. Subsequent procedures use those decisions, so specifications and tickets land where your team normally works.
+Connect the pack using the [author's guide](https://github.com/mattpocock/skills#installation-30-second-setup). Then run `/setup-matt-pocock-skills`. The skill checks where your team tracks issues and keeps domain documents. If you have installed `triage`, it also asks you to agree on tracker labels.
 
 ## Workflow
 
@@ -24,8 +24,8 @@ The main process consists of several phases.
 1. **Interview.** `/grill-me` runs rounds of independent questions with recommendations through `grilling`. Questions that depend on unresolved points move to the next round. The skill looks up facts in the code and agrees on decisions with the human. `/grill-with-docs` additionally saves terms to _GLOSSARY.md_ and architectural decisions to ADRs through `domain-modeling`.
 2. **Specification.** `/to-spec` gathers the requirements from the discussion and publishes a document with the `ready-for-agent` label. Concrete file paths and ordinary listings are left out because they quickly go stale. The exception is a short excerpt from a prototype that captures an agreed decision more precisely, such as a state model. The skill agrees on the testing boundaries with the user.
 3. **Tasks.** `/to-tickets` creates tracer-bullet tickets, each with a self-contained verifiable result and blocking links. The agent picks a ticket whose dependencies are closed. Broad mechanical refactoring uses expand–contract.
-4. **Implementation.** `/implement` carries out the task with `/tdd` at the agreed boundaries and runs type checks and tests.
-5. **Review.** `/code-review` checks the project standards and the specification requirements in separate contexts.
+4. **Implementation.** `/implement` fetches the ticket and its linked specification by reference, uses `tdd` at the agreed boundaries and runs checks. It then commits to the current branch and calls `code-review`. Review fixes go into a follow-up commit.
+5. **Review.** `/code-review` checks the project standards and the specification requirements in separate contexts. If the skill cannot find the originating spec and you confirm there is none, the report covers only the standards review.
 
 The diagram shows which artifacts connect the conversation with the implementation.
 
@@ -50,7 +50,7 @@ Additional skills support other stages of the work.
 - `/wayfinder` builds a map of investigation questions for a large idea.
 - `/triage` takes incoming issues to a brief and a ready status.
 - `/prototype` tests a design question. For logic it creates a standalone HTML file with controllable scenarios; for UI, several switchable variants. The prototype is kept in a separate branch linked from the task.
-- `/implement-spec` carries a whole specification through its tickets, implementation and verification.
+- For a whole specification, `/implement-spec` assigns each unblocked ticket to an agent in its own worktree. The changes come together on an integration branch, where the skill runs a review against the full specification. [Implementation workflow](https://github.com/mattpocock/skills/blob/72188b29f453b07d5759c56e303e1542cb1cea92/skills/engineering/implement-spec/SKILL.md)
 - `/retro` examines a session and proposes workflow improvements.
 - `/handoff` passes the state of the work to the next session.
 - `/diagnosing-bugs` organizes [hypothesis-driven debugging](hypothesis-driven-debugging.md).
@@ -62,7 +62,7 @@ Additional skills support other stages of the work.
 
 | Artifact | Where it lives |
 | ---------- | ----------- |
-| Specification (PRD) | An issue in the tracker with the `ready-for-agent` label |
+| Specification (PRD) | An issue labelled `ready-for-agent`, or _spec.md_ in the local tracker’s feature directory |
 | Tickets with blocking links | The tracker (or files in _.scratch/\<feature\>/issues/_ if the tracker is local) |
 | _GLOSSARY.md_ | Repository root: the domain glossary |
 | ADR | _docs/adr/_: architectural decisions |
