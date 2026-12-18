@@ -19,7 +19,5 @@ Russian, English, and Spanish are welcome; participation requires a GitHub accou
 | Approved scenarios — review readable inputs and expected results instead of many test functions. | `approved-scenario-fixtures` | [Discuss / vote](https://github.com/mokevnin/agentic-coding-design-patterns/issues/13) |
 | Independent acceptance — check the result with scenarios the implementing agent cannot reshape to fit its code. | `held-out-acceptance-scenarios` | [Discuss / vote](https://github.com/mokevnin/agentic-coding-design-patterns/issues/14) |
 | Mutation-guided test hardening — find faults that tests miss and strengthen their assertions. | `mutation-guided-test-hardening` | [Discuss / vote](https://github.com/mokevnin/agentic-coding-design-patterns/issues/15) |
-| Reviewable delivery — remove task residue and assemble the change, rationale and verification evidence for acceptance. | `reviewable-agent-delivery` | [Discuss / vote](https://github.com/mokevnin/agentic-coding-design-patterns/issues/17) |
 | Recovery points — preserve verified states so failed attempts can be undone in bounded steps. | `verified-recovery-points` | [Discuss / vote](https://github.com/mokevnin/agentic-coding-design-patterns/issues/19) |
 | Guided manual procedure — have the agent prepare an interactive procedure for human actions and collect their results. | `guided-manual-procedure` | Discussion not opened yet |
-| Bounded retries — when progress stops, preserve findings and change the approach or hand off the task. | `bounded-retry-escalation` | Discussion not opened yet |

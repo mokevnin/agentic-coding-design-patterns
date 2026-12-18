@@ -2,7 +2,7 @@
 group: task-setting
 status: draft
 related: [spec-driven-development, premature-specification, writer-reviewer, reflection]
-source_rev: 41f20b64d89358e2498c46bae2c21a0f13ac74f4
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Four Phases
@@ -23,7 +23,7 @@ A detailed prompt can lock in a mistake too. If you dictate the implementation i
 
 ## Solution
 
-Walk the agent through the four phases in order. The first two run in plan mode, and no code changes in them.
+Guide the agent through the four phases in order. Use plan mode to investigate and choose an approach during the first two phases. Start implementation once you approve the plan.
 
 1. **Explore.** The agent reads the relevant code and gathers context, but edits nothing.
 2. **Plan.** The agent describes the approach, the order of changes and the risks. Before you read the plan, a reviewer with a fresh context checks it: it looks for gaps, contradictions with the code and steps that nothing can verify. The author fixes the plan based on the findings. Then you read the plan and clarify the constraints before the agent moves on to the code.
@@ -85,7 +85,7 @@ A one-line or mechanical edit is usually easier to ask for directly, without a s
 
 ## Implementation
 
-1. Turn on plan mode so the agent doesn't edit code until you approve the approach.
+1. Enter plan mode. If the investigation requires read-only access, enforce it with [permissions](executable-guardrails.md).
 2. Give the agent the task or a link to the ticket. Ask it to study the code before drafting the plan.
 3. Before reading the plan, hand it for review to a subagent with a fresh context, as in the [Writer and Reviewer](writer-reviewer.md) pattern. The author works the findings you agree with into the plan.
 4. Read the plan. Clarify hidden constraints, discuss alternatives and strike out unnecessary work.
@@ -147,7 +147,7 @@ You dropped the convert-on-read option right away, while discussing the plan —
 
 ## Known uses
 
-- **Claude Code** supports plan mode. This workflow is described in [Claude Code best practices](https://code.claude.com/docs/en/best-practices).
+- In **Claude Code**, [plan mode](https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode) usually restricts editing tools. A shell command can still change a file. When `/plan` opens a sidebar, the current permissions remain in effect.
 - Other agents have similar modes: plan mode in Cursor and architect mode in aider.
 - **Spec-driven development tools** record the result of each phase in documents and link the phases with commands.
 
@@ -156,4 +156,5 @@ You dropped the convert-on-read option right away, while discussing the plan —
 - [Spec-Driven Development](spec-driven-development.md) records the specification, plan and tasks in documents so the work can be continued in another session.
 - [Premature Specification](premature-specification.md) happens when the plan is spelled out in detail before the task is understood.
 - [Writer and Reviewer](writer-reviewer.md) describes a check by a fresh agent. Here the same technique is applied to the plan rather than to the diff.
+- [Reviewable Delivery](reviewable-agent-delivery.md) picks up the export example after the PR opens.
 - [Reflection](reflection.md) is a cheaper option: the agent checks its own plan against criteria in the same window, but misses more than a separate reviewer.

@@ -2,7 +2,7 @@
 group: task-setting
 status: draft
 related: [spec-driven-development, premature-specification, writer-reviewer, reflection]
-source_rev: 41f20b64d89358e2498c46bae2c21a0f13ac74f4
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Cuatro fases
@@ -23,7 +23,7 @@ Un prompt detallado también puede fijar un error. Si dictas en él la implement
 
 ## Solución
 
-Guía al agente por las cuatro fases en orden. Las dos primeras transcurren en modo de planificación, y en ellas el código no cambia.
+Guía al agente por las cuatro fases en orden. Dedica las dos primeras a investigar y elegir un enfoque en modo de planificación. Pasa a la implementación cuando apruebes el plan.
 
 1. **Exploración.** El agente lee el código necesario y reúne contexto, pero no modifica nada.
 2. **Plan.** El agente describe el enfoque, el orden de los cambios y los riesgos. Antes de que leas el plan, lo revisa un revisor con contexto fresco: busca huecos, contradicciones con el código y pasos que no hay con qué comprobar. El autor corrige el plan según los hallazgos. Después lees el plan y precisas las restricciones antes de que el agente se ponga con el código.
@@ -85,7 +85,7 @@ Un cambio de una línea o mecánico suele ser más fácil de pedir directamente,
 
 ## Implementación
 
-1. Activa el modo de planificación para que el agente no toque el código hasta que apruebes el enfoque.
+1. Activa el modo de planificación. Si la investigación requiere acceso de solo lectura, impón ese límite mediante [permisos](executable-guardrails.md).
 2. Pasa al agente la tarea o un enlace al ticket. Pídele que estudie el código antes de redactar el plan.
 3. Antes de leer el plan, entrégalo para revisión a un subagente con contexto fresco, como en el patrón [Escritor y revisor](writer-reviewer.md). Los hallazgos con los que estés de acuerdo, el autor los incorpora al plan.
 4. Lee el plan. Precisa las restricciones ocultas, discute alternativas y tacha el trabajo sobrante.
@@ -147,7 +147,7 @@ La opción de convertir al leer la descartaste enseguida, mientras discutíais e
 
 ## Usos conocidos
 
-- **Claude Code** admite el modo de planificación. Este flujo de trabajo se describe en [Claude Code best practices](https://code.claude.com/docs/en/best-practices).
+- En **Claude Code**, el [modo de planificación](https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode) suele restringir las herramientas de edición. Un comando de la terminal aún puede modificar archivos. Si `/plan` abre un panel lateral, se mantienen los permisos actuales.
 - Otros agentes tienen modos parecidos: plan mode en Cursor y architect mode en aider.
 - **Las herramientas de desarrollo orientado a especificaciones** registran el resultado de cada fase en documentos y enlazan las fases con comandos.
 
@@ -156,4 +156,5 @@ La opción de convertir al leer la descartaste enseguida, mientras discutíais e
 - [Desarrollo orientado a especificaciones](spec-driven-development.md) registra la especificación, el plan y las tareas en documentos para que el trabajo pueda continuar en otra sesión.
 - [Especificación prematura](premature-specification.md) surge cuando el plan se detalla antes de entender la tarea.
 - [Escritor y revisor](writer-reviewer.md) describe la revisión por un agente fresco. Aquí se aplica la misma técnica al plan y no al diff.
+- [Entrega para revisión](reviewable-agent-delivery.md) retoma el ejemplo de la exportación una vez abierta la PR.
 - [Reflexión](reflection.md) es una opción más barata: el agente revisa su propio plan según criterios en la misma ventana, pero se le escapa más que a un revisor aparte.

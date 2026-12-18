@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, executable-guardrails, agents-md-memory, writer-reviewer, bloated-agents-md]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
 ---
 
 # Quality Gates
@@ -23,9 +23,9 @@ Projects often have linters already, but they don't work as a gate. Some print w
 
 ## Solution
 
-Turn every unambiguously checkable rule into a tool that exits non-zero on a violation. One `check` command runs all checks, and CI calls the same command, so a local run and CI cannot drift apart.
+Turn each unambiguous rule into a tool that exits with a nonzero code on a violation. Group the checks under one `check` command and run it locally and in CI.
 
-The checks sit on three tiers. Before a commit, changed files are checked in seconds: formatting, linters, secrets, commit message format. Before a push, the whole project is checked: types, the full lint, dependencies. CI runs everything, including checks that need the network or a database. A hook is a convenience; only CI is a gate, because it can't be skipped.
+Run quick checks on changed files before committing, then lint and type-check the whole project before pushing. Run the full suite in CI, including database checks. To block a merge on failure, require the check in the target branch protection rules.
 
 _AGENTS.md_ records the command and the rule: a change is not done until `check` passes. The agent runs it on its own, reads the diagnostics and fixes the code. Rules are never turned off to get a green build: an exception is narrow, one path and one rule, with a reason and a human decision. On old code a new check fails, so introduce it with a baseline: new violations fail the build, old ones are listed and worked through gradually. Every check is seen failing once; otherwise nobody knows it works.
 
@@ -43,7 +43,7 @@ flowchart TB
   agent["The agent makes a change"]
   commit["Before commit<br/>changed files, seconds"]
   push["Before push<br/>whole project"]
-  ci["CI<br/>all checks, can't be skipped"]:::accent
+  ci["CI<br/>required checks"]:::accent
   merge["Merge"]
   fix["Diagnostics:<br/>what is violated and where"]:::warn
   agent --> commit --> push --> ci --> merge
@@ -53,14 +53,14 @@ flowchart TB
   fix --> agent
 ```
 
-The agent gets the error at the earliest tier that catches it and fixes it before review. If the hook was skipped or a teammate never installed it, CI stops the same violation.
+If a teammate skips a local hook, the required CI check should catch the violation. Verify in the logs that the check ran on the change being merged. [GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), for example, can allow a merge when a required check reports `skipped`.
 
 ## Participants / Components
 
 - **A check tool** — linter, type checker, architecture rules, secret scanner — exits non-zero on a violation.
 - **The `check` command** runs all checks the same way on a developer's machine and in CI.
 - **Hooks** run the fast part of the checks before commit and push.
-- **CI** runs everything and protects the target branch.
+- **CI** reports the result. **Branch protection** decides whether the change can merge.
 - **A baseline** records existing violations so that only new ones fail.
 - **The agent** runs `check`, reads the diagnostics and fixes the code.
 - **The developer** chooses the rules, approves exceptions and turns recurring review comments into checks.
@@ -109,18 +109,30 @@ This is a plain prompt. When the same comment shows up in review a second time, 
 Turn this comment into a check so CI catches it on its own
 ```
 
+#### Testing a new rule
+
+Use a plain prompt to see which PRs a proposed rule would have held up. Log decisions first while keeping existing restrictions in force. Inspect false alarms and missed violations. Then use a test PR to confirm that a violation blocks merging and the author cannot approve a change weakening the rule on their own.
+
+##### Example
+
+> Which recent PRs would have needed a billing owner to review them?
+
+A path rule catches a typo in a refund email but misses a change to refund permissions in a shared module. Clarify which changes require the owner's decision and retest both cases.
+
 ### Claude Code
 
-Checked against Claude Code and the [hooks documentation](https://code.claude.com/docs/en/hooks) on 2026-11-21.
+Checked against the [Claude Code hooks documentation](https://code.claude.com/docs/en/hooks) on 2026-12-17.
 
 #### A check before the reply ends
 
-A Stop hook is a built-in Claude Code feature. The hook runs a command when Claude is about to finish its reply. If the check fails, Claude gets its output and keeps working instead of reporting that it's done. Hooks from the project settings are committed with the code and apply to the whole team. Put the fast part of the checks into such a hook and leave the full set to CI.
+The built-in Stop hook runs a command as Claude finishes a reply. If a test exits with 1 and the hook passes that code through, Claude Code can treat it as a hook error and finish by default. To send Claude back to work, the command hook should [signal a block](https://code.claude.com/docs/en/hooks#exit-code-2-behavior-per-event) with exit code 2 and write diagnostics to `stderr`.
+
+Try a deliberately broken test in a disposable checkout. Confirm that Claude saw the cause of the failure. Set a [retry limit](bounded-retry-escalation.md). The [built-in counter](https://code.claude.com/docs/en/hooks#stop) of consecutive blocks resets on a tool call. Keep the full suite in CI.
 
 ##### Example
 
 ```text
-Add a hook for the whole team: run the fast checks before finishing a reply and keep working until they pass
+Run the fast project checks in a Stop hook with a retry limit
 ```
 
 ### Codex
@@ -165,6 +177,7 @@ The agent publishes the event, removes the unused package and reruns `check`. Th
 ## Known uses
 
 - **Dev Quality Gates** collects one tool per job, describes the run tiers, baselines and exceptions, and gives the agent adoption instructions.
+- The [Claude Code team](https://claude.dev/blog/our-prs-doubled-every-45-days/) tests proposed rules on historical changes to see which ones would have required a human reviewer.
 - **This book's repository** runs jactionlint, betterleaks, typos, rumdl, agnix and oxlint with one `mise run check` command through hk, and CI calls the same command.
 - **Boris Cherny** says he turns recurring review comments into lint rules by tagging `@claude` right in the PR ([podcast](https://youtu.be/julbw1JuAz0?t=2715)).
 - **Birgitta Böckeler** describes dependency rules and linters with repair advice as maintainability sensors for the agent ([article](https://martinfowler.com/articles/sensors-for-coding-agents.html)).

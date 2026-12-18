@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [scheduled-maintenance, give-agent-a-way-to-verify, design-it-twice, domain-context-file, tracer-bullet-tickets, agents-md-phrases]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Refactorización
@@ -83,6 +83,8 @@ Empieza donde cambiar algo ya resulta difícil. El agente muestra qué lugares t
 Un agente que busca el diff mínimo puede repetir un defecto del código vecino. Permítele proponer una mejora más amplia y explicar el beneficio; tú eliges su alcance considerando la causa de la dificultad y los requisitos actuales.
 
 El plan debe mostrar el contrato existente y una comprobación que lo observe. En un cálculo pueden ser los resultados y el redondeo; en un reembolso, también las peticiones repetidas, el orden de escrituras y mensajes y el tratamiento de errores. Si las comprobaciones ya fallan, averigua primero por qué: necesitas un estado inicial que entiendas. Tras editar, el agente ejecuta las comprobaciones pertinentes y el `check` general del proyecto.
+
+Si puedes ejecutar por separado el cálculo anterior y el nuevo, [compáralos con las mismas entradas](give-agent-a-way-to-verify.md). Registra las diferencias antes de retirar el código anterior. Corrige los fallos del comportamiento anterior en una tarea aparte.
 
 Mantén el cambio centrado en la tarea, incluyendo todas las actualizaciones necesarias de llamadas y tests. Si el equipo controla a todos los consumidores de una interfaz interna, puedes actualizarlos en un único cambio coordinado. Para una API externa, considera el contrato de compatibilidad. Divide una sustitución amplia en expand–contract: añade la nueva forma, migra a los consumidores y después elimina la antigua; los [tickets trazadores](tracer-bullet-tickets.md) describen este orden.
 

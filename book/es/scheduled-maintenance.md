@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [refactoring, agents-md-memory, domain-context-file, bloated-agents-md, private-agent-memory, skills-as-packaged-workflows, writer-reviewer, executable-guardrails, design-it-twice, give-agent-a-way-to-verify, tracer-bullet-tickets]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Mantenimiento programado
@@ -109,6 +109,8 @@ El skill carga `writing-for-agents` como guía de estilo y lee la transcripción
 Lánzalo justo después de una sesión en la que el agente se atascó: muchas correcciones, una vuelta atrás, una búsqueda larga, un error repetido. Implementa las propuestas aceptadas en esa misma sesión.
 
 Tras aceptar un cambio, comprueba si el fallo original se repite en las siguientes sesiones del equipo. Ante un cambio discutido, compara el proceso anterior y el nuevo con la misma tarea mediante un [eval](agent-workflow-evals.md). Conserva las reglas, los skills o las comprobaciones que ayudan; elimina los añadidos inútiles. Este [ciclo de retroalimentación](https://martinfowler.com/articles/reduce-friction-ai/feedback-flywheel.html) convierte una corrección individual en una mejora compartida. Guarda el resultado en el repositorio para que ayude también a tus compañeros.
+
+Prueba a eliminar una revisión intermedia en copias de varias tareas anteriores. Mantén las mismas pruebas de aceptación y compara el tiempo invertido y los defectos omitidos. Conserva la revisión para las tareas donde detecta fallos que de otro modo llegarían a los usuarios. Este [experimento con comprobaciones redundantes](https://claude.dev/blog/unhobbling-agent-harnesses/) resulta especialmente útil al cambiar de modelo.
 
 ##### Ejemplo
 

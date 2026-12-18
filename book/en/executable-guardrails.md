@@ -2,7 +2,7 @@
 group: context
 status: draft
 related: [agents-md-memory, give-agent-a-way-to-verify, quality-gates, isolated-parallel-work]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Executable Guardrails
@@ -30,7 +30,7 @@ Separate rules into **guidance** and **invariants**. Keep guidance in project me
 1. **A sandbox** restricts the available directories, network, and processes.
 2. **Permissions** pre-approve a narrow set of safe actions and require a human decision outside it.
 3. **A pre-action hook** checks the intent before execution and blocks what is forbidden.
-4. **A post-action or stop hook** checks the result and does not let the work be declared finished without the required signal.
+4. **A post-action hook** reports on an operation that has already run. **A Stop hook** can send a failure back to the agent as it finishes a reply.
 5. **CI** repeats critical checks outside the agent session and protects the target branch.
 
 A guardrail should check a narrow condition and explain the reason for a denial. Along with the denial, return an allowed next step. The agent can then keep working inside the allowed area without constant approvals.
@@ -96,7 +96,7 @@ The requirement "the architecture should be simple" has no unambiguous quick che
 2. Start with writing and publishing: allow edits in the working directory and tests, and leave `git push` and the network for approval.
 3. Put the boundary at the right layer. The OS sandbox restricts file and network access; a pre-tool hook checks a specific command; tests and CI check the quality of the result.
 4. In the denial response, name the rule and the allowed next step.
-5. Check that the mechanism blocks the forbidden action and lets the nearest allowed one through. Add checks for input escaping and timeouts.
+5. Test an allowed action, the closest forbidden one and a failure of the check itself. Simulate a timeout on a harmless operation in a test environment. If policy requires a verdict, confirm the operation never ran. Test input escaping too.
 6. Keep a minimal audit of decisions, but do not record tokens, the contents of secret files, or complete user data.
 7. Analyze false blocks and refine the specific condition that caused them.
 
@@ -106,7 +106,7 @@ The agent may change the service in _./app_, run tests, and read documentation. 
 
 > Work within the task and prefer reversible changes.
 
-Ask the agent to express these boundaries in its sandbox and permissions. Project settings are committed, so the boundaries apply to the whole team.
+Ask the agent to configure its sandbox and permissions. Commit shared rules and verify them in each environment where you run the agent.
 
 ```text
 Set up permissions: write only in ./app and ./docs, make test without asking, git push with approval, network only to registry.npmjs.org
@@ -158,6 +158,7 @@ This hook protects the moment of the commit. It does not prevent writing the fil
 
 - **GitHub Copilot hooks** run commands at key points of a session. A pre-tool hook can allow or deny a tool call; other hooks check state and keep an audit.
 - **Claude Code sandboxing** sets file system and network restrictions at the OS level, including child processes, and allows free work inside the allowed area.
+- **Claude Code** often lets an action proceed if a hook crashes or times out. For a mandatory restriction, [block the action on failure](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails). Cloud threads in [Projects](https://code.claude.com/docs/en/claude-projects#what-threads-pick-up-from-your-repositories) skip hooks and permission rules from repository settings.
 - **Git hooks and CI** apply the same principle to commit format, tests, and branch rules.
 
 The mechanisms are described in the [GitHub Copilot hooks](https://docs.github.com/en/copilot/concepts/customizations/hooks) documentation and the article on [Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing).

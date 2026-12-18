@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [refactoring, agents-md-memory, domain-context-file, bloated-agents-md, private-agent-memory, skills-as-packaged-workflows, writer-reviewer, executable-guardrails, design-it-twice, give-agent-a-way-to-verify, tracer-bullet-tickets]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Scheduled Maintenance
@@ -109,6 +109,8 @@ The skill loads `writing-for-agents` as a style guide and reads the session tran
 Run it right after a session where the agent got stuck: many corrections, a rollback, a long search, a repeated mistake. Implement the accepted proposals in that same session.
 
 After an accepted change, check whether the original failure recurs in subsequent team sessions. For a disputed change, compare the old and new workflow on the same task with an [eval](agent-workflow-evals.md). Keep rules, skills or checks that help; remove scaffolding that does not. This [feedback cycle](https://martinfowler.com/articles/reduce-friction-ai/feedback-flywheel.html) turns an individual correction into a shared improvement. Store the result in the repository so teammates benefit too.
+
+Try removing one intermediate review pass on copies of several past tasks. Keep acceptance checks fixed and compare time spent and defects missed. Keep the pass for tasks where it catches bugs that would otherwise reach users. This [experiment with redundant checks](https://claude.dev/blog/unhobbling-agent-harnesses/) is particularly useful after a model change.
 
 ##### Example
 

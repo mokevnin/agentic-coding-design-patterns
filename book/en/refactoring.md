@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [scheduled-maintenance, give-agent-a-way-to-verify, design-it-twice, domain-context-file, tracer-bullet-tickets, agents-md-phrases]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Refactoring
@@ -83,6 +83,8 @@ Start where a change is already difficult. The agent shows which places you have
 An agent aiming for the smallest diff may repeat a flaw in the surrounding code. Allow it to propose a broader improvement and explain the benefit; you choose its scope with the cause of the difficulty and current requirements in mind.
 
 The plan should expose the existing contract and a check that observes it. For a calculation, that may mean results and rounding; for a refund, also repeated requests, the order of writes and messages, and error handling. If checks already fail, establish why first: you need an understood baseline. After editing, the agent runs the relevant checks and the project's full `check`.
+
+If you can call the old and new calculations separately, [compare them on the same inputs](give-agent-a-way-to-verify.md). Record discrepancies before removing the old code. Fix bugs in the previous behavior as a separate task.
 
 Keep the change focused on the task, including every necessary caller and test update. If the team controls all consumers of an internal interface, you can update them in one coordinated change. For an external API, account for its compatibility contract. Split a broad replacement into expand–contract: add the new form, migrate consumers, then remove the old one; [Tracer-Bullet Tickets](tracer-bullet-tickets.md) describes this order.
 
