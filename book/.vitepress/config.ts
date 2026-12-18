@@ -1,16 +1,14 @@
-// @ts-check
-
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import slugid from 'github-slugid';
 import { mermaidMarkdown } from '@mokevnin/vitepress-mermaid/markdown';
-import { defineConfig } from 'vitepress';
+import { type DefaultTheme, defineConfig } from 'vitepress';
 
-import { createSeo } from './seo.mjs';
-import { readSummary } from './summary.mjs';
-import { toolProfile } from './tool-profile.mjs';
+import { createSeo } from './seo.ts';
+import { readSummary } from './summary.ts';
+import { toolProfile } from './tool-profile.ts';
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const bookRoot = path.join(repoRoot, 'book');
@@ -38,12 +36,8 @@ const seo = createSeo({
 
 /**
  * Settings shared by every locale, plus the strings each one translates.
- *
- * @param {string} locale
- * @param {Partial<import('vitepress').DefaultTheme.Config>} strings
- * @returns {import('vitepress').DefaultTheme.Config}
  */
-function themeFor(locale, strings) {
+function themeFor(locale: string, strings: Partial<DefaultTheme.Config>): DefaultTheme.Config {
   return {
     sidebar: readSummary(path.join(bookRoot, locale, 'SUMMARY.md'), locale),
     ...strings

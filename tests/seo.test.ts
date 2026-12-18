@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { createSeo, describe, truncate } from '../book/.vitepress/seo.mjs';
+import { createMarkdownRenderer, type HeadConfig, type MarkdownEnv } from 'vitepress';
+import { createSeo, describe, truncate } from '../book/.vitepress/seo.ts';
 
 const newSeo = () =>
   createSeo({
@@ -16,26 +17,15 @@ const newSeo = () =>
     descriptionSections: ['назначение']
   });
 
-/**
- * @param {string} page
- * @param {string[]} pages
- * @param {Record<string, unknown>} pageData
- */
-const headFor = (page, pages, pageData) =>
-  // The page list is read once per instance, so each case gets its own.
-  newSeo().transformHead(
-    /** @type {any} */ ({
-      page,
-      siteConfig: { pages, rewrites: { map: { 'ru/README.md': 'ru/index.md' } } },
-      pageData: { title: 'T', ...pageData }
-    })
-  );
+// The page list is read once per instance, so each case gets its own.
+const headFor = (page: string, pages: string[], pageData: { description: string }) =>
+  newSeo().transformHead({
+    page,
+    siteConfig: { pages, rewrites: { map: { 'ru/README.md': 'ru/index.md' } } },
+    pageData: { title: 'T', ...pageData }
+  });
 
-/**
- * @param {import('vitepress').HeadConfig[]} head
- * @param {Record<string, string>} attributes
- */
-const find = (head, attributes) =>
+const find = (head: HeadConfig[], attributes: Record<string, string>) =>
   head.find(([, attrs]) =>
     Object.entries(attributes).every(([key, value]) => attrs[key] === value)
   )?.[1];
@@ -61,19 +51,22 @@ test('a long description is cut on a word boundary', () => {
   assert.match(result, /word…$/);
 });
 
-test('the markdown plugin puts the description into the frontmatter', () => {
-  const html = '<h1 id="г">Гриллинг</h1><h2 id="назначение">Назначение</h2><p>Суть.</p>';
-  const md = /** @type {any} */ ({ renderer: { render: () => html } });
-  newSeo().markdown(md);
+test('the markdown plugin puts the description into the frontmatter', async () => {
+  const md = await createMarkdownRenderer(process.cwd(), {
+    config(renderer) {
+      renderer.use(newSeo().markdown);
+    }
+  });
+  const source = '# Гриллинг\n\n## Назначение\n\nСуть.';
+  const page = { path: 'ru/grilling.md', relativePath: 'ru/grilling.md', cleanUrls: false };
+  const env: MarkdownEnv = { ...page };
+  const html = await md.renderAsync(source, env);
+  assert.match(html, /<p>Суть\.<\/p>/);
+  assert.equal(env.frontmatter?.description, 'Суть.');
 
-  /** @type {Record<string, any>} */
-  const env = {};
-  assert.equal(md.renderer.render([], {}, env), html);
-  assert.equal(env.frontmatter.description, 'Суть.');
-
-  const written = { frontmatter: { description: 'Written by hand.' } };
-  md.renderer.render([], {}, written);
-  assert.equal(written.frontmatter.description, 'Written by hand.');
+  const written: MarkdownEnv = { ...page };
+  await md.renderAsync(`---\ndescription: Written by hand.\n---\n${source}`, written);
+  assert.equal(written.frontmatter?.description, 'Written by hand.');
 });
 
 test('head tags carry the description, canonical, hreflang and x-default links', () => {
@@ -103,8 +96,7 @@ test('a page with no description falls back to the site description', () => {
 
 // VitePress's mergeHead keeps one meta per key: its id, else its first
 // attribute other than content.
-/** @param {import('vitepress').HeadConfig} tag */
-const headKey = ([type, attrs]) => {
+const headKey = ([type, attrs]: HeadConfig) => {
   if (attrs.id) {
     return `id=${attrs.id}`;
   }

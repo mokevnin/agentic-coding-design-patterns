@@ -4,17 +4,21 @@
   "private": true,
   "description": "Design patterns for coding with AI agents (ru/en/es), in the spirit of the Gang of Four",
   "license": "CC-BY-SA-4.0",
+  "type": "module",
   "scripts": {
     "start": "vitepress dev book",
     "build": "vitepress build book",
     "preview": "vitepress preview book",
     "test": "node --test tests/",
+    "typecheck": "tsc --noEmit",
     "deps:update": "ncu -u && pnpm update --latest"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
+    "@commitlint/types": "^21.3.0",
     "@mokevnin/vitepress-mermaid": "github:mokevnin/vitepress-mermaid#semver:^v0.1.0",
+    "@types/node": "^26.6.12",
     "cheerio": "^1.2.0",
     "github-slugid": "^1.0.1",
     "mermaid": "^12.3.0",
@@ -22,6 +26,7 @@
     "oxfmt": "^0.78.0",
     "oxlint": "^1.93.0",
     "syncpack": "^15.3.3",
+    "typescript": "^7.0.2",
     "vitepress": "^2.0.0-alpha.21"
   },
   "packageManager": "pnpm@12.18.0"
