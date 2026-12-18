@@ -2,14 +2,14 @@
 group: context
 status: draft
 related: [agents-md-memory, domain-context-file, progress-file, handoff, spec-driven-development, bloated-agents-md]
-source_rev: 8b49e83488f16f3ca7d9690fd31bb9be3ef9720b
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Context Engineering
 
 ## Intent
 
-Select context for the current task and account for the limited size of the agent's window. The chapter explains how to pick information, load it as needed, and preserve the state of the work between sessions.
+Select information that affects the agent’s next decision. Even with plenty of room in the window, unrelated material makes a rule harder to find and adds to the cost of rereading the conversation.
 
 ## Also known as
 
@@ -128,7 +128,7 @@ The next session gets a short summary and paths to the evidence. The agent can s
 
 ## Known uses
 
-- **Claude Code** supports persistent instructions in _AGENTS.md_, compaction via `/compact`, and separate subagent contexts.
+- In **Claude Code**, [`/context all`](https://code.claude.com/docs/en/commands) shows what fills the window. Check `/usage` for a breakdown of consumption if your plan supports it. Leave verbose test output in a subagent’s context and ask it to return the cause of failure and a link to the log.
 - **The Claude Code team** [recommends](https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context) rewinding the conversation with `/rewind` instead of correcting a failed attempt. The window keeps the files already read and one refined request. Before rewinding, you can ask the agent to briefly write down what it learned.
 - **Codex** compacts a long conversation with the `/compact` command and branches it with the `/fork` command when the work really does split into alternatives.
 - **Anthropic's memory tool** lets the agent keep structured notes outside the current window.

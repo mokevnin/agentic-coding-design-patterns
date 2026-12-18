@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, executable-guardrails, agents-md-memory, writer-reviewer, bloated-agents-md]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Puertas de calidad
@@ -23,9 +23,9 @@ Los proyectos suelen tener ya linters, pero no funcionan como puerta. Unos muest
 
 ## Solución
 
-Convierte cada regla comprobable sin ambigüedad en una herramienta que termina con un código distinto de cero ante una infracción. Un único comando `check` ejecuta todas las comprobaciones, y la CI llama al mismo comando, así que la ejecución local y la CI no pueden divergir.
+Convierte cada regla verificable en una herramienta que termine con un código distinto de cero ante una infracción. Agrupa las comprobaciones en un comando `check` y ejecútalo en local y en CI.
 
-Las comprobaciones se reparten en tres niveles. Antes del commit se revisan en segundos los archivos modificados: formato, linters, secretos, formato del mensaje. Antes del push se revisa todo el proyecto: tipos, el lint completo, dependencias. La CI lo ejecuta todo, incluidas las comprobaciones que necesitan red o base de datos. Un hook es una comodidad; solo la CI es una puerta, porque no se puede saltar.
+Antes del commit, ejecuta comprobaciones rápidas sobre los archivos modificados. Antes del push, ejecuta el linter y comprueba los tipos de todo el proyecto. En CI, ejecuta todas las pruebas, incluidas las que usan la base de datos. Para impedir la fusión si falla una comprobación, exígela en las reglas de protección de la rama de destino.
 
 _AGENTS.md_ recoge el comando y la regla: un cambio no está listo hasta que `check` pasa. El agente lo ejecuta por su cuenta, lee el diagnóstico y corrige el código. Las reglas nunca se desactivan para conseguir una compilación verde: una excepción es estrecha, una ruta y una regla, con un motivo y una decisión humana. En código antiguo una comprobación nueva falla, así que introdúcela con un baseline: las infracciones nuevas rompen la compilación y las antiguas quedan listadas y se resuelven poco a poco. Cada comprobación se ve fallar una vez; si no, nadie sabe si funciona.
 
@@ -43,7 +43,7 @@ flowchart TB
   agent["El agente hace un cambio"]
   commit["Antes del commit<br/>archivos modificados, segundos"]
   push["Antes del push<br/>todo el proyecto"]
-  ci["CI<br/>todas las comprobaciones, no se salta"]:::accent
+  ci["CI<br/>comprobaciones obligatorias"]:::accent
   merge["Merge"]
   fix["Diagnóstico:<br/>qué se infringe y dónde"]:::warn
   agent --> commit --> push --> ci --> merge
@@ -53,14 +53,14 @@ flowchart TB
   fix --> agent
 ```
 
-El agente recibe el error en el primer nivel que lo detecta y lo corrige antes de la revisión. Si alguien saltó el hook o un compañero nunca lo instaló, la CI detiene la misma infracción.
+Si alguien omite un hook local, la comprobación obligatoria en CI debería detectar la infracción. Confirma en los registros que se ejecutó sobre el cambio que vas a fusionar. [GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), por ejemplo, admite el estado `skipped` para una comprobación obligatoria.
 
 ## Participantes / Componentes
 
 - **Una herramienta de comprobación** — linter, comprobador de tipos, reglas de arquitectura, escáner de secretos — termina con código distinto de cero ante una infracción.
 - **El comando `check`** ejecuta todas las comprobaciones igual en la máquina del desarrollador y en la CI.
 - **Los hooks** ejecutan la parte rápida de las comprobaciones antes del commit y del push.
-- **La CI** lo ejecuta todo y protege la rama de destino.
+- **La CI** publica el resultado. **La protección de la rama** determina si se permite la fusión.
 - **Un baseline** registra las infracciones existentes para que solo fallen las nuevas.
 - **El agente** ejecuta `check`, lee el diagnóstico y corrige el código.
 - **El desarrollador** elige las reglas, aprueba las excepciones y convierte los comentarios de revisión recurrentes en comprobaciones.
@@ -109,18 +109,30 @@ Es un prompt normal. Cuando el mismo comentario aparece por segunda vez en la re
 Convierte este comentario en una comprobación para que la CI lo detecte sola
 ```
 
+#### Probar una regla nueva
+
+Usa un prompt normal para saber qué PR habría detenido la nueva regla. Primero registra las decisiones sin bloquear y mantén las restricciones actuales. Examina las falsas alarmas y las infracciones que pasaron inadvertidas. Comprueba en una PR de prueba que una infracción impide la fusión y que el autor no puede aprobar por su cuenta un cambio que debilite la regla.
+
+##### Ejemplo
+
+> ¿Qué PR recientes habrían necesitado la revisión del responsable de facturación?
+
+Una regla basada en la ruta detecta una errata en el correo de reembolso pero deja pasar un cambio de permisos de reembolso en un módulo compartido. Precisa qué cambios requieren la intervención del responsable y vuelve a probar ambos casos. El [equipo de Claude Code](https://claude.dev/blog/our-prs-doubled-every-45-days/) describe este enfoque.
+
 ### Claude Code
 
-Comprobado con Claude Code y la [documentación de hooks](https://code.claude.com/docs/en/hooks) el 2026-11-21.
+Comprobado con la [documentación de hooks de Claude Code](https://code.claude.com/docs/en/hooks) el 2026-12-17.
 
 #### Una comprobación antes de terminar la respuesta
 
-Un Stop hook es una función integrada de Claude Code. El hook ejecuta un comando cuando Claude está a punto de terminar su respuesta. Si la comprobación falla, Claude recibe su salida y sigue trabajando en lugar de dar el trabajo por terminado. Los hooks de los ajustes del proyecto se suben con el código y se aplican a todo el equipo. Pon en ese hook la parte rápida de las comprobaciones y deja el conjunto completo a la CI.
+El hook integrado Stop ejecuta un comando cuando Claude va a terminar su respuesta. Si una prueba devuelve el código 1 y el hook lo transmite tal cual, Claude Code puede interpretarlo por defecto como un error del hook y terminar. Para que Claude siga trabajando, el hook de comando debe [indicar un bloqueo](https://code.claude.com/docs/en/hooks#exit-code-2-behavior-per-event) con el código 2 y enviar el diagnóstico a `stderr`.
+
+Provoca un fallo de prueba en una copia desechable del proyecto. Confirma que Claude recibió la causa del fallo. Fija un [límite de intentos](bounded-retry-escalation.md). El [contador integrado](https://code.claude.com/docs/en/hooks#stop) de bloqueos consecutivos se reinicia al invocar una herramienta. Mantén todas las pruebas en CI.
 
 ##### Ejemplo
 
 ```text
-Crea un hook para todo el equipo: antes de terminar la respuesta ejecuta las comprobaciones rápidas y sigue trabajando hasta que pasen
+Conecta las comprobaciones rápidas del proyecto a un hook Stop con un límite de intentos
 ```
 
 ### Codex

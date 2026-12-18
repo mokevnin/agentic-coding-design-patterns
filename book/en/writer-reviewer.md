@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [reflection, give-agent-a-way-to-verify, tdd-with-agent]
-source_rev: 8b49e83488f16f3ca7d9690fd31bb9be3ef9720b
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Writer and Reviewer
@@ -103,6 +103,8 @@ For a small edit, you can start with [Reflection](reflection.md) and automated c
 6. Reject findings that the code or the requirements don't support.
 7. Save a recurring process as a command, or use `/code-review` from [Matt Pocock's skills](matt-pocock-skills.md).
 
+The first review needs independence from the writer's reasoning. For a follow-up, keep the reviewer's own context. Supply the original counterexample and the changes since the finding. Have the reviewer check whether the defect is gone and whether the fix affects a neighboring scenario.
+
 ## Example
 
 Session A has implemented a rate limiter. You hand the result over for independent review.
@@ -123,7 +125,7 @@ The writer fixes the race, adds a test for the header and reverts the unrelated 
 
 ## Known uses
 
-- **Claude Code best practices** [recommend](https://code.claude.com/docs/en/best-practices) independent review in a separate session.
+- **Claude Code** supports review in a separate session. A [fork](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation) inherits the writer's history. The bundled [`/code-review`](https://code.claude.com/docs/en/code-review-local) reads the root _REVIEW.md_ from the default branch of `origin` as of the last fetch. If a project skill takes that name, use [`/review`](https://code.claude.com/docs/en/commands) for the bundled review.
 - **The [codex-plugin-cc](https://github.com/openai/codex-plugin-cc) plugin** from OpenAI runs Codex inside Claude Code. The `/codex:review` command reviews uncommitted changes or a branch, and `/codex:adversarial-review` challenges implementation and design decisions. The reviewer has not only a fresh context but also a different model.
 - **Codex** reviews a branch, uncommitted changes or a single commit with the `/review` command.
 - **Review skills** automate handing over the diff and returning findings to the writer.

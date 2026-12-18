@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [tdd-with-agent, quality-gates, writer-reviewer, reflection, explore-plan-code-commit, premature-success, one-shotting]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Feedback Loop
@@ -98,6 +98,26 @@ In [OpenSpec](openspec.md), [Superpowers](superpowers.md), and [Matt Pocock's sk
 
 ### What doesn't depend on the agent
 
+#### Property tests
+
+Use a plain prompt to check a rule over many generated inputs. Decide in advance what must hold for every valid input. Keep a failing example as a regression test. The [Claude Code team](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) uses these checks to find edge cases.
+
+##### Example
+
+> Check that retrying a refund request leaves the total unchanged
+
+The agent generates amounts up to the payment total and varies the number of retries with the same operation key. A test double stands in for the payment service. Check both the balance and the number of refunds the double processed. If the database records one refund but the provider receives two independent instructions, checking the balance alone misses the bug.
+
+#### Comparing implementations
+
+Before replacing a module, ask the agent to run the same inputs through both implementations. This is a plain prompt for differential testing. Agree on acceptable differences in advance. During its [API migration to Rust](https://www.anthropic.com/research/migrating-api-to-rust), Anthropic fed both implementations the same model response to eliminate variation in generation.
+
+##### Example
+
+> Compare the old and new refund calculations on the same orders
+
+The results differ by one cent on a discounted order. The agent produces a minimal example. Check when the contract requires rounding before approving a change in behavior.
+
 #### Verification after deployment
 
 If the task promises lower latency or fewer errors under real traffic, include verification after deployment in the definition of done. This is a plain task for an agent with access to metrics, logs, and deployment history. Before deployment, agree on the intended effect, acceptable deviations, and observation period. Save baseline values for the affected scenario; if a required signal is missing, add instrumentation first.
@@ -118,13 +138,13 @@ You approve a plan with the baseline p95, acceptable error rate, and a half-hour
 
 ### Claude Code
 
-Checked against Claude Code and the [skills documentation](https://code.claude.com/docs/en/skills) on 2026-11-21.
+Checked against the [Claude Code skills documentation](https://code.claude.com/docs/en/skills) on 2026-12-17.
 
 #### Checking the app: `/verify`
 
 `/verify` is a bundled skill that builds and runs the app to check a change in action. It can save the verification recipe as a project procedure for later sessions. Run it after changing user-visible behavior; the result should be an observed scenario, beyond passing tests ([documentation](https://code.claude.com/docs/en/skills#run-and-verify-your-app)).
 
-A project-recorded `/verify` procedure can also become part of Claude's pre-commit instructions ([conditions](https://code.claude.com/docs/en/skills#run-your-checks-before-each-commit)). This depends on which skill is available at session start and whether the agent can invoke it; a bundled or plugin skill of the same name does not add that instruction. This guides the model, so keep the mandatory gate in CI.
+A project-recorded `/verify` procedure can also become part of Claude's pre-commit instructions ([conditions](https://code.claude.com/docs/en/skills#run-your-checks-before-each-commit)). This depends on which skill is available at session start and whether the agent can invoke it; a bundled or plugin skill of the same name does not add that instruction. This guides the model, so keep the mandatory gate in CI. This instruction excludes changes to documentation or tests.
 
 ##### Example
 

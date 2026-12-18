@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, writer-reviewer, skills-as-packaged-workflows]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Evaluaciones del flujo del agente
@@ -101,7 +101,7 @@ Para un prompt de un solo uso, un harness completo a menudo no compensa. Empieza
 
 ### Claude Code
 
-Comprobado con Claude Code y la [documentación de evals de plugins](https://code.claude.com/docs/en/plugin-evals) el 2026-11-21.
+Comprobado con la [documentación de evaluaciones de plugins de Claude Code](https://code.claude.com/docs/en/plugin-evals) el 2026-12-17.
 
 #### La aportación del skill: `claude plugin eval`
 
@@ -116,6 +116,20 @@ Prepara un eval para nuestro skill de publicación
 ```
 
 El agente propone tareas y criterios; compruebas qué fallos detectan. Tras las ejecuciones, comparas calidad y coste con el procedimiento y sin él.
+
+#### Evaluar al revisor
+
+Antes de cambiar las reglas de revisión, ejecuta el comando integrado [`/eval-builder`](https://code.claude.com/docs/en/eval-builder). Selecciona PR del historial que introdujeron fallos conocidos y cambios similares sin defectos conocidos. Confirma en qué diff apareció cada error. El revisor recibe ese diff. La corrección posterior te sirve para contrastar sus conclusiones.
+
+##### Ejemplo
+
+```text
+/eval-builder
+```
+
+En una PR un reintento duplicaba el reembolso. En otra el mismo reintento era seguro. Comprueba si el revisor detectó el reembolso duplicado y cuántos comentarios innecesarios dejó en la segunda PR. Repite la ejecución de referencia, modifica una regla en _REVIEW.md_ y compara los resultados sobre el mismo conjunto. Si hay menos comentarios, averigua cuáles desaparecieron.
+
+Las ejecuciones consumen cuota de la suscripción y requieren el historial completo de Git y la telemetría activada. La evaluación mide el `/code-review` local. El servicio de revisión de PR en GitHub puede dar resultados distintos.
 
 ## Ejemplo
 

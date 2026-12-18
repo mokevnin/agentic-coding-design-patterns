@@ -2,14 +2,14 @@
 group: context
 status: draft
 related: [agents-md-memory, domain-context-file, progress-file, handoff, spec-driven-development, bloated-agents-md]
-source_rev: 8b49e83488f16f3ca7d9690fd31bb9be3ef9720b
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Ingeniería de contexto
 
 ## Propósito
 
-Seleccionar el contexto para la tarea actual y tener en cuenta el tamaño limitado de la ventana del agente. El capítulo explica cómo elegir la información, cargarla a medida que hace falta y conservar el estado del trabajo entre sesiones.
+Selecciona la información que influye en la próxima decisión del agente. Aunque quede espacio en la ventana, los datos ajenos a la tarea dificultan encontrar la regla pertinente y encarecen la relectura del historial.
 
 ## También conocido como
 
@@ -128,7 +128,7 @@ La siguiente sesión recibe un resumen breve y las rutas a las pruebas. El agent
 
 ## Usos conocidos
 
-- **Claude Code** admite instrucciones permanentes en _AGENTS.md_, compactación con `/compact` y contextos separados para los subagentes.
+- En **Claude Code**, [`/context all`](https://code.claude.com/docs/en/commands) muestra qué ocupa la ventana. Consulta `/usage` para ver el desglose del consumo si tu plan lo permite. Deja la salida extensa de las pruebas en el contexto de un subagente y pídele la causa del fallo y un enlace al registro.
 - **El equipo de Claude Code** [aconseja](https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context) rebobinar la conversación con `/rewind` en lugar de corregir un intento fallido. En la ventana quedan los archivos ya leídos y una única petición precisada. Antes de rebobinar puedes pedirle al agente que anote brevemente lo que ha averiguado.
 - **Codex** compacta una conversación larga con el comando `/compact` y la bifurca con el comando `/fork` cuando el trabajo realmente se divide en variantes.
 - **La memory tool de Anthropic** permite al agente guardar notas estructuradas fuera de la ventana actual.

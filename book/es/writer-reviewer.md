@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [reflection, give-agent-a-way-to-verify, tdd-with-agent]
-source_rev: 8b49e83488f16f3ca7d9690fd31bb9be3ef9720b
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Escritor y revisor
@@ -103,6 +103,8 @@ Para un cambio pequeño puedes empezar por la [reflexión](reflection.md) y las 
 6. Rechaza los hallazgos que no se sostienen en el código ni en los requisitos.
 7. Guarda el proceso recurrente en un comando o usa `/code-review` de los [skills de Matt Pocock](matt-pocock-skills.md).
 
+La primera revisión exige independencia del razonamiento del autor. Para la siguiente, conserva el contexto del propio revisor. Entrégale el contraejemplo original y los cambios posteriores al comentario. Pídele que compruebe si desapareció el defecto y si la corrección afecta a un caso cercano.
+
 ## Ejemplo
 
 La sesión A implementó un limitador de peticiones. Entregas el resultado para una revisión independiente.
@@ -123,7 +125,7 @@ El autor corrige la carrera, añade un test de la cabecera y quita el renombrado
 
 ## Usos conocidos
 
-- **Claude Code best practices** [recomiendan](https://code.claude.com/docs/en/best-practices) una revisión independiente en otra sesión.
+- **Claude Code** permite revisar en una sesión aparte. Una [bifurcación](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation) hereda el historial del autor. El [`/code-review` integrado](https://code.claude.com/docs/en/code-review-local) lee el _REVIEW.md_ de la raíz de la rama predeterminada de `origin` según la última descarga. Si un skill del proyecto ocupa ese nombre, usa [`/review`](https://code.claude.com/docs/en/commands) para la revisión integrada.
 - **El plugin [codex-plugin-cc](https://github.com/openai/codex-plugin-cc)** de OpenAI ejecuta Codex dentro de Claude Code. El comando `/codex:review` revisa los cambios sin commit o una rama, y `/codex:adversarial-review` cuestiona las decisiones de implementación y de diseño. El revisor no solo tiene un contexto fresco, sino también otro modelo.
 - **Codex** revisa una rama, los cambios sin commit o un commit concreto con el comando `/review`.
 - **Los skills de revisión** automatizan la entrega del diff y la devolución de los hallazgos al autor.

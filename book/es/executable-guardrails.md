@@ -2,7 +2,7 @@
 group: context
 status: draft
 related: [agents-md-memory, give-agent-a-way-to-verify, quality-gates, isolated-parallel-work]
-source_rev: 09116c17f30c242ee777337b683f49a67562b23d
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Límites ejecutables
@@ -30,7 +30,7 @@ Separa las reglas en **recomendaciones** e **invariantes**. Deja las recomendaci
 1. **El sandbox** restringe los directorios, la red y los procesos disponibles.
 2. **Los permisos** admiten de antemano un conjunto estrecho de acciones seguras y exigen la decisión de una persona fuera de él.
 3. **Un hook previo a la acción** comprueba la intención antes de ejecutar y bloquea lo prohibido.
-4. **Un hook posterior o de parada** comprueba el resultado y no deja dar el trabajo por terminado sin la señal obligatoria.
+4. **Un hook posterior a la acción** informa sobre una operación ya ejecutada. **Un hook Stop** puede devolver un error al agente cuando va a terminar su respuesta.
 5. **La CI** repite las comprobaciones críticas fuera de la sesión del agente y protege la rama objetivo.
 
 Un límite debe comprobar una condición estrecha y explicar el motivo de la negativa. Junto con la negativa, devuelve un siguiente paso permitido. Así el agente puede seguir trabajando dentro del área permitida sin confirmaciones constantes.
@@ -96,7 +96,7 @@ El requisito «la arquitectura debe ser simple» no tiene una comprobación ráp
 2. Empieza por la escritura y la publicación: permite las ediciones en el directorio de trabajo y los tests, y deja `git push` y la red pendientes de confirmación.
 3. Pon el límite en el nivel correcto. El sandbox del SO restringe el acceso a archivos y red; un hook previo a la herramienta comprueba un comando concreto; las pruebas y la CI comprueban la calidad del resultado.
 4. En la respuesta a una negativa, nombra la regla y el siguiente paso permitido.
-5. Comprueba que el mecanismo bloquea la acción prohibida y deja pasar la permitida más cercana. Añade comprobaciones del escapado de la entrada y del tiempo de espera.
+5. Prueba una acción permitida, la prohibida más parecida y un fallo de la propia comprobación. Simula un tiempo de espera agotado en una operación inocua en un entorno de prueba. Si la política exige un veredicto, confirma que la operación no se ejecutó. Comprueba también el escape de los datos de entrada.
 6. Lleva una auditoría mínima de las decisiones, pero no registres tokens, el contenido de archivos secretos ni datos completos de usuarios.
 7. Analiza los bloqueos falsos y ajusta la condición concreta que los provocó.
 
@@ -106,7 +106,7 @@ El agente puede modificar el servicio en _./app_, ejecutar pruebas y leer la doc
 
 > Trabaja dentro de la tarea y prefiere cambios reversibles.
 
-Pide al agente que exprese estos límites en su sandbox y sus permisos. Los ajustes del proyecto se suben al repositorio, así que los límites se aplican a todo el equipo.
+Pide al agente que configure su entorno aislado y sus permisos. Guarda las reglas compartidas en el repositorio y compruébalas en cada entorno donde ejecutes al agente.
 
 ```text
 Configura los permisos: escribe solo en ./app y ./docs, make test sin preguntar, git push con confirmación, red solo hacia registry.npmjs.org
@@ -158,6 +158,7 @@ Este hook protege el momento del commit. No prohíbe escribir el archivo y se pu
 
 - **GitHub Copilot hooks** ejecutan comandos en puntos clave de la sesión. El hook previo a la herramienta puede permitir o rechazar la llamada; otros hooks comprueban el estado y llevan la auditoría.
 - **Claude Code sandboxing** fija restricciones del sistema de archivos y de la red a nivel del SO, incluidos los procesos hijos, y permite trabajar libremente dentro del área permitida.
+- **Claude Code** suele permitir que la acción continúe si falla el hook o se agota el tiempo. Para una restricción obligatoria, [bloquea la acción en caso de fallo](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails). Los hilos en la nube de [Projects](https://code.claude.com/docs/en/claude-projects#what-threads-pick-up-from-your-repositories) omiten los hooks y permisos de la configuración del repositorio.
 - **Git hooks y la CI** aplican el mismo principio al formato del commit, a las pruebas y a las reglas de la rama.
 
 Los mecanismos se describen en la documentación de [GitHub Copilot hooks](https://docs.github.com/en/copilot/concepts/customizations/hooks) y en el artículo sobre [Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing).

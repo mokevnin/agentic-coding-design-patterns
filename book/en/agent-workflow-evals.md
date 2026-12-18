@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, writer-reviewer, skills-as-packaged-workflows]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Agent Workflow Evals
@@ -101,7 +101,7 @@ For a one-off prompt, a full harness often does not pay off. Start with a repeat
 
 ### Claude Code
 
-Checked against Claude Code and the [plugin eval documentation](https://code.claude.com/docs/en/plugin-evals) on 2026-11-21.
+Checked against the [Claude Code plugin eval documentation](https://code.claude.com/docs/en/plugin-evals) on 2026-12-17.
 
 #### A skill's contribution: `claude plugin eval`
 
@@ -116,6 +116,20 @@ Prepare an eval for our release skill
 ```
 
 The agent proposes tasks and criteria; you check which failures they detect. After the runs, compare quality and cost with and without the procedure.
+
+#### Evaluating the reviewer
+
+Before changing review rules, run the built-in [`/eval-builder` command](https://code.claude.com/docs/en/eval-builder). It selects historical PRs that introduced known defects and similar changes with no known bugs. Confirm which diff introduced each bug. The reviewer sees that diff. Use the subsequent fix to check its findings.
+
+##### Example
+
+```text
+/eval-builder
+```
+
+In one PR a retry issued two refunds. In another the same retry was safe. Check whether the reviewer caught the duplicate refund and how much noise it produced on the second PR. Repeat the baseline run, change one rule in _REVIEW.md_ and compare results on the same set. If comments decrease, inspect the ones that disappeared.
+
+Runs count toward subscription usage and require full Git history and telemetry. The scores measure local `/code-review`. The GitHub PR review service can produce different results.
 
 ## Example
 

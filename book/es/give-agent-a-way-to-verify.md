@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [tdd-with-agent, quality-gates, writer-reviewer, reflection, explore-plan-code-commit, premature-success, one-shotting]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
 ---
 
 # Bucle de retroalimentación
@@ -98,6 +98,26 @@ En [OpenSpec](openspec.md), [Superpowers](superpowers.md) y las [skills de Matt 
 
 ### Lo que no depende del agente
 
+#### Pruebas de propiedades
+
+Con un prompt normal, pide al agente que pruebe una regla con muchas entradas generadas. Decide de antemano qué debe cumplirse para cualquier entrada válida. Guarda el contraejemplo como prueba de regresión. El [equipo de Claude Code](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) usa estas pruebas para encontrar casos límite.
+
+##### Ejemplo
+
+> Comprueba que repetir la solicitud de reembolso no cambia el importe total
+
+El agente genera importes hasta el total del pago y varía el número de reintentos con la misma clave de operación. Un doble de prueba sustituye al servicio de pagos. Comprueba el saldo y cuántos reembolsos procesó el doble. Si la base registra uno pero el proveedor recibe dos órdenes independientes, comprobar solo el saldo oculta el fallo.
+
+#### Comparación de implementaciones
+
+Antes de sustituir un módulo, pide al agente que pase las mismas entradas por ambas implementaciones. Es un prompt normal para pruebas diferenciales. Acuerda las diferencias admisibles de antemano. Durante la [migración de la API a Rust](https://www.anthropic.com/research/migrating-api-to-rust), Anthropic pasó la misma respuesta del modelo a ambas implementaciones para eliminar la variabilidad de la generación.
+
+##### Ejemplo
+
+> Compara el cálculo anterior y el nuevo del reembolso con los mismos pedidos
+
+En un pedido con descuento los resultados difieren en un céntimo. El agente muestra un ejemplo mínimo. Averigua en qué paso exige el contrato redondear el importe antes de aprobar el cambio de comportamiento.
+
 #### Verificación después del despliegue
 
 Si la tarea promete menos latencia o errores con tráfico real, incluye la verificación después del despliegue en el criterio de terminado. Es una tarea normal para un agente con acceso a métricas, logs e historial de despliegues. Antes del despliegue, acuerda el efecto esperado, las desviaciones aceptables y el periodo de observación. Guarda los valores de referencia del escenario afectado; si falta una señal necesaria, añade primero la instrumentación.
@@ -118,13 +138,13 @@ Apruebas un plan con el p95 de referencia, la tasa de errores aceptable y una ve
 
 ### Claude Code
 
-Comprobado con Claude Code y la [documentación de skills](https://code.claude.com/docs/en/skills) el 2026-11-21.
+Comprobado con la [documentación de skills de Claude Code](https://code.claude.com/docs/en/skills) el 2026-12-17.
 
 #### Comprobar la aplicación: `/verify`
 
 `/verify` es un skill integrado que compila y ejecuta la aplicación para comprobar el cambio en funcionamiento. Puede guardar el procedimiento de verificación en el proyecto para las siguientes sesiones. Ejecútalo tras modificar el comportamiento visible para el usuario; el resultado debe ser un escenario observado, además de los tests en verde ([documentación](https://code.claude.com/docs/en/skills#run-and-verify-your-app)).
 
-Un procedimiento `/verify` guardado en el proyecto también puede incorporarse a las instrucciones de Claude antes del commit ([condiciones](https://code.claude.com/docs/en/skills#run-your-checks-before-each-commit)). Depende del skill disponible al iniciar la sesión y de si el agente puede invocarlo; un skill integrado o de plugin con el mismo nombre no añade esa instrucción. Es una indicación al modelo, así que conserva el control obligatorio en CI.
+Un procedimiento `/verify` guardado en el proyecto también puede incorporarse a las instrucciones de Claude antes del commit ([condiciones](https://code.claude.com/docs/en/skills#run-your-checks-before-each-commit)). Depende del skill disponible al iniciar la sesión y de si el agente puede invocarlo; un skill integrado o de plugin con el mismo nombre no añade esa instrucción. Es una indicación al modelo, así que conserva el control obligatorio en CI. Esta instrucción excluye los cambios de documentación o pruebas.
 
 ##### Ejemplo
 
