@@ -3,8 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { createMarkdownRenderer } from 'vitepress';
-import { describe } from '../book/.vitepress/seo.mjs';
-import { toolProfile } from '../book/.vitepress/tool-profile.mjs';
+import { describe } from '../book/.vitepress/seo.ts';
+import { toolProfile } from '../book/.vitepress/tool-profile.ts';
 
 test('chapters describe tools without release numbers or links to pinned revisions', () => {
   const releaseNumber = /(?<![\w.])v?\d+\.\d+\.\d+(?!\w|\.\d)/;
@@ -24,7 +24,9 @@ test('chapters describe tools without release numbers or links to pinned revisio
 
 test('tool profiles render their own verification date without changing the description', async () => {
   const md = await createMarkdownRenderer(process.cwd(), {
-    config: (renderer) => renderer.use(toolProfile)
+    config: (renderer) => {
+      renderer.use(toolProfile);
+    }
   });
   const source = '# Example\n\nFirst paragraph.';
   for (const [locale, expected] of [

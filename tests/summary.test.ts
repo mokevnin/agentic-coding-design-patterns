@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
 
-import { parseSummary, readSummary } from '../book/.vitepress/summary.mjs';
+import type { DefaultTheme } from 'vitepress';
+import { parseSummary, readSummary } from '../book/.vitepress/summary.ts';
 
 test('SUMMARY.md becomes top-level links, groups and nested groups', () => {
   const source = [
@@ -46,7 +47,7 @@ test('a nested group before any group is an error', () => {
 test('every chapter in each SUMMARY.md exists in its locale', () => {
   for (const locale of ['ru', 'en', 'es']) {
     const links = readSummary(`book/${locale}/SUMMARY.md`, locale)
-      .flatMap(function flatten(item) {
+      .flatMap(function flatten(item: DefaultTheme.SidebarItem): DefaultTheme.SidebarItem[] {
         return [item, ...(item.items ?? []).flatMap(flatten)];
       })
       .map((item) => item.link)

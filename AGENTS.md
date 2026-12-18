@@ -13,7 +13,7 @@ Operating guide for agents (and humans) working in this repository.
 - Diagrams are written as ```` ```mermaid ```` fences directly in the chapter, so the labels are translated together with the prose and GitHub renders them in the repo.
 - [vitepress-mermaid](https://github.com/mokevnin/vitepress-mermaid) turns the fences into a `<Mermaid>` component that draws the diagram in the reader's browser and redraws it when dark mode is toggled. Rendering happens in the browser, so `mise run build` does not catch a Mermaid syntax error: open the page after editing a diagram and look for red source text (a `data-mermaid-error` element).
 - Shared palette and theme live in `mermaid.config.json`. Use the `accent`, `warn` and `muted` classes (`node:::accent`) instead of per-diagram `classDef`.
-- Dark mode uses a dark palette: `mermaid.config.dark.json` holds only the keys that differ and is merged over `mermaid.config.json` in `book/.vitepress/theme/mermaid-palette.mjs`. A new color or class in the light config needs its dark counterpart there, including the `accent`/`warn`/`muted` rules in `themeCSS`. `fontFamily` is ignored: diagrams use the page font.
+- Dark mode uses a dark palette: `mermaid.config.dark.json` holds only the keys that differ and is merged over `mermaid.config.json` in `book/.vitepress/theme/mermaid-palette.ts`. A new color or class in the light config needs its dark counterpart there, including the `accent`/`warn`/`muted` rules in `themeCSS`. `fontFamily` is ignored: diagrams use the page font.
 - Beyond `flowchart`, the types that survive this pipeline and the palette are `sequenceDiagram`, `stateDiagram-v2`, `gitGraph`, `quadrantChart`, `pie` and `sankey-beta`.
 - `sankey-beta` accepts **ASCII only in node names** (Mermaid 12.0.0) — quoting does not help, and Cyrillic or even Spanish accents raise a parse error. Its `title:` and `%%` comments do take non-ASCII. Where it is used, node labels stay English with a `%% TODO` to localize them once upstream is fixed.
 - Types that silently drop the frontmatter `title:` the book uses as a caption: `sankey-beta`, `mindmap`, `timeline`, `kanban`, `block-beta`, `architecture-beta`. Put the thesis in the paragraph under the diagram instead. `treemap-beta` scales label size with box area, so the smallest — usually most important — share is the least readable.
@@ -21,10 +21,10 @@ Operating guide for agents (and humans) working in this repository.
 
 ## SEO and link previews
 
-- `book/.vitepress/seo.mjs` adds per-page head tags in VitePress's `transformHead`: `meta description`, canonical, `hreflang` and Open Graph/Twitter tags. `sitemap.xml` is VitePress's own, with an x-default alternate added.
+- `book/.vitepress/seo.ts` adds per-page head tags in VitePress's `transformHead`: `meta description`, canonical, `hreflang` and Open Graph/Twitter tags. `sitemap.xml` is VitePress's own, with an x-default alternate added.
 - The description is written into the page's frontmatter by a markdown-it plugin while the page renders, not computed in `transformHead`: the VitePress client rewrites `meta description` to the frontmatter description (or the site's) on hydration. A `description:` in a page's frontmatter overrides it. A locale page with no prose (the table of contents) takes its locale home page's description.
 - VitePress keeps one `meta` per key (its `id`, else its first attribute besides `content`), so a repeated meta such as `og:locale:alternate` needs a distinct `id` on each tag.
-- The public URL, base path and preview image live in `book/.vitepress/config.mjs`; change `BASE_URL` and `base` there when the site moves to its own domain.
+- The public URL, base path and preview image live in `book/.vitepress/config.ts`; change `BASE_URL` and `base` there when the site moves to its own domain.
 - The description is the first paragraph of a pattern's intent section, or an anti-pattern's problem section; other pages use their first paragraph, skipping an all-italic note. The section heading ids per locale are `descriptionSections` in the same config: add the id there when a new chapter kind opens differently. That paragraph should state the chapter's point on its own.
 - Preview cards are `book/assets/og/<locale>.png`, rendered from `book/.vitepress/og-card.html`; the command to rerender one is at the top of that file.
 
@@ -52,7 +52,7 @@ Operating guide for agents (and humans) working in this repository.
 
 ## Checks
 
-- `mise run check` runs every check (jactionlint, betterleaks, typos, rumdl, agnix, oxlint, oxfmt, syncpack, local links, merge/case conflicts and symlinks) and must pass before a change is done; CI runs the same task, and the hk `pre-commit` hook runs the same steps on staged files. Steps live in `hk.pkl`. `mise run fix` applies the safe autofixes. Tool versions are pinned in `mise.toml` and `mise.lock`; pnpm is read from `package.json`. Oxfmt formats code and configuration; rumdl owns Markdown.
+- `mise run check` runs every check (jactionlint, betterleaks, typos, rumdl, agnix, oxlint, oxfmt, syncpack, TypeScript, tests, local links, merge/case conflicts and symlinks) and must pass before a change is done; CI runs the same task, and the hk `pre-commit` hook runs the same steps on staged files. Steps live in `hk.pkl`. `mise run fix` applies the safe autofixes. Tool versions are pinned in `mise.toml` and `mise.lock`; pnpm is read from `package.json`. Oxfmt formats code and configuration; rumdl owns Markdown.
 - `.agents/skills/` (and the `.claude/skills/` symlinks into it) are vendored and pinned by hash in `skills-lock.json`: refresh the Engineering and Productivity collections with `mise run update-skills`. Never edit vendored skills by hand.
 - Prefer an existing tool over a hand-written script, and install tools through `mise`, never through shell fallback chains.
 - Never disable a lint rule to get a change through. An exception is narrow (one path, one rule), carries a reason in the config, and needs a human decision.

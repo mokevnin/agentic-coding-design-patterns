@@ -1,5 +1,3 @@
-// @ts-check
-
 // Builds a locale's sidebar from its SUMMARY.md, so the book's grouping keeps
 // living in one Markdown file per language:
 //
@@ -10,41 +8,28 @@
 // The `#` title and anything else in the file are ignored.
 
 import fs from 'node:fs';
+import type { DefaultTheme } from 'vitepress';
+
+type SidebarItem = DefaultTheme.SidebarItem;
+type Group = { text: string; items: SidebarItem[] };
 
 const LINK = /^\s*[*-]\s+\[([^\]]+)\]\(([^)]+)\)\s*$/;
 const HEADING = /^(#{2,3})\s+(.+?)\s*$/;
 
-/**
- * @typedef {{ text: string, link?: string, items?: SidebarItem[] }} SidebarItem
- */
-
-/**
- * @param {string} locale
- * @param {string} file chapter path from SUMMARY.md
- * @returns {string}
- */
-function linkFor(locale, file) {
+function linkFor(locale: string, file: string) {
   const page = file.replace(/(^|\/)README\.md$/, '$1').replace(/\.md$/, '');
   return `/${locale}/${page}`;
 }
 
-/**
- * @param {string} source SUMMARY.md contents
- * @param {string} locale
- * @returns {SidebarItem[]}
- */
-export function parseSummary(source, locale) {
-  /** @type {SidebarItem[]} */
-  const sidebar = [];
-  /** @type {SidebarItem | null} */
-  let group = null;
-  /** @type {SidebarItem | null} */
-  let subgroup = null;
+export function parseSummary(source: string, locale: string): SidebarItem[] {
+  const sidebar: SidebarItem[] = [];
+  let group: Group | null = null;
+  let subgroup: Group | null = null;
 
   for (const line of source.split('\n')) {
     const heading = HEADING.exec(line);
     if (heading) {
-      const item = { text: heading[2], items: [] };
+      const item: Group = { text: heading[2], items: [] };
       if (heading[1] === '##') {
         group = item;
         subgroup = null;
@@ -54,7 +39,7 @@ export function parseSummary(source, locale) {
           throw new Error(`SUMMARY.md (${locale}): "### ${heading[2]}" comes before any "##"`);
         }
         subgroup = item;
-        group.items?.push(subgroup);
+        group.items.push(subgroup);
       }
       continue;
     }
@@ -63,7 +48,7 @@ export function parseSummary(source, locale) {
       const item = { text: link[1], link: linkFor(locale, link[2]) };
       const parent = subgroup ?? group;
       if (parent) {
-        parent.items?.push(item);
+        parent.items.push(item);
       } else {
         sidebar.push(item);
       }
@@ -72,11 +57,6 @@ export function parseSummary(source, locale) {
   return sidebar;
 }
 
-/**
- * @param {string} file path to a SUMMARY.md
- * @param {string} locale
- * @returns {SidebarItem[]}
- */
-export function readSummary(file, locale) {
+export function readSummary(file: string, locale: string) {
   return parseSummary(fs.readFileSync(file, 'utf8'), locale);
 }
