@@ -19,7 +19,5 @@
 | Проверяемые сценарии — рецензировать понятные входы и ожидаемые результаты вместо множества тестовых функций. | `approved-scenario-fixtures` | [Обсудить / голосовать](https://github.com/mokevnin/agentic-coding-design-patterns/issues/13) |
 | Независимая приёмка — проверять результат сценариями, которые агент реализации не может подстроить под код. | `held-out-acceptance-scenarios` | [Обсудить / голосовать](https://github.com/mokevnin/agentic-coding-design-patterns/issues/14) |
 | Проверка тестов мутациями — находить ошибки, которые тесты пропускают, и усиливать проверки. | `mutation-guided-test-hardening` | [Обсудить / голосовать](https://github.com/mokevnin/agentic-coding-design-patterns/issues/15) |
-| Результат для ревью — убрать следы экспериментов и собрать изменение, обоснование и свидетельства проверок для приёмки. | `reviewable-agent-delivery` | [Обсудить / голосовать](https://github.com/mokevnin/agentic-coding-design-patterns/issues/17) |
 | Точки восстановления — сохранять проверенные состояния, чтобы откатывать неудачные попытки по частям. | `verified-recovery-points` | [Обсудить / голосовать](https://github.com/mokevnin/agentic-coding-design-patterns/issues/19) |
 | Мастер ручных шагов — поручить агенту подготовить интерактивную процедуру для действий человека и сбора их результатов. | `guided-manual-procedure` | Обсуждение ещё не открыто |
-| Ограниченные попытки — при отсутствии прогресса сохранять результаты и менять подход или передавать задачу. | `bounded-retry-escalation` | Обсуждение ещё не открыто |

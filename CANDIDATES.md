@@ -118,11 +118,11 @@ article per framework.
 | refactoring | done | Work with an agent to investigate a concrete maintenance difficulty, choose one structural improvement, capture the existing contract and verify it before and after editing. Extracted from `scheduled-maintenance` and the implementation guidance in `agents-md-phrases`; cadence stays in maintenance, persistent rules stay in the appendix. | [mp] |
 | scheduled-maintenance | done | Recurring agent passes, each with its own cadence, scope and runner (cloud, local, with you), that catch drift in code, docs and the agent's own setup and return small PRs or tickets. Weekly for anything that follows the code, monthly for instructions and tool upkeep; retro runs right after a bad session, not on a schedule. Claude Code and Codex specifics live in separate subsections. Includes `feedback-flywheel` through retrospectives and subsequent workflow evaluation; per-task cleanup stays with `reviewable-agent-delivery`. | [oai-harness], [mp] |
 | guided-manual-procedure | candidate | Have the agent generate an interactive procedure for human-only steps, collect their results, and put them in the required configuration. Unlike agent bootstrap, the human performs the inaccessible actions; distinguish script validation from successful completion of the procedure. | [mp-wizard] |
-| reviewable-agent-delivery | candidate | Deliver a scoped change with rationale, evidence tied to the final revision and actionable human review feedback. Includes a bounded pass removing task-created residue, followed by checks. Absorbs `agent-residue-cleanup` (author decision 2026-11-21). Unlike `writer-reviewer`, this defines the human delivery artifact and acceptance cycle. | [aipb-pr], [seml-cleanup], [mp] |
+| reviewable-agent-delivery | done | Deliver a scoped change with rationale, evidence tied to the final revision and actionable human review feedback. Includes a bounded pass removing task-created residue, followed by checks. Absorbs `agent-residue-cleanup` (author decision 2026-11-21). Unlike `writer-reviewer`, this defines the human delivery artifact and acceptance cycle. | [aipb-pr], [seml-cleanup], [mp], [cc-shipping], [cc-verification] |
 | feedback-flywheel | rejected | Merged into `scheduled-maintenance` (author decision 2026-11-21): Retrospectives now close the loop by checking later sessions and retaining only useful changes. | [rg-flywheel], [bc-pragmatic] |
 | verified-recovery-points | candidate | Preserve coherent, verified recovery points before risky work and choose a scoped recovery when a later attempt fails. Unlike `isolated-parallel-work`, this handles recovery inside one task; unlike `progress-file`, it restores state rather than describing it. A chapter must cover effects outside Git and preservation of unrelated work. | [seml-rollback] |
 | agent-residue-cleanup | rejected | Merged into `reviewable-agent-delivery` (author decision 2026-11-21): The remaining candidate includes bounded cleanup and verification of the final revision. | [seml-cleanup] |
-| bounded-retry-escalation | candidate | Define observable progress and an attempt or resource budget before delegating; when attempts stall, preserve verified work and failed hypotheses, then change the approach, split the task, or escalate. Unlike `premature-success`, this prevents continued work without progress; unlike `verified-recovery-points`, it decides when to abandon a strategy rather than how to restore state. Budget exhaustion is not task completion. | [sdlc-failures] |
+| bounded-retry-escalation | done | Define observable progress and an attempt or resource budget before delegating; when attempts stall, preserve verified work and failed hypotheses, then change the approach, split the task, or escalate. Unlike `premature-success`, this prevents continued work without progress; unlike `verified-recovery-points`, it decides when to abandon a strategy rather than how to restore state. Budget exhaustion is not task completion. | [sdlc-failures], [cc-shipping], [cc-verification] |
 
 ## Anti-patterns
 
@@ -163,6 +163,11 @@ an agent.
 | structure-vs-autonomy | Design axis: successful agentic software sits between a rigid DAG and full autonomy. Meta-principle, could inform task-setting. | [llamaindex] |
 
 ## Sources
+
+### Claude Code guides, 2026-12-17
+
+- `[cc-shipping]` — Anthropic, [A practical guide to shipping with Claude Code](https://claude.dev/blog/the-work-after-you-open-a-pr/).
+- `[cc-verification]` — Anthropic, [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/).
 
 ### Editorial consolidation, 2026-11-21
 
