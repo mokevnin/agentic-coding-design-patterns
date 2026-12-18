@@ -98,7 +98,7 @@ flowchart TB
 
 ## Известные применения
 
-[Команда Claude Code](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) привлекает человека после трёх безуспешных раундов исправления. В [руководстве по сопровождению PR](https://claude.dev/blog/the-work-after-you-open-a-pr/) просьба перепроектировать API сразу возвращается автору. В первом случае решение зависит от числа попыток, во втором меняются границы задачи.
+В [The Agentic SDLC Handbook](https://danielmeppiel.github.io/agentic-sdlc-handbook/handbook/ch20-anti-patterns-and-failure-modes.html#cost-runaway) Даниэль Меппьель предлагает после двух неудачных попыток разделить задачу, добавить недостающий контекст или передать решение человеку. [Команда Claude Code](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) привлекает человека после трёх неудачных раундов исправления. Выбирая свой предел, учитывайте цену следующей попытки и то, что она позволит выяснить.
 
 ## Связанные паттерны
 
