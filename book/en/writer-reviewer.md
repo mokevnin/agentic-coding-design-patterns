@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [reflection, give-agent-a-way-to-verify, tdd-with-agent]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
 ---
 
 # Writer and Reviewer
@@ -101,7 +101,7 @@ For a small edit, you can start with [Reflection](reflection.md) and automated c
 4. For critical behavior, ask for counterexamples.
 5. Pass the confirmed findings to the writer and review the fixes again.
 6. Reject findings that the code or the requirements don't support.
-7. Save a recurring process as a command, or use `/code-review` from [Matt Pocock's skills](matt-pocock-skills.md).
+7. Keep agreed review rules independent of the change under review. If the PR also edits a rule, review that edit separately. Otherwise the writer could resolve a finding by weakening the criterion.
 
 The first review needs independence from the writer's reasoning. For a follow-up, keep the reviewer's own context. Supply the original counterexample and the changes since the finding. Have the reviewer check whether the defect is gone and whether the fix affects a neighboring scenario.
 
@@ -125,7 +125,7 @@ The writer fixes the race, adds a test for the header and reverts the unrelated 
 
 ## Known uses
 
-- **Claude Code** supports review in a separate session. A [fork](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation) inherits the writer's history. The bundled [`/code-review`](https://code.claude.com/docs/en/code-review-local) reads the root _REVIEW.md_ from the default branch of `origin` as of the last fetch. If a project skill takes that name, use [`/review`](https://code.claude.com/docs/en/commands) for the bundled review.
+- In **Claude Code**, the bundled [`/code-review`](https://code.claude.com/docs/en/code-review-local) reads the root _REVIEW.md_ from the last fetched default branch of `origin`. If a project skill takes that name, use [`/review`](https://code.claude.com/docs/en/commands) for the bundled review.
 - **The [codex-plugin-cc](https://github.com/openai/codex-plugin-cc) plugin** from OpenAI runs Codex inside Claude Code. The `/codex:review` command reviews uncommitted changes or a branch, and `/codex:adversarial-review` challenges implementation and design decisions. The reviewer has not only a fresh context but also a different model.
 - **Codex** reviews a branch, uncommitted changes or a single commit with the `/review` command.
 - **Review skills** automate handing over the diff and returning findings to the writer.

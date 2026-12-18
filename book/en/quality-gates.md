@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, executable-guardrails, agents-md-memory, writer-reviewer, bloated-agents-md]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
 ---
 
 # Quality Gates
@@ -117,7 +117,7 @@ Use a plain prompt to see which PRs a proposed rule would have held up. Log deci
 
 > Which recent PRs would have needed a billing owner to review them?
 
-A path rule catches a typo in a refund email but misses a change to refund permissions in a shared module. Clarify which changes require the owner's decision and retest both cases. The [Claude Code team](https://claude.dev/blog/our-prs-doubled-every-45-days/) describes this approach.
+A path rule catches a typo in a refund email but misses a change to refund permissions in a shared module. Clarify which changes require the owner's decision and retest both cases.
 
 ### Claude Code
 
@@ -177,6 +177,7 @@ The agent publishes the event, removes the unused package and reruns `check`. Th
 ## Known uses
 
 - **Dev Quality Gates** collects one tool per job, describes the run tiers, baselines and exceptions, and gives the agent adoption instructions.
+- The [Claude Code team](https://claude.dev/blog/our-prs-doubled-every-45-days/) tests proposed rules on historical changes to see which ones would have required a human reviewer.
 - **This book's repository** runs jactionlint, betterleaks, typos, rumdl, agnix and oxlint with one `mise run check` command through hk, and CI calls the same command.
 - **Boris Cherny** says he turns recurring review comments into lint rules by tagging `@claude` right in the PR ([podcast](https://youtu.be/julbw1JuAz0?t=2715)).
 - **Birgitta Böckeler** describes dependency rules and linters with repair advice as maintainability sensors for the agent ([article](https://martinfowler.com/articles/sensors-for-coding-agents.html)).

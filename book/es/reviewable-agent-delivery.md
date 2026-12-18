@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [explore-plan-code-commit, writer-reviewer, quality-gates, bounded-retry-escalation]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
 ---
 
 # Entrega para revisión
@@ -63,41 +63,29 @@ Cuando el revisor pida una corrección, conserva su contraejemplo. En la siguien
 
 ## Implementación
 
-### Lo que no depende del agente
+### Preparación del cambio
 
-#### Preparación del cambio
+Revisa el diff desde el punto en que la rama se separó de la de destino y examina los archivos sin confirmar. El agente puede haber dejado mensajes de depuración o una exportación con datos de un cliente. Elimina los restos de los experimentos y conserva la prueba que reproduce el fallo. Si desconoces el origen de un cambio ajeno a la tarea, déjalo fuera de la PR y consulta con su autor.
 
-Con un prompt normal, pide al agente que prepare una PR. Revisa el diff completo desde el punto en que la rama se separó de la rama de destino y examina los archivos sin confirmar. Quita los registros temporales y las exportaciones que se crearon para la tarea. Si desconoces el origen de un cambio, consérvalo fuera de la PR y consulta con su autor. Mantén la prueba que reproduce el fallo original. Ejecuta las comprobaciones tras la limpieza.
+Pide al agente que redacte la descripción a partir del diff final. Si entregas el trabajo sin una PR, adjunta la misma información al ticket o al parche.
 
-##### Ejemplo
+#### Ejemplo
 
-> Prepara una PR para REP-1432
+> Prepara la descripción de la PR de REP-1432
 
-Lee la descripción como si fueras un compañero que acaba de abrir el ticket por primera vez. ¿Podría reproducir el resultado con el ejemplo adjunto? Si hace falta un archivo privado de un cliente, sustitúyelo por un ejemplo sintético mínimo y repite la prueba.
+Intenta reproducir el resultado solo con la descripción. Si necesitas un archivo privado de un cliente, sustitúyelo por un ejemplo sintético mínimo y repite la prueba. Indica a quién afecta el cambio y qué ocurrirá si lo reviertes. Por ejemplo, al revertir el exportador se recupera el comportamiento anterior para las nuevas exportaciones. Los destinatarios conservarán los archivos ya enviados.
 
-### Claude Code
+### Análisis de los comentarios
 
-Comprobado con la [guía de PR](https://code.claude.com/docs/en/ship-command) el 2026-12-17.
+Pide al agente que reproduzca el problema en la revisión que vio el revisor. Si el ejemplo demuestra que se incumple un requisito, consérvalo como prueba. Si el comentario modifica los requisitos, consúltalo primero con quien solicitó el trabajo.
 
-#### Apertura de una PR
+#### Ejemplo
 
-El comando integrado `/ship` puede hacer un commit con los cambios, incluidos los archivos nuevos, subir la rama, abrir una PR e iniciar la revisión. Después Claude supervisa las comprobaciones y los comentarios y puede subir correcciones. Prepara el árbol de trabajo y usa el comando solo si confías en quienes pueden modificar cualquiera de las dos ramas. Las pruebas se ejecutan con tus permisos. Si la fusión automática está activada, la próxima corrección podría cumplir la última condición para la fusión.
+> Analiza los comentarios de la revisión de REP-1432
 
-##### Ejemplo
+El revisor señala un desfase horario y sugiere añadir una columna con la zona horaria al CSV. El primer comentario aporta un caso de prueba. El segundo cambia el formato que leen los sistemas externos. Abres otro ticket para la propuesta y explicas la decisión en la PR.
 
-```text
-/ship
-```
-
-#### Seguimiento de una PR abierta
-
-El skill integrado [`/steward`](https://code.claude.com/docs/en/ship-command) supervisa tu PR en la sesión actual y omite la revisión inicial. Úsalo cuando ya se haya revisado el cambio y estés esperando los resultados de CI. Antes de aceptar el cambio, comprueba qué ha subido el agente.
-
-##### Ejemplo
-
-```text
-/steward
-```
+Tras la corrección, compara la nueva revisión con la que vio el revisor. Comprueba que el agente respetó el alcance acordado y mantuvo el rigor de la prueba. Responde al comentario con enlaces a la corrección y a la nueva ejecución. Si el agente vuelve a modificar el código, comprueba qué conclusiones siguen siendo válidas.
 
 ## Ejemplo
 
@@ -119,7 +107,9 @@ El agente adjunta la entrada, el CSV resultante y el enlace a la ejecución de l
 
 ## Usos conocidos
 
-El equipo de Claude Code [prepara un resumen para el revisor](https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts) cuando necesita explicar varios cambios juntos. Tras la fusión se puede descartar ese resumen. Conserva en el repositorio la justificación de las decisiones duraderas.
+- El [skill `pr` de Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md) propone mostrar el comportamiento antes y después del cambio, valorar si se puede revertir e identificar a quién afecta.
+- En [Claude Code](https://code.claude.com/docs/en/ship-command), `/ship` y `/steward` pueden subir correcciones a la rama de la PR. Antes de fusionar, contrasta el último diff con los resultados de las pruebas.
+- En [Codex](https://learn.chatgpt.com/docs/code-review) puedes examinar el diff y comentar una línea concreta. Vuelve a revisar esa sección tras la corrección.
 
 ## Patrones relacionados
 

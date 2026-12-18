@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, executable-guardrails, agents-md-memory, writer-reviewer, bloated-agents-md]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
 ---
 
 # Puertas de calidad
@@ -117,7 +117,7 @@ Usa un prompt normal para saber qué PR habría detenido la nueva regla. Primero
 
 > ¿Qué PR recientes habrían necesitado la revisión del responsable de facturación?
 
-Una regla basada en la ruta detecta una errata en el correo de reembolso pero deja pasar un cambio de permisos de reembolso en un módulo compartido. Precisa qué cambios requieren la intervención del responsable y vuelve a probar ambos casos. El [equipo de Claude Code](https://claude.dev/blog/our-prs-doubled-every-45-days/) describe este enfoque.
+Una regla basada en la ruta detecta una errata en el correo de reembolso pero deja pasar un cambio de permisos de reembolso en un módulo compartido. Precisa qué cambios requieren la intervención del responsable y vuelve a probar ambos casos.
 
 ### Claude Code
 
@@ -177,6 +177,7 @@ El agente publica el evento, elimina el paquete sobrante y vuelve a ejecutar `ch
 ## Usos conocidos
 
 - **Dev Quality Gates** reúne una herramienta por tarea, describe los niveles de ejecución, los baselines y las excepciones, y da al agente instrucciones de adopción.
+- El [equipo de Claude Code](https://claude.dev/blog/our-prs-doubled-every-45-days/) aplica las reglas propuestas a cambios anteriores para ver cuáles habrían requerido una revisión humana.
 - **El repositorio de este libro** ejecuta jactionlint, betterleaks, typos, rumdl, agnix y oxlint con un único comando `mise run check` mediante hk, y la CI llama al mismo comando.
 - **Boris Cherny** cuenta que convierte los comentarios de revisión recurrentes en reglas de lint mencionando a `@claude` directamente en el PR ([podcast](https://youtu.be/julbw1JuAz0?t=2715)).
 - **Birgitta Böckeler** describe las reglas de dependencias y los linters con consejos de corrección como sensores de mantenibilidad para el agente ([artículo](https://martinfowler.com/articles/sensors-for-coding-agents.html)).

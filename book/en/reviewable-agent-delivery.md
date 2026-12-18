@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [explore-plan-code-commit, writer-reviewer, quality-gates, bounded-retry-escalation]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
 ---
 
 # Reviewable Delivery
@@ -63,41 +63,29 @@ When a reviewer requests a fix, keep their counterexample. Use it in the next ro
 
 ## Implementation
 
-### What doesn't depend on the agent
+### Preparing the change
 
-#### Preparing the change
+Review the diff from where the branch diverged from its target and inspect uncommitted files. The agent may have left debug output or an export containing customer data. Remove traces of experiments and keep the test that reproduces the defect. If you cannot identify the author of an unrelated edit, leave it out of the PR and check with its author.
 
-Use a plain prompt to ask the agent to prepare a PR. Review the entire diff from the point where the branch diverged from its target and inspect uncommitted files. Remove temporary logs and exports created for the task. If you cannot tell who made an edit, preserve it outside the PR and check with its author. Keep the test that reproduces the original bug. Run the checks after cleanup.
+Ask the agent to draft the description from the final diff. If you hand off work without a PR, attach the same information to the ticket or patch.
 
-##### Example
+#### Example
 
-> Prepare a PR for REP-1432
+> Draft the PR description for REP-1432
 
-Read the description as a teammate seeing the ticket for the first time. Could they reproduce the result with the attached sample? If that requires a private customer file, replace it with a minimal synthetic example and run the check again.
+Try reproducing the result using the description alone. If you need a private customer file, replace it with a minimal synthetic example and repeat the check. Explain who is affected and what a rollback would do. For example, reverting the exporter restores the old behavior for future exports. Recipients still have the files already sent.
 
-### Claude Code
+### Handling feedback
 
-Checked against the [PR guide](https://code.claude.com/docs/en/ship-command) on 2026-12-17.
+Ask the agent to reproduce the issue on the revision the reviewer saw. If the example demonstrates a requirement violation, keep it as a test. If the comment changes a requirement, agree on it with the person who requested the work first.
 
-#### Opening a PR
+#### Example
 
-The built-in `/ship` command can commit changes, including new files, push the branch, open a PR and start a review. Claude then watches checks and comments and can push fixes. Use a prepared working tree and run the command only if you trust everyone who can modify either branch. Checks run with your permissions. If auto-merge is enabled, the next fix could satisfy the last condition for merging.
+> Go through the review comments on REP-1432
 
-##### Example
+The reviewer reports a time shift and suggests adding a time zone column to the CSV. The first comment gives you a test case. The second changes the file format that external systems read. You open a separate ticket for the suggestion and explain your decision in the PR.
 
-```text
-/ship
-```
-
-#### Following an open PR
-
-The bundled [`/steward` skill](https://code.claude.com/docs/en/ship-command) watches your PR in the current session and skips the initial review. Use it when review is complete and you are waiting on CI. Inspect what the agent pushed before you accept the change.
-
-##### Example
-
-```text
-/steward
-```
+After the fix, compare the new revision with the one the reviewer saw. Check that the agent kept to the agreed scope and preserved the strength of the check. Reply with links to the fix and the new run. If the agent edits the code again, check which conclusions still hold.
 
 ## Example
 
@@ -119,7 +107,9 @@ The agent attaches the input file, the resulting CSV and a link to the test run 
 
 ## Known uses
 
-The Claude Code team [prepares a short review brief](https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts) when a reviewer needs to understand a batch of changes. The brief can go away after the merge. Keep the rationale for lasting decisions in the repository.
+- [Matt Pocock’s `pr` skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md) asks for before-and-after evidence, reversibility and the scope of impact.
+- In [Claude Code](https://code.claude.com/docs/en/ship-command), `/ship` and `/steward` can push fixes to the PR branch. Compare the latest diff with the check results before merging.
+- In [Codex](https://learn.chatgpt.com/docs/code-review), you can inspect the diff and leave a comment on a specific line. Review that section again after the fix.
 
 ## Related patterns
 

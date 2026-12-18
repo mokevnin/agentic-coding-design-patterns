@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [give-agent-a-way-to-verify, hypothesis-driven-debugging, handoff, reviewable-agent-delivery]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
 ---
 
 # Bounded Retries
@@ -98,7 +98,7 @@ The owner confirms that all recipients should get identical files. You record th
 
 ## Known uses
 
-The [Claude Code team](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) brings in a person after three unsuccessful rounds of fixes. In the [PR guide](https://claude.dev/blog/the-work-after-you-open-a-pr/), a request to redesign an API goes straight back to the author. The first decision depends on the number of attempts. The second follows a change in scope.
+[The Agentic SDLC Handbook](https://danielmeppiel.github.io/agentic-sdlc-handbook/handbook/ch20-anti-patterns-and-failure-modes.html#cost-runaway) suggests splitting the task, supplying missing context or involving a person after two failed attempts. The [Claude Code team](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) asks a person to step in after three unsuccessful rounds of fixes. Choose your limit based on the cost of another attempt and what it could teach you.
 
 ## Related patterns
 

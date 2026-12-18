@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, writer-reviewer, skills-as-packaged-workflows]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
 ---
 
 # Evaluaciones del flujo del agente
@@ -99,6 +99,20 @@ Para un prompt de un solo uso, un harness completo a menudo no compensa. Empieza
 7. Analiza cada fallo a partir del registro de la sesión. Determina si se equivocó el evaluador, si la tarea admite interpretaciones distintas o si el agente incumplió un requisito.
 8. Tras un incidente real, añade a la suite de regresión un caso mínimo que lo reproduzca.
 
+### Lo que no depende del agente
+
+#### Evaluar al revisor
+
+Antes de cambiar las reglas de revisión, busca en el historial una PR con un fallo conocido y otra similar sin defectos conocidos. Recupera el código tal como estaba al revisarlo. Pide al agente que examine cada diff con un prompt normal en una sesión nueva. Reserva el informe del incidente y la corrección posterior para evaluar la respuesta.
+
+##### Ejemplo
+
+> Revisa los cambios en el manejador de reembolsos
+
+En la primera PR un reintento duplicaba el reembolso. En la segunda el mismo reintento era seguro. Cuenta el hallazgo si el revisor muestra cómo una petición puede provocar dos pagos. Una recomendación genérica de comprobar los reintentos es insuficiente. Examina los comentarios adicionales de la segunda PR. Alguno podría revelar un fallo desconocido.
+
+Repite la ejecución de referencia, cambia una regla de revisión y compara los resultados sobre el mismo conjunto. Prueba la nueva regla en otras PR que reservaste al redactarla.
+
 ### Claude Code
 
 Comprobado con la [documentación de evaluaciones de plugins de Claude Code](https://code.claude.com/docs/en/plugin-evals) el 2026-12-17.
@@ -117,17 +131,15 @@ Prepara un eval para nuestro skill de publicación
 
 El agente propone tareas y criterios; compruebas qué fallos detectan. Tras las ejecuciones, comparas calidad y coste con el procedimiento y sin él.
 
-#### Evaluar al revisor
+#### Automatizar la revisión de cambios anteriores
 
-Antes de cambiar las reglas de revisión, ejecuta el comando integrado [`/eval-builder`](https://code.claude.com/docs/en/eval-builder). Selecciona PR del historial que introdujeron fallos conocidos y cambios similares sin defectos conocidos. Confirma en qué diff apareció cada error. El revisor recibe ese diff. La corrección posterior te sirve para contrastar sus conclusiones.
+El comando integrado [`/eval-builder`](https://code.claude.com/docs/en/eval-builder) selecciona PR anteriores y repite las revisiones sobre un conjunto guardado. Ejecútalo antes de cambiar _REVIEW.md_. Confirma en qué diff apareció cada fallo.
 
 ##### Ejemplo
 
 ```text
 /eval-builder
 ```
-
-En una PR un reintento duplicaba el reembolso. En otra el mismo reintento era seguro. Comprueba si el revisor detectó el reembolso duplicado y cuántos comentarios innecesarios dejó en la segunda PR. Repite la ejecución de referencia, modifica una regla en _REVIEW.md_ y compara los resultados sobre el mismo conjunto. Si hay menos comentarios, averigua cuáles desaparecieron.
 
 Las ejecuciones consumen cuota de la suscripción y requieren el historial completo de Git y la telemetría activada. La evaluación mide el `/code-review` local. El servicio de revisión de PR en GitHub puede dar resultados distintos.
 

@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [tdd-with-agent, quality-gates, writer-reviewer, reflection, explore-plan-code-commit, premature-success, one-shotting]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
 ---
 
 # Feedback Loop
@@ -100,7 +100,7 @@ In [OpenSpec](openspec.md), [Superpowers](superpowers.md), and [Matt Pocock's sk
 
 #### Property tests
 
-Use a plain prompt to check a rule over many generated inputs. Decide in advance what must hold for every valid input. Keep a failing example as a regression test. The [Claude Code team](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) uses these checks to find edge cases.
+Use a plain prompt to check a rule over many generated inputs. Decide in advance what must hold for every valid input. Keep a failing example as a regression test.
 
 ##### Example
 
@@ -110,7 +110,7 @@ The agent generates amounts up to the payment total and varies the number of ret
 
 #### Comparing implementations
 
-Before replacing a module, ask the agent to run the same inputs through both implementations. This is a plain prompt for differential testing. Agree on acceptable differences in advance. During its [API migration to Rust](https://www.anthropic.com/research/migrating-api-to-rust), Anthropic fed both implementations the same model response to eliminate variation in generation.
+Before replacing a module, ask the agent to run the same inputs through both implementations. This is a plain prompt for differential testing. Agree on acceptable differences in advance.
 
 ##### Example
 
@@ -185,6 +185,7 @@ You receive an implementation in which the time zone bug has already been found 
 ## Known uses
 
 - **Claude Code best practices** describe framing tasks with criteria and examples of verification.
+- During its [API migration to Rust](https://www.anthropic.com/research/migrating-api-to-rust), Anthropic fed both implementations the same model response to eliminate variation in generation.
 - **Agent tools** can support session goals, Stop hooks, and review subagents.
 - **Anthropic's harness for long-running agents** ties feature statuses to checks and runs a smoke test at the start of each session.
 - **SDD toolkits** include acceptance criteria in specifications and tasks, and Superpowers uses the TDD cycle.

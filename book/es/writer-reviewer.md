@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [reflection, give-agent-a-way-to-verify, tdd-with-agent]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
 ---
 
 # Escritor y revisor
@@ -101,7 +101,7 @@ Para un cambio pequeño puedes empezar por la [reflexión](reflection.md) y las 
 4. Para el comportamiento crítico, pide contraejemplos.
 5. Pasa los hallazgos confirmados al autor y vuelve a revisar las correcciones.
 6. Rechaza los hallazgos que no se sostienen en el código ni en los requisitos.
-7. Guarda el proceso recurrente en un comando o usa `/code-review` de los [skills de Matt Pocock](matt-pocock-skills.md).
+7. Mantén las reglas de revisión acordadas al margen del cambio que se revisa. Si la PR modifica una regla, evalúa esa modificación por separado. De lo contrario, el autor podría resolver un comentario debilitando el criterio.
 
 La primera revisión exige independencia del razonamiento del autor. Para la siguiente, conserva el contexto del propio revisor. Entrégale el contraejemplo original y los cambios posteriores al comentario. Pídele que compruebe si desapareció el defecto y si la corrección afecta a un caso cercano.
 
@@ -125,7 +125,7 @@ El autor corrige la carrera, añade un test de la cabecera y quita el renombrado
 
 ## Usos conocidos
 
-- **Claude Code** permite revisar en una sesión aparte. Una [bifurcación](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation) hereda el historial del autor. El [`/code-review` integrado](https://code.claude.com/docs/en/code-review-local) lee el _REVIEW.md_ de la raíz de la rama predeterminada de `origin` según la última descarga. Si un skill del proyecto ocupa ese nombre, usa [`/review`](https://code.claude.com/docs/en/commands) para la revisión integrada.
+- En **Claude Code**, el [`/code-review` integrado](https://code.claude.com/docs/en/code-review-local) lee el _REVIEW.md_ de la raíz de la rama predeterminada de `origin` según la última descarga. Si un skill del proyecto ocupa ese nombre, usa [`/review`](https://code.claude.com/docs/en/commands) para la revisión integrada.
 - **El plugin [codex-plugin-cc](https://github.com/openai/codex-plugin-cc)** de OpenAI ejecuta Codex dentro de Claude Code. El comando `/codex:review` revisa los cambios sin commit o una rama, y `/codex:adversarial-review` cuestiona las decisiones de implementación y de diseño. El revisor no solo tiene un contexto fresco, sino también otro modelo.
 - **Codex** revisa una rama, los cambios sin commit o un commit concreto con el comando `/review`.
 - **Los skills de revisión** automatizan la entrega del diff y la devolución de los hallazgos al autor.

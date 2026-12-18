@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, writer-reviewer, skills-as-packaged-workflows]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
 ---
 
 # Agent Workflow Evals
@@ -99,6 +99,20 @@ For a one-off prompt, a full harness often does not pay off. Start with a repeat
 7. Analyze every failure from the session record. Determine whether the grader was wrong, the task allows different interpretations, or the agent violated a requirement.
 8. After a real incident, add a minimal reproducing case to the regression suite.
 
+### What doesn't depend on the agent
+
+#### Evaluating the reviewer
+
+Before changing review rules, find a historical PR with a known bug and a comparable one with no known defect. Restore the code as it stood at review time. Use a plain prompt in a fresh session for each diff. Keep the incident report and the later fix to yourself for scoring.
+
+##### Example
+
+> Review the changes to the refund handler
+
+In the first PR a retry issued two refunds. In the second the same retry was safe. Count a finding if the reviewer shows how one request can lead to two payouts. A generic suggestion to check retries falls short. Inspect the extra comments on the second PR. One might reveal a previously unknown bug.
+
+Repeat the baseline run, change one review rule and compare results on the same set. Test the new rule on other PRs you kept aside while drafting it.
+
 ### Claude Code
 
 Checked against the [Claude Code plugin eval documentation](https://code.claude.com/docs/en/plugin-evals) on 2026-12-17.
@@ -117,17 +131,15 @@ Prepare an eval for our release skill
 
 The agent proposes tasks and criteria; you check which failures they detect. After the runs, compare quality and cost with and without the procedure.
 
-#### Evaluating the reviewer
+#### Automating review of past changes
 
-Before changing review rules, run the built-in [`/eval-builder` command](https://code.claude.com/docs/en/eval-builder). It selects historical PRs that introduced known defects and similar changes with no known bugs. Confirm which diff introduced each bug. The reviewer sees that diff. Use the subsequent fix to check its findings.
+The built-in [`/eval-builder` command](https://code.claude.com/docs/en/eval-builder) selects historical PRs and repeats reviews on a saved set. Run it before changing _REVIEW.md_. Confirm which diff introduced each bug.
 
 ##### Example
 
 ```text
 /eval-builder
 ```
-
-In one PR a retry issued two refunds. In another the same retry was safe. Check whether the reviewer caught the duplicate refund and how much noise it produced on the second PR. Repeat the baseline run, change one rule in _REVIEW.md_ and compare results on the same set. If comments decrease, inspect the ones that disappeared.
 
 Runs count toward subscription usage and require full Git history and telemetry. The scores measure local `/code-review`. The GitHub PR review service can produce different results.
 

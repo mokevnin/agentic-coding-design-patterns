@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [give-agent-a-way-to-verify, hypothesis-driven-debugging, handoff, reviewable-agent-delivery]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
 ---
 
 # Intentos acotados
@@ -98,7 +98,7 @@ El responsable confirma que todos los destinatarios deben recibir archivos idén
 
 ## Usos conocidos
 
-El [equipo de Claude Code](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) recurre a una persona tras tres rondas fallidas de correcciones. En la [guía de PR](https://claude.dev/blog/the-work-after-you-open-a-pr/), una petición de rediseñar una API vuelve directamente al autor. La primera decisión depende del número de intentos. La segunda se debe a un cambio de alcance.
+[The Agentic SDLC Handbook](https://danielmeppiel.github.io/agentic-sdlc-handbook/handbook/ch20-anti-patterns-and-failure-modes.html#cost-runaway) propone dividir la tarea, añadir el contexto que falta o recurrir a una persona tras dos intentos fallidos. El [equipo de Claude Code](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) pide ayuda a una persona tras tres rondas fallidas de correcciones. Elige tu límite según el coste del siguiente intento y lo que podrías averiguar.
 
 ## Patrones relacionados
 

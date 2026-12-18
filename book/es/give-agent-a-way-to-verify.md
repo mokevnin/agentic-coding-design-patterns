@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [tdd-with-agent, quality-gates, writer-reviewer, reflection, explore-plan-code-commit, premature-success, one-shotting]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
 ---
 
 # Bucle de retroalimentación
@@ -100,7 +100,7 @@ En [OpenSpec](openspec.md), [Superpowers](superpowers.md) y las [skills de Matt 
 
 #### Pruebas de propiedades
 
-Con un prompt normal, pide al agente que pruebe una regla con muchas entradas generadas. Decide de antemano qué debe cumplirse para cualquier entrada válida. Guarda el contraejemplo como prueba de regresión. El [equipo de Claude Code](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) usa estas pruebas para encontrar casos límite.
+Con un prompt normal, pide al agente que pruebe una regla con muchas entradas generadas. Decide de antemano qué debe cumplirse para cualquier entrada válida. Guarda el contraejemplo como prueba de regresión.
 
 ##### Ejemplo
 
@@ -110,7 +110,7 @@ El agente genera importes hasta el total del pago y varía el número de reinten
 
 #### Comparación de implementaciones
 
-Antes de sustituir un módulo, pide al agente que pase las mismas entradas por ambas implementaciones. Es un prompt normal para pruebas diferenciales. Acuerda las diferencias admisibles de antemano. Durante la [migración de la API a Rust](https://www.anthropic.com/research/migrating-api-to-rust), Anthropic pasó la misma respuesta del modelo a ambas implementaciones para eliminar la variabilidad de la generación.
+Antes de sustituir un módulo, pide al agente que pase las mismas entradas por ambas implementaciones. Es un prompt normal para pruebas diferenciales. Acuerda las diferencias admisibles de antemano.
 
 ##### Ejemplo
 
@@ -185,6 +185,7 @@ Recibes una implementación en la que el bug de la zona horaria ya se encontró 
 ## Usos conocidos
 
 - **Claude Code best practices** describen cómo plantear tareas con criterios y ejemplos de verificación.
+- Durante la [migración de la API a Rust](https://www.anthropic.com/research/migrating-api-to-rust), Anthropic pasó la misma respuesta del modelo a ambas implementaciones para eliminar la variabilidad de la generación.
 - **Las herramientas de agentes** pueden admitir objetivos de sesión, Stop hooks y subagentes de revisión.
 - **El harness de Anthropic para agentes de larga duración** vincula los estados de las funcionalidades con comprobaciones y ejecuta una prueba de humo al comienzo de cada sesión.
 - **Los toolkits de SDD** incluyen criterios de aceptación en las especificaciones y las tareas, y Superpowers usa el ciclo TDD.
