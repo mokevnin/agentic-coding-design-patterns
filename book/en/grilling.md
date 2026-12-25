@@ -2,18 +2,18 @@
 group: task-setting
 status: draft
 related: [let-claude-interview-you, prototype-to-answer, writer-reviewer]
-source_rev: 41f20b64d89358e2498c46bae2c21a0f13ac74f4
+source_rev: c9d53200df921e91f61fbad600875aa5052b9adf
 ---
 
 # Grilling
 
 ## Intent
 
-Ask the agent to test a finished plan with a series of questions, to expose assumptions and dependencies between decisions before implementation starts.
+Grilling is an interview in which the agent tests your assumptions and explores how one decision affects another. You can start with an idea, a single decision or a finished plan.
 
 ## Also known as
 
-Grilling, the interrogation; `/grilling` in Matt Pocock's skills.
+Grilling, the interrogation.
 
 ## Problem
 
@@ -23,71 +23,70 @@ If nobody asks about corporate enrollments before implementation, the agent will
 
 ## Solution
 
-Before the agent starts implementing, put the plan through a grilling. With Matt Pocock's skill it is a single command:
+Describe your idea or show the agent a decision you want to test. If you're already discussing the task, you can invoke [Matt Pocock's skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) right in that conversation.
 
-> /grilling
+> /grill-me
 
-A good grilling goes like this. The agent asks questions that don't depend on each other together, and holds a question that depends on an answer you haven't given yet until that answer arrives. A round is small, so you can work through every item. Whatever can be learned from the project, the agent finds out itself, and asks you only about decisions. For each question it proposes the answer it recommends and explains why, so you get a concrete choice to discuss.
+The agent checks facts in the project and asks you to make decisions. It groups independent questions into a single round and recommends an answer to each one. Questions that depend on your choices wait until the next round.
 
-Your answer either confirms an item of the plan or shows that the item needs fixing. Sometimes a question can't be settled by talking: to answer it you need to run something and look at the result. Take such a question to a [Throwaway Prototype](prototype-to-answer.md). Once all the significant branches are covered, you confirm the plan and the agent starts implementing.
+Suppose you want to let customers switch to a cheaper plan. The agent asks when the change should take effect. If it's immediate, what happens to the money the customer paid for the remaining days? If it takes effect at the end of the billing period, can the customer cancel the switch before then? Your first answer determines which branch you explore next.
 
 ## Structure
 
-In the diagram the agent receives a finished plan and walks through the branches of decisions.
+After each round, the agent checks which questions it can now ask.
 
 ```mermaid
 ---
 title: questions find the gaps before implementation
 ---
 flowchart TB
-  plan["A finished plan<br/>convincing to its author;<br/>its own holes invisible"]:::accent
-  grill["The grilling<br/>independent questions in one round<br/>a recommendation with every question<br/>facts — from the code, decisions — from the developer"]
-  hole["a hole<br/>an unthought branch — fix the plan"]:::warn
-  proto["unresolvable by talk<br/>the question goes to a prototype"]:::muted
-  shared["shared understanding<br/>confirmed — the work begins"]:::accent
-  plan --> grill
-  grill --> hole
-  grill --> proto
-  grill --> shared
-  hole -. "the plan is fixed immediately — the grilling continues" .-> plan
+  start["Idea, decision or plan"]:::accent
+  grill["Round of questions<br/>The agent suggests options,<br/>you make decisions"]
+  next{"Any open questions?"}
+  proto["Test with a prototype"]:::muted
+  shared["You confirm that you and<br/>the agent agree"]:::accent
+  start --> grill --> next
+  next -- "Yes, you need to decide" --> grill
+  next -- "Yes, you need an experiment" --> proto --> grill
+  next -- "No" --> shared
 ```
 
-A gap you find takes you straight back to the plan, and a question that needs an experiment goes to a prototype. Only you can end the grilling: the agent does not decide on its own that a shared understanding has been reached.
+If a question calls for an experiment, test the assumption with a [Throwaway Prototype](prototype-to-answer.md). Bring the result back to the conversation and decide how it affects the requirements.
 
 ## Participants / Components
 
-- **The plan** — the document the agent asks its questions about.
+- **The interview topic** is the idea, decision or plan whose assumptions you want to test.
 - **The agent** — asks the questions, checks facts in the code itself and proposes options for decisions.
-- **The developer** — answers the questions and approves changes to the plan.
-- **The gaps found** — scenarios and dependencies the plan does not cover yet.
-- **Shared understanding** — you and the agent understand the plan the same way. You confirm this explicitly before implementation.
+- **The developer** answers questions and decides how the feature should work.
+- **Gaps** are scenarios and dependencies you haven't considered yet.
+- **Shared understanding** means you and the agent agree on how the feature should work. You confirm this explicitly before implementation.
 
 ## When to use
 
-- You are about to do substantial work from a plan you wrote alone.
+- You have an idea and want to find out which decisions you'll need to make.
 - The decision is hard to roll back: for example, it changes a public contract or a data schema.
 - The plan contains assumptions nobody has tested with questions yet.
 
-If the change is small and easy to roll back, the grilling may cost more than the implementation itself. And if there is no plan yet, start with the [Agent-Led Interview](let-claude-interview-you.md): there the agent builds the initial specification from your answers. Grilling tests a plan that is already written.
+If the change is small and easy to roll back, grilling may take longer than the implementation itself.
 
 ## Consequences and trade-offs
 
 - ➕ You find missed scenarios before the agent writes any code.
 - ➕ The agent gives a recommendation with each question, so you discuss a concrete option.
-- ➕ Assumptions you kept in your head get written into the plan.
+- ➕ You see which further decisions each option would require.
 - ➖ It can be hard to revisit decisions you considered final.
 - ➖ A thorough review needs time set aside for it.
-- ➖ The agent may agree with you and skip weak spots unless you give it a clear task to test the plan critically.
+- ➖ The agent may agree with your suggestion without checking where it could fail.
 
 ## Implementation
 
-1. Write the plan down so the agent can refer to specific decisions.
-2. Ask the agent to check the assumptions and to ask independent questions together. Once it has the answers, the agent refines the plan and decides which questions to ask in the next round.
-3. If you don't know the answer, say so: "I don't know". Record the question in the plan as open.
-4. Make each agreed change to the plan right away, as the conversation goes.
+1. Describe the idea briefly. If you already have a plan, share it with the agent.
+2. Discuss the agent's recommendations. Once you answer, the agent asks the questions that depend on your decisions.
+3. If you don't know the answer, mark the question as open.
+4. Record decisions as you go. If you're reviewing a plan, update it as you agree on changes.
 5. Take questions that need an experiment to a [Throwaway Prototype](prototype-to-answer.md).
 6. Write the agreed terms into the [Domain Vocabulary](domain-context-file.md), and the reasons for architectural decisions into an ADR (architecture decision record), a short file with a decision and its reason.
-7. Confirm the plan explicitly before implementation.
+7. Confirm that you and the agent understand each other. If you're gathering requirements, ask the agent to turn the same [interview](let-claude-interview-you.md) into a specification in _SPEC.md_.
 
 ## Example
 
@@ -107,21 +106,20 @@ The agent prepares a [Session Handoff](handoff.md) with this question and the sc
 
 ## Anti-patterns and common mistakes
 
-- **No initial plan.** Then you are not testing decisions but gathering requirements, and the conversation turns into an [interview](let-claude-interview-you.md).
 - **Dependent questions in the same round.** A later question may rely on a decision you haven't made yet. For example, the payment recalculation date depends on the downgrade rule. Postpone such a question until the answer arrives. And if a round of independent questions is so long that you skip some items, shorten it.
 - **The agent answers for you.** The agent's recommendation is not yet a decision. You make the decision, so the agent must wait for your answer.
-- **Holes "for later".** If you don't write a discovered hole into the plan right away, it gets lost by the end of the session.
+- **Relying on memory.** By the end of the conversation, it's easy to forget why you chose a particular option. Record the reason alongside the decision.
 - **Formal agreement.** The agent praises the plan but doesn't test the assumptions. That way the missed scenarios are never found.
 
 ## Known uses
 
-- **Matt Pocock's skills** implement this process in `/grilling` and `/grill-with-docs`. On the [Investigation Map](wayfinder.md), grilling is one of the work types: a ticket of this type refines a decision together with you.
+- In [Matt Pocock's skills](matt-pocock-skills.md), `/grill-me` and `/grill-with-docs` both use [grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md) to conduct the interview. On the [Investigation Map](wayfinder.md), a grilling ticket helps you work through a single decision.
 - **Premortems** — before a project starts, you imagine it has failed and look for why that could happen.
 - **Design document reviews** solve a similar problem: the plan is checked not by its author but by another participant.
 
 ## Related patterns
 
-- [Agent-Led Interview](let-claude-interview-you.md) gathers the initial requirements when there is no plan yet.
+- [Agent-Led Interview](let-claude-interview-you.md) shows how to gather requirements and pass them to a fresh session. Grilling is one way to conduct that interview.
 - [Throwaway Prototype](prototype-to-answer.md) answers questions that talking can't settle.
 - [Writer and Reviewer](writer-reviewer.md) independently checks code that is already written.
 - [Domain Vocabulary](domain-context-file.md) keeps the agreed terms and decisions.

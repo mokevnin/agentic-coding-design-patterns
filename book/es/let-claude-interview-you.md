@@ -2,7 +2,7 @@
 group: task-setting
 status: draft
 related: [grilling, spec-driven-development, explore-plan-code-commit]
-source_rev: 8b49e83488f16f3ca7d9690fd31bb9be3ef9720b
+source_rev: c9d53200df921e91f61fbad600875aa5052b9adf
 ---
 
 # Entrevista del agente
@@ -65,7 +65,7 @@ La frontera de sesiones del diagrama es el momento en que abres una sesión nuev
 - El equipo necesita un interlocutor que ayude a comprobar si se han tenido en cuenta todos los escenarios.
 - Las especificaciones que escribías en solitario salían una y otra vez con agujeros en los mismos sitios.
 
-Un cambio pequeño suele bastar con encargárselo al agente. Y un plan terminado conviene más comprobarlo con [grilling](grilling.md): ahí el agente hace preguntas sobre un plan ya escrito.
+Para un cambio pequeño suele bastar con pedírselo al agente. Si un requisito depende de otro, puedes usar el [grilling](grilling.md) como formato de entrevista. El agente te propone opciones y elige las siguientes preguntas en función de tus respuestas.
 
 ## Consecuencias y compromisos
 
@@ -94,13 +94,17 @@ Preparar un cuestionario así lo sabe hacer el skill [to-questionnaire](https://
 
 ## Ejemplo
 
-Volvamos a los webhooks de pedidos. Empiezas con esta petición:
+Volvamos a los webhooks de pedidos. De momento solo tienes una idea. Inicia la entrevista con el [skill de Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md).
 
-> Quiero añadir webhooks para que los clientes reciban eventos de pedidos. Entrevístame en detalle, excava en lo que no he pensado y luego escribe la especificación en SPEC.md.
+> /grill-me Quiero añadir webhooks para los pedidos.
 
-El agente te pregunta por turnos qué hacer ante errores de entrega. Cuando pregunta por un receptor que responde despacio de forma constante, te das cuenta de que pasaste por alto ese escenario. Acuerdas con el agente: tras un número dado de fallos el webhook se desactiva y el cliente recibe una notificación.
+El agente te pregunta qué hacer si el destinatario tarda más de diez segundos en responder una y otra vez. Propone desactivar el webhook tras cinco fallos consecutivos. Aceptas.
 
-El agente escribe estas condiciones en _SPEC.md_ junto con el formato de los eventos, la firma y la política de reintentos. Este es el fragmento sobre la desactivación del webhook que acordaste:
+Ahora que has decidido desactivar el webhook, el agente pregunta cómo se enterará el cliente y quién podrá reanudar los envíos. Eliges una notificación en el panel del cliente y permites que él mismo reactive el webhook. Al final de esa misma conversación, pide al agente que guarde el resultado.
+
+> Escribe los requisitos en SPEC.md.
+
+Junto con el formato de los eventos, la firma y la política de reintentos, el agente anota la regla que has acordado para desactivar el webhook.
 
 ```markdown
 Desactivamos el webhook tras cinco intentos de entrega fallidos seguidos.
@@ -119,18 +123,17 @@ Son las condiciones de un producto de ejemplo. En tu producto, elige valores aco
 - **«Lo que tú veas mejor» para todo.** Si respondes así a cada pregunta, en el documento acabarán las conjeturas del agente en vez de tus decisiones.
 - **Entrevista sin archivo.** Las decisiones importantes quedan solo en la conversación, y la siguiente sesión no las verá.
 - **Ejecutar en una ventana llena.** Una entrevista larga ocupa sitio en la ventana de contexto que hará falta para la implementación. Pasa la especificación acordada a una sesión fresca.
-- **Solo preguntas obvias.** Si el agente pregunta solo por lo que ya está claro, los huecos pasan desapercibidos. Pídele que pregunte por las excepciones y restricciones que aún no habéis discutido. En el prompt del ejemplo, para eso están las palabras «excava en lo que no he pensado».
-- **Otra entrevista sobre un plan terminado.** Si el plan ya está escrito, comprueba sus decisiones con [grilling](grilling.md), no con una entrevista nueva.
+- **Solo preguntas obvias.** Si el agente pregunta solo por lo que ya está claro, las lagunas pasan desapercibidas. Pídele que explore las excepciones y restricciones que aún no habéis discutido.
 
 ## Usos conocidos
 
 - **Claude Code best practices** [aconsejan](https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first) empezar con una entrevista, guardar el resultado en SPEC.md e implementarlo en una sesión nueva.
 - **Kiro** redacta los requisitos en diálogo contigo, y tú los confirmas por fases.
-- **Los skills de Matt Pocock** guardan los resultados de `/grill-with-docs` en GLOSSARY.md y en ADR, registros de decisiones de arquitectura.
+- En el [paquete de Matt Pocock](matt-pocock-skills.md), `/grill-me` conduce la entrevista. `/grill-with-docs` también registra los términos en _GLOSSARY.md_ y las decisiones de arquitectura en ADR a lo largo de la conversación.
 
 ## Patrones relacionados
 
-- [Grilling](grilling.md) comprueba un plan ya escrito.
+- [Grilling](grilling.md) te ayuda a poner a prueba las suposiciones y a explorar las dependencias entre decisiones durante la entrevista.
 - [Desarrollo orientado a especificaciones](spec-driven-development.md) toma el resultado de la entrevista como base del plan.
 - [Cuatro fases](explore-plan-code-commit.md) separan la exploración de la tarea de su implementación.
 - [Especificación prematura](premature-specification.md) es un antipatrón: eliges la implementación antes de haber precisado los requisitos.
