@@ -1,5 +1,5 @@
 ---
-source_rev: 033ff8de58bdd81e425b7b8e8a7acfaff1d008e4
+source_rev: c9d53200df921e91f61fbad600875aa5052b9adf
 ---
 
 # Cómo leer este libro
@@ -38,7 +38,7 @@ Busca en la tabla una situación parecida a la tuya y empieza por el patrón de 
 | ---------- | --------------- | ---------------- | --------------- |
 | Un cambio pequeño pero no evidente | [Cuatro fases](explore-plan-code-commit.md) | Apruebas el plan y solo entonces el agente escribe código | Un paso más antes del código: lees el plan |
 | La idea solo está en tu cabeza | [Entrevista del agente](let-claude-interview-you.md) | Una especificación en el archivo SPEC.md que una sesión nueva entiende sin la entrevista | Tendrás que responder a las preguntas del agente |
-| Un plan terminado parece demasiado liso | [Grilling](grilling.md) | El agente encuentra huecos en el plan y tú tomas las decisiones sobre ellos | Puede resultar que hay más trabajo del que parecía |
+| Tienes dudas sobre las consecuencias de una decisión | [Grilling](grilling.md) | Durante la entrevista pones a prueba tus suposiciones y descubres qué otras decisiones dependen de tu elección | Quizá tengas que revisar decisiones anteriores |
 | La funcionalidad no cabe en una sesión | [Desarrollo orientado a especificaciones](spec-driven-development.md) | Especificación, plan y tareas con un resultado verificable | Hay que actualizar los documentos cuando cambian los requisitos |
 | Necesitas pruebas de que el código funciona | [Bucle de retroalimentación](give-agent-a-way-to-verify.md) | El agente corrige el código hasta que pasa la comprobación y adjunta su resultado | Una comprobación débil dejará pasar un error |
 | El trabajo es demasiado grande o se desborda | [Una funcionalidad a la vez](one-feature-at-a-time.md) y [tickets trazadores](tracer-bullet-tickets.md) | Partes pequeñas, y el agente verifica cada una por completo | Más partes pequeñas y conexiones entre ellas que vigilar |

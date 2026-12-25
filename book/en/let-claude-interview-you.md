@@ -2,7 +2,7 @@
 group: task-setting
 status: draft
 related: [grilling, spec-driven-development, explore-plan-code-commit]
-source_rev: 8b49e83488f16f3ca7d9690fd31bb9be3ef9720b
+source_rev: c9d53200df921e91f61fbad600875aa5052b9adf
 ---
 
 # Agent-Led Interview
@@ -65,7 +65,7 @@ The session boundary in the diagram is the moment you open a new session and han
 - The team needs a counterpart to help check that all scenarios are covered.
 - Specifications you wrote alone kept turning out to have holes in the same places.
 
-A small edit is usually enough to simply hand to the agent. And a finished plan is better checked with [Grilling](grilling.md): there the agent asks questions about a plan that is already written.
+For a small edit, you can usually just ask the agent to make the change. If one requirement depends on another, try [Grilling](grilling.md) as the interview format. The agent suggests options and uses your answers to choose the next questions.
 
 ## Consequences and trade-offs
 
@@ -94,13 +94,17 @@ The [to-questionnaire](https://github.com/mattpocock/skills/blob/main/skills/pro
 
 ## Example
 
-Back to the order webhooks. You start with this request:
+Back to order webhooks. All you have so far is an idea. Start the interview with [Matt Pocock's skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md).
 
-> I want to add webhooks so clients get order events. Interview me in detail, dig into what I haven't considered, then write the specification to SPEC.md.
+> /grill-me I want to add order webhooks.
 
-The agent questions you one by one about what to do on delivery errors. When it asks about a receiver that is consistently slow, you realize you missed this scenario. You agree with the agent: after a set number of failures the webhook is disabled, and the client gets a notification.
+The agent asks what to do if the recipient repeatedly fails to respond within ten seconds. It suggests disabling the webhook after five consecutive failures. You agree.
 
-The agent writes these conditions into _SPEC.md_ together with the event format, the signature and the retry policy. Here is the fragment about disabling the webhook that you agreed on:
+Now that you've decided to disable the webhook, the agent asks how the client will find out and who can resume delivery. You choose a notification in the client dashboard and let clients re-enable the webhook themselves. At the end of the same conversation, ask the agent to save the result.
+
+> Write the requirements to SPEC.md.
+
+Alongside the event format, signature and retry policy, the agent records the rule you agreed on for disabling the webhook.
 
 ```markdown
 Disable the webhook after five consecutive failed delivery attempts.
@@ -119,18 +123,17 @@ These are the conditions of a sample product. In your own product, pick values t
 - **"Whatever you think is best" to everything.** If you answer every question that way, the agent's guesses end up in the document instead of your decisions.
 - **An interview without a file.** Important decisions remain only in the conversation, and the next session won't see them.
 - **Executing in a filled window.** A long interview takes up space in the context window that the implementation will need. Hand the agreed specification to a fresh session.
-- **Only obvious questions.** If the agent asks only about what is clear anyway, the gaps go unnoticed. Ask it to question you about exceptions and constraints you haven't discussed yet. The prompt in the example has the words "dig into what I haven't considered" for this.
-- **Another interview on a finished plan.** If the plan is already written, check its decisions with [Grilling](grilling.md), not a new interview.
+- **Only obvious questions.** If the agent asks only about what you already know, gaps go unnoticed. Ask it to explore exceptions and constraints you haven't discussed yet.
 
 ## Known uses
 
 - **Claude Code best practices** [recommend](https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first) starting with an interview, saving the outcome to SPEC.md and implementing it in a fresh session.
 - **Kiro** drafts requirements in a dialogue with you, and you confirm them phase by phase.
-- **Matt Pocock's skills** save the outcomes of `/grill-with-docs` to GLOSSARY.md and ADRs — architectural decision records.
+- In [Matt Pocock's skills](matt-pocock-skills.md), `/grill-me` conducts the interview. `/grill-with-docs` also records terms in _GLOSSARY.md_ and architectural decisions in ADRs as you go.
 
 ## Related patterns
 
-- [Grilling](grilling.md) checks a plan that is already written.
+- [Grilling](grilling.md) helps you test assumptions and explore how decisions depend on each other during the interview.
 - [Spec-Driven Development](spec-driven-development.md) takes the interview's result as the basis of the plan.
 - [Four Phases](explore-plan-code-commit.md) separate exploring the task from implementing it.
 - [Premature Specification](premature-specification.md) is an anti-pattern: you choose the implementation before you've clarified the requirements.

@@ -2,7 +2,7 @@
 group: task-setting
 status: draft
 related: [grilling, prototype-to-answer, explore-plan-code-commit, domain-context-file]
-source_rev: 41f20b64d89358e2498c46bae2c21a0f13ac74f4
+source_rev: c9d53200df921e91f61fbad600875aa5052b9adf
 ---
 
 # Diseña dos veces
@@ -182,7 +182,7 @@ Para la tarea planteada elegimos B: HTTP y CLI usan las mismas reglas de importa
 
 ## Patrones relacionados
 
-- [Grilling](grilling.md) comprueba las suposiciones de un plan terminado; comparar alternativas ayuda a elegir el propio diseño.
+- [Grilling](grilling.md) te ayuda a poner a prueba las suposiciones en las que se basa cada opción.
 - [Prototipo desechable](prototype-to-answer.md) aporta observaciones para las preguntas que quedan tras comparar los bocetos.
 - [Cuatro fases](explore-plan-code-commit.md) reservan un sitio para la comparación antes de la implementación, en la fase de planificación.
 - [Vocabulario del dominio](domain-context-file.md) ayuda a usar términos comunes en las opciones y a conservar la decisión en un ADR.

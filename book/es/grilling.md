@@ -2,18 +2,18 @@
 group: task-setting
 status: draft
 related: [let-claude-interview-you, prototype-to-answer, writer-reviewer]
-source_rev: 41f20b64d89358e2498c46bae2c21a0f13ac74f4
+source_rev: c9d53200df921e91f61fbad600875aa5052b9adf
 ---
 
 # Grilling
 
 ## Propósito
 
-Pide al agente que ponga a prueba un plan terminado con una serie de preguntas, para destapar las suposiciones y las dependencias entre decisiones antes de empezar la implementación.
+El grilling es una entrevista en la que el agente pone a prueba tus suposiciones y explora cómo influye una decisión en las demás. Puedes empezar con una idea, una decisión concreta o un plan ya escrito.
 
 ## También conocido como
 
-Grilling, el interrogatorio; `/grilling` en los skills de Matt Pocock.
+Grilling, interrogatorio.
 
 ## Problema
 
@@ -23,71 +23,70 @@ Si antes de la implementación nadie pregunta por las inscripciones corporativas
 
 ## Solución
 
-Antes de que el agente empiece la implementación, somete el plan a un interrogatorio. Con el skill de Matt Pocock basta un comando:
+Describe tu idea o muéstrale al agente la decisión que quieres poner a prueba. Si ya estás hablando de la tarea, puedes invocar el [skill de Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) en esa misma conversación.
 
-> /grilling
+> /grill-me
 
-Un buen interrogatorio transcurre así. Las preguntas que no dependen unas de otras, el agente las hace juntas, y una pregunta que depende de una respuesta que aún no tiene la deja para cuando la reciba. La ronda es breve, para que te dé tiempo a revisar todos los puntos. Todo lo que se puede averiguar en el proyecto, el agente lo encuentra solo, y a ti te pregunta solo por las decisiones. Para cada pregunta propone la respuesta que recomienda y explica por qué, así que tienes una opción concreta que discutir.
+El agente comprueba los hechos en el proyecto y te consulta las decisiones. Agrupa las preguntas independientes en una ronda y recomienda una respuesta para cada una. Deja para la siguiente ronda las preguntas que dependen de lo que elijas.
 
-Tu respuesta o confirma un punto del plan o muestra que hay que corregirlo. A veces una pregunta no se resuelve hablando: para responderla hay que ejecutar algo y mirar el resultado. Lleva esa pregunta a un [prototipo desechable](prototype-to-answer.md). Cuando todas las ramas importantes están revisadas, confirmas el plan y el agente empieza la implementación.
+Supón que quieres permitir que los clientes cambien a una tarifa más barata. El agente te pregunta cuándo entra en vigor el cambio. Si es inmediato, ¿qué pasa con el dinero que el cliente pagó por los días restantes? Si el cambio se aplica al final del periodo de facturación, ¿puede el cliente cancelarlo antes de esa fecha? Tu primera respuesta determina qué rama exploraréis a continuación.
 
 ## Estructura
 
-En el diagrama el agente recibe un plan terminado y recorre las ramas de decisiones.
+Después de cada ronda, el agente comprueba qué preguntas puede hacer ahora.
 
 ```mermaid
 ---
 title: las preguntas encuentran los huecos antes de la implementación
 ---
 flowchart TB
-  plan["Un plan terminado<br/>convincente para su autor;<br/>sus propios agujeros, invisibles"]:::accent
-  grill["El grilling<br/>preguntas independientes en una ronda<br/>una recomendación con cada pregunta<br/>los hechos — del código, las decisiones — del desarrollador"]
-  hole["un agujero<br/>una rama sin pensar — corregir el plan"]:::warn
-  proto["irresoluble hablando<br/>la pregunta va a un prototipo"]:::muted
-  shared["entendimiento común<br/>confirmado — el trabajo empieza"]:::accent
-  plan --> grill
-  grill --> hole
-  grill --> proto
-  grill --> shared
-  hole -. "el plan se corrige al momento — el grilling continúa" .-> plan
+  start["Idea, decisión o plan"]:::accent
+  grill["Ronda de preguntas<br/>El agente propone opciones,<br/>tú decides"]
+  next{"¿Quedan preguntas abiertas?"}
+  proto["Prueba con un prototipo"]:::muted
+  shared["Confirmas que tú y el agente<br/>os habéis entendido"]:::accent
+  start --> grill --> next
+  next -- "Sí, tienes que decidir" --> grill
+  next -- "Sí, hace falta un experimento" --> proto --> grill
+  next -- "No" --> shared
 ```
 
-Un hueco encontrado te devuelve enseguida al plan, y una pregunta que necesita un experimento va a un prototipo. Solo tú puedes terminar el grilling: el agente no decide por su cuenta que se ha alcanzado el entendimiento común.
+Si necesitas un experimento para responder, comprueba la hipótesis con un [prototipo desechable](prototype-to-answer.md). Vuelve a la conversación con el resultado y decide cómo afecta a los requisitos.
 
 ## Participantes / Componentes
 
-- **El plan** — el documento sobre el que el agente hace las preguntas.
+- **El tema de la entrevista** es la idea, la decisión o el plan cuyas suposiciones quieres poner a prueba.
 - **El agente** — hace las preguntas, comprueba él mismo los hechos en el código y propone opciones de decisión.
-- **El desarrollador** — responde a las preguntas y aprueba los cambios del plan.
-- **Los huecos encontrados** — escenarios y dependencias que el plan aún no cubre.
-- **El entendimiento común** — tú y el agente entendéis el plan de la misma manera. Antes de la implementación lo confirmas de forma explícita.
+- **El desarrollador** responde a las preguntas y decide cómo debe comportarse el producto.
+- **Las lagunas** son los escenarios y las dependencias que aún no has tenido en cuenta.
+- **El entendimiento común** significa que tú y el agente coincidís en cómo debe funcionar el producto. Lo confirmas de forma explícita antes de la implementación.
 
 ## Cuándo aplicarlo
 
-- Tienes por delante un trabajo serio según un plan que escribiste en solitario.
+- Tienes una idea y quieres averiguar qué decisiones tendrás que tomar.
 - La decisión es difícil de revertir: por ejemplo, cambia un contrato público o un esquema de datos.
 - El plan contiene suposiciones que nadie ha puesto a prueba con preguntas.
 
-Si el cambio es pequeño y fácil de revertir, el grilling puede salir más caro que la propia implementación. Y si aún no hay plan, empieza por la [entrevista del agente](let-claude-interview-you.md): allí el agente redacta la especificación inicial a partir de tus respuestas. El grilling pone a prueba un plan ya escrito.
+Si el cambio es pequeño y fácil de revertir, el grilling puede llevar más tiempo que la propia implementación.
 
 ## Consecuencias y compromisos
 
 - ➕ Encuentras los escenarios olvidados antes de que el agente escriba código.
 - ➕ Para cada pregunta el agente da una recomendación, así que discutes una opción concreta.
-- ➕ Las suposiciones que tenías en la cabeza quedan escritas en el plan.
+- ➕ Ves qué otras decisiones tendrías que tomar si eligieras cada opción.
 - ➖ Cuesta revisar decisiones que dabas por definitivas.
 - ➖ Una revisión detallada requiere reservarle un tiempo aparte.
-- ➖ El agente puede darte la razón y saltarse los puntos débiles si no le pones la tarea clara de revisar el plan de forma crítica.
+- ➖ El agente puede aceptar tu propuesta sin comprobar en qué casos podría fallar.
 
 ## Implementación
 
-1. Escribe el plan para que el agente pueda referirse a decisiones concretas.
-2. Pide al agente que revise las suposiciones y que haga juntas las preguntas independientes. Con las respuestas, el agente precisa el plan y decide qué preguntas hacer en la siguiente ronda.
-3. Si no sabes la respuesta, dilo tal cual: «no lo sé». Anota esa pregunta en el plan como abierta.
-4. Incorpora al plan cada cambio acordado en el momento, sobre la marcha de la conversación.
+1. Describe la idea en pocas palabras. Si ya tienes un plan, compártelo con el agente.
+2. Comenta las recomendaciones del agente. Cuando respondas, el agente planteará las preguntas que dependan de tus decisiones.
+3. Si desconoces la respuesta, deja la pregunta abierta.
+4. Anota las decisiones sobre la marcha. Si estás revisando un plan, incorpora los cambios en cuanto los acuerdes.
 5. Las preguntas que necesitan un experimento, llévalas a un [prototipo desechable](prototype-to-answer.md).
 6. Anota los términos acordados en el [vocabulario del dominio](domain-context-file.md), y las razones de las decisiones arquitectónicas en un ADR (architecture decision record), un archivo breve con la decisión y su razón.
-7. Antes de la implementación, confirma el plan de forma explícita.
+7. Confirma que tú y el agente os habéis entendido. Si estás recopilando requisitos, pide al agente que redacte una especificación en _SPEC.md_ a partir de esa misma [entrevista](let-claude-interview-you.md).
 
 ## Ejemplo
 
@@ -107,21 +106,20 @@ El agente prepara un [traspaso de sesión](handoff.md) con esta pregunta y el es
 
 ## Antipatrones y errores comunes
 
-- **No hay plan inicial.** Entonces no pones a prueba decisiones, sino que recoges requisitos, y la conversación se convierte en una [entrevista](let-claude-interview-you.md).
 - **Preguntas dependientes en la misma ronda.** Una pregunta posterior puede apoyarse en una decisión que aún no has tomado. Por ejemplo, la fecha de recálculo del pago depende de la regla de bajada. Aplaza esa pregunta hasta la respuesta. Y si una ronda de preguntas independientes es tan larga que te saltas parte de los puntos, acórtala.
 - **El agente responde por ti.** La recomendación del agente todavía no es una decisión. La decisión la tomas tú, así que el agente debe esperar tu respuesta.
-- **Agujeros «para luego».** Si no anotas en el plan enseguida el agujero encontrado, para el final de la sesión se habrá perdido.
+- **Confiar en la memoria.** Al final de la conversación es fácil olvidar por qué elegiste una opción concreta. Anota el motivo junto con la decisión.
 - **Conformidad formal.** El agente elogia el plan, pero no revisa las suposiciones. Así los escenarios olvidados no se encuentran.
 
 ## Usos conocidos
 
-- **Los skills de Matt Pocock** implementan este proceso en `/grilling` y `/grill-with-docs`. En el [mapa de investigación](wayfinder.md) el grilling es uno de los tipos de trabajo: un ticket de este tipo precisa una decisión contigo.
+- En el [paquete de Matt Pocock](matt-pocock-skills.md), tanto `/grill-me` como `/grill-with-docs` usan [grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md) para conducir la entrevista. En el [mapa de investigación](wayfinder.md), un ticket de tipo grilling te ayuda a precisar una decisión concreta.
 - **El premortem** — antes de empezar el proyecto imaginas que ha fracasado y buscas por qué pudo pasar.
 - **Las revisiones de documentos de diseño** resuelven un problema parecido: el plan no lo revisa su autor, sino otro participante.
 
 ## Patrones relacionados
 
-- [Entrevista del agente](let-claude-interview-you.md) reúne los requisitos iniciales cuando aún no hay plan.
+- [Entrevista del agente](let-claude-interview-you.md) muestra cómo recopilar requisitos y pasarlos a una sesión nueva. El grilling es una forma de llevar a cabo esa entrevista.
 - [Prototipo desechable](prototype-to-answer.md) responde a las preguntas que no se resuelven hablando.
 - [Escritor y revisor](writer-reviewer.md) revisa de forma independiente el código ya escrito.
 - [Vocabulario del dominio](domain-context-file.md) guarda los términos y las decisiones acordados.

@@ -1,5 +1,5 @@
 ---
-source_rev: 033ff8de58bdd81e425b7b8e8a7acfaff1d008e4
+source_rev: c9d53200df921e91f61fbad600875aa5052b9adf
 ---
 
 # How to read this book
@@ -38,7 +38,7 @@ Find a situation in the table that resembles yours and start with the pattern in
 | ---------- | --------------- | ---------------- | --------------- |
 | A small but non-obvious change | [Four Phases](explore-plan-code-commit.md) | You approve the plan, and only then the agent writes code | One more step before the code: you read the plan |
 | The idea still lives only in your head | [Agent-Led Interview](let-claude-interview-you.md) | A specification in a SPEC.md file that a new session understands without the interview | You have to answer the agent's questions |
-| A finished plan looks too smooth | [Grilling](grilling.md) | The agent finds gaps in the plan, and you make the decisions about them | It may turn out there is more work than it seemed |
+| You're unsure what a decision will lead to | [Grilling](grilling.md) | During the interview you test assumptions and find out which other decisions depend on your choice | You may have to revisit earlier decisions |
 | The feature won't fit in one session | [Spec-Driven Development](spec-driven-development.md) | A specification, a plan, and tasks with verifiable results | The documents must be updated when requirements change |
 | You need proof that the code works | [Feedback Loop](give-agent-a-way-to-verify.md) | The agent fixes the code until the check passes and attaches its result | A weak check will let a bug through |
 | The work is too large or keeps spreading | [One Feature at a Time](one-feature-at-a-time.md) and [Tracer-Bullet Tickets](tracer-bullet-tickets.md) | Small pieces, each of which the agent verifies as a whole | More small pieces and links between them to keep track of |

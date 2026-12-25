@@ -2,7 +2,7 @@
 group: task-setting
 status: draft
 related: [grilling, prototype-to-answer, explore-plan-code-commit, domain-context-file]
-source_rev: 41f20b64d89358e2498c46bae2c21a0f13ac74f4
+source_rev: c9d53200df921e91f61fbad600875aa5052b9adf
 ---
 
 # Design It Twice
@@ -182,7 +182,7 @@ For the stated task we choose B: HTTP and CLI use the same import rules, so it h
 
 ## Related patterns
 
-- [Grilling](grilling.md) checks the assumptions of a finished plan; comparing alternatives helps choose the design itself.
+- [Grilling](grilling.md) helps you test the assumptions behind each option.
 - [Throwaway Prototype](prototype-to-answer.md) provides observations for questions that remain after comparing the sketches.
 - [Four Phases](explore-plan-code-commit.md) makes room for the comparison before implementation, in the planning phase.
 - [Domain Vocabulary](domain-context-file.md) helps use shared terms in the options and preserve the decision in an ADR.
