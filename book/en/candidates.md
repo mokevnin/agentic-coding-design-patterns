@@ -21,3 +21,5 @@ Russian, English, and Spanish are welcome; participation requires a GitHub accou
 | Mutation-guided test hardening — find faults that tests miss and strengthen their assertions. | `mutation-guided-test-hardening` | [Discuss / vote](https://github.com/mokevnin/agentic-coding-design-patterns/issues/15) |
 | Recovery points — preserve verified states so failed attempts can be undone in bounded steps. | `verified-recovery-points` | [Discuss / vote](https://github.com/mokevnin/agentic-coding-design-patterns/issues/19) |
 | Guided manual procedure — have the agent prepare an interactive procedure for human actions and collect their results. | `guided-manual-procedure` | Discussion not opened yet |
+| Risk zones — map the code by the cost of an error and decide where the agent works alone and where you join every step. | `risk-zones` | Discussion not opened yet |
+| Task flow for agents — set up the queue, the checks and the point where a human decides. | `software-factory` | Discussion not opened yet |

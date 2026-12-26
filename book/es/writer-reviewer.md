@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [reflection, give-agent-a-way-to-verify, tdd-with-agent]
-source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Escritor y revisor
@@ -95,13 +95,14 @@ Para un cambio pequeño puedes empezar por la [reflexión](reflection.md) y las 
 
 ## Implementación
 
-1. Crea una sesión aparte o un revisor sin el historial de la conversación del autor. Un fork que copia toda la conversación no aporta esa independencia; elige un modo sin historial heredado. Otro modelo puede aportar una perspectiva adicional.
+1. Crea una sesión aparte o un revisor sin el historial de la conversación del autor. Un fork que copia toda la conversación no aporta esa independencia; elige un modo sin historial heredado. Otro modelo puede aportar una perspectiva adicional: un revisor con el mismo modelo puede pasar por alto lo mismo que el autor.
 2. Entrega el diff, el plan y la especificación. Añade enlaces a los ADR y al [vocabulario del dominio](domain-context-file.md) que explican las restricciones.
 3. Pide que informe de defectos comprobables y de incumplimientos de los requisitos.
 4. Para el comportamiento crítico, pide contraejemplos.
-5. Pasa los hallazgos confirmados al autor y vuelve a revisar las correcciones.
-6. Rechaza los hallazgos que no se sostienen en el código ni en los requisitos.
-7. Mantén las reglas de revisión acordadas al margen del cambio que se revisa. Si la PR modifica una regla, evalúa esa modificación por separado. De lo contrario, el autor podría resolver un comentario debilitando el criterio.
+5. Si un fallo en el código saldría caro, entrega los hallazgos a un segundo revisor con contexto fresco y pídele que refute cada uno ejecutando el código. Solo siguen adelante los que resisten. Para un cambio corriente, esta pasada es excesiva.
+6. Pasa los hallazgos confirmados al autor y vuelve a revisar las correcciones.
+7. Rechaza los hallazgos que no se sostienen en el código ni en los requisitos.
+8. Mantén las reglas de revisión acordadas al margen del cambio que se revisa. Si la PR modifica una regla, evalúa esa modificación por separado. De lo contrario, el autor podría resolver un comentario debilitando el criterio.
 
 La primera revisión exige independencia del razonamiento del autor. Para la siguiente, conserva el contexto del propio revisor. Entrégale el contraejemplo original y los cambios posteriores al comentario. Pídele que compruebe si desapareció el defecto y si la corrección afecta a un caso cercano.
 

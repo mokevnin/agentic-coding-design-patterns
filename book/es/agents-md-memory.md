@@ -2,7 +2,7 @@
 group: context
 status: draft
 related: [context-engineering, domain-context-file, bloated-agents-md, private-agent-memory, scheduled-maintenance]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Memoria del proyecto
@@ -87,6 +87,8 @@ El archivo raíz guarda los comandos comunes; el anidado precisa las reglas de s
 Crea _AGENTS.md_ en la raíz del repositorio. Anota comandos comprobados y convenciones difíciles de deducir del código. Por ejemplo, «ejecuta `make test` antes del commit» especifica una acción observable.
 
 Mantén el archivo corto y añade reglas a partir de fallos observados. Lleva las reglas de cada área a archivos _AGENTS.md_ anidados; indica en el archivo raíz qué tareas requieren leerlos. Guarda las instrucciones del equipo en git y los ajustes personales en la configuración de usuario del agente.
+
+Antes de añadir una regla tras un error, averigua si el agente tenía la información necesaria. Pregúntale: «¿Qué tendrías que haber visto para hacerlo bien a la primera?» La respuesta puede ser un log, un ticket o una maqueta a los que no tiene acceso. En ese caso, dale acceso a la fuente: una regla en el archivo no la sustituye. La respuesta del agente es una suposición, así que compruébala en la siguiente tarea parecida.
 
 La convención [AGENTS.md](https://agents.md/) da un nombre común, pero el descubrimiento depende de la herramienta. Comprueba que el archivo se cargó antes de confiar en una regla. Verifica los cambios de instrucciones con tareas reales.
 

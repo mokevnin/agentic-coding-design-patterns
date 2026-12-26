@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, executable-guardrails, agents-md-memory, writer-reviewer, bloated-agents-md]
-source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Quality Gates
@@ -172,6 +172,7 @@ The agent publishes the event, removes the unused package and reruns `check`. Th
 - **A green build at any cost.** The agent turns off a rule or widens an ignore list. Exceptions must be narrow and go through review.
 - **A new check without a baseline.** Thousands of old errors push the agent either to fix everything in sight or to turn the rule off.
 - **A check nobody has seen failing.** A wrong path or config gives a gate that is always green.
+- **Rerunning until green.** A test fails every other time, and the agent reruns it until it passes. A real bug will slip through the same way. Treat a flaky test as a defect: open a task, find the cause, and drop it from the required checks temporarily only as a separate decision.
 - **Everything at once.** Tools for categories the project doesn't have only slow the loop down.
 
 ## Known uses

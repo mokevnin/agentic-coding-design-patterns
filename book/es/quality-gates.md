@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [give-agent-a-way-to-verify, executable-guardrails, agents-md-memory, writer-reviewer, bloated-agents-md]
-source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Puertas de calidad
@@ -172,6 +172,7 @@ El agente publica el evento, elimina el paquete sobrante y vuelve a ejecutar `ch
 - **Compilación verde a cualquier precio.** El agente desactiva una regla o amplía una lista de exclusiones. Las excepciones deben ser estrechas y pasar revisión.
 - **Una comprobación nueva sin baseline.** Miles de errores antiguos empujan al agente a corregirlo todo a la vez o a desactivar la regla.
 - **Una comprobación que nadie ha visto fallar.** Una ruta o una configuración erróneas dan una puerta siempre verde.
+- **Repetir hasta que salga verde.** Una prueba falla una de cada dos veces y el agente la repite hasta que pasa. Así también se le escapará un fallo real. Trata una prueba inestable como un defecto: abre una tarea, busca la causa y exclúyela temporalmente de las obligatorias solo mediante una decisión aparte.
 - **Todo de golpe.** Herramientas para categorías que el proyecto no tiene solo frenan el ciclo.
 
 ## Usos conocidos

@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [scheduled-maintenance, give-agent-a-way-to-verify, design-it-twice, domain-context-file, tracer-bullet-tickets, agents-md-phrases]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Refactorización
@@ -83,6 +83,8 @@ Empieza donde cambiar algo ya resulta difícil. El agente muestra qué lugares t
 Un agente que busca el diff mínimo puede repetir un defecto del código vecino. Permítele proponer una mejora más amplia y explicar el beneficio; tú eliges su alcance considerando la causa de la dificultad y los requisitos actuales.
 
 El plan debe mostrar el contrato existente y una comprobación que lo observe. En un cálculo pueden ser los resultados y el redondeo; en un reembolso, también las peticiones repetidas, el orden de escrituras y mensajes y el tratamiento de errores. Si las comprobaciones ya fallan, averigua primero por qué: necesitas un estado inicial que entiendas. Tras editar, el agente ejecuta las comprobaciones pertinentes y el `check` general del proyecto.
+
+Si faltan comprobaciones, encarga a otra sesión que fije el comportamiento actual antes de refactorizar, incluidas las rarezas de las que puedan depender los usuarios. Revisa esas pruebas antes de cualquier cambio. Una sesión que las escribe a la vez que el código nuevo puede acabar consolidando en ellas su propia implementación.
 
 Si puedes ejecutar por separado el cálculo anterior y el nuevo, [compáralos con las mismas entradas](give-agent-a-way-to-verify.md). Registra las diferencias antes de retirar el código anterior. Corrige los fallos del comportamiento anterior en una tarea aparte.
 
@@ -177,6 +179,8 @@ Encuentra código muerto y soluciones temporales obsoletas en pagos
 Mientras conviven las formas antigua y nueva de llamar a un servicio, el agente puede copiar la antigua. Sigues corrigiendo las llamadas generadas aunque la forma de destino ya esté acordada. La compatibilidad planificada puede necesitar ambas; el problema empieza cuando aparecen nuevos consumidores de la vía que decidiste retirar.
 
 Pide al agente que encuentre los consumidores restantes y proponga cómo terminar la migración. Antes de trasladarlos, impide nuevos usos de la vía antigua con una [comprobación](quality-gates.md) e indica el ejemplo de destino en las instrucciones compartidas. Registra los usos existentes con una condición verificable de finalización. Retira la compatibilidad tras trasladar todos los consumidores necesarios y comprobar sus contratos; usa [tickets trazadores](tracer-bullet-tickets.md) para una sustitución amplia.
+
+Es mejor terminar un módulo y eliminar en él la vía antigua que convertir treinta archivos y dejar ambas formas. Que las pruebas pasen no demuestra que la migración haya terminado: el cliente nuevo puede llamar por dentro al antiguo. Comprueba las llamadas y dependencias restantes y, en un servicio en funcionamiento, cuántas peticiones siguen usando la vía anterior.
 
 ##### Ejemplo
 
@@ -302,6 +306,7 @@ flowchart TB
 ## Usos conocidos
 
 - La [guía de refactorización de OpenAI](https://learn.chatgpt.com/use-cases/refactor-your-codebase) describe el trabajo con código existente mediante pasadas pequeñas y verificables.
+- **Addy Osmani**, en [Brownfield Agentic Engineering](https://addyo.substack.com/p/brownfield-agentic-engineering), recomienda fijar el comportamiento del código antiguo por separado de su modificación y migrar en unidades completas.
 - El [skill integrado `/simplify` de Claude Code](https://code.claude.com/docs/en/commands) revisa oportunidades de simplificación en el código elegido.
 - El [skill `improve-codebase-architecture` de Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md) conecta la investigación del código con la elección de una mejora contigo.
 

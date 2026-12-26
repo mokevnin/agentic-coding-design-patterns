@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [tdd-with-agent, quality-gates, writer-reviewer, reflection, explore-plan-code-commit, premature-success, one-shotting]
-source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Bucle de retroalimentación
@@ -32,7 +32,7 @@ El agente hace una edición, ejecuta la comprobación y corrige el fallo encontr
 El grado de automatización del bucle se puede elegir según la tarea.
 
 1. **Una instrucción en el prompt** pide al agente ejecutar las comprobaciones y corregir los fallos encontrados.
-2. **Un objetivo de sesión** fija una condición a la que el agente vuelve tras cada paso.
+2. **Un objetivo de sesión** fija una condición a la que el agente vuelve tras cada paso. Normalmente es un modelo quien juzga si se cumple, así que incluye en el objetivo la propia comprobación y no solo la descripción del resultado.
 3. **Una puerta determinista** bloquea la finalización mientras la comprobación obligatoria no pase.
 4. **Una segunda opinión** añade una revisión en un contexto fresco para comprobar la completitud y la calidad (ver [Escritor y revisor](writer-reviewer.md)).
 
@@ -98,6 +98,18 @@ En [OpenSpec](openspec.md), [Superpowers](superpowers.md) y las [skills de Matt 
 
 ### Lo que no depende del agente
 
+#### Escenarios de extremo a extremo
+
+Con un prompt normal, pide al agente un conjunto pequeño de pruebas de extremo a extremo para los recorridos cuyo fallo te saldría más caro: inicio de sesión, pago, reembolso. El agente prepara la lista a partir del código y tú la corriges. El código muestra lo que la aplicación sabe hacer, pero no lo que importa al negocio. Revisa también el resultado esperado de cada recorrido; si no, la prueba consolidará un fallo que ya existía.
+
+Empieza por un recorrido complejo que pase por el inicio de sesión, la base de datos y un servicio externo. Con él decides cómo preparar los datos y lanzar la comprobación con un solo comando, y las demás pruebas repetirán su estructura. Por eso conviene leer esta prueba con atención. Cada prueba crea sus propios datos, encuentra el botón por su texto, como haría el usuario, y espera el evento necesario en vez de hacer una pausa de dos segundos. Cuando la prueba pase, rompe la funcionalidad a propósito y comprueba que falla. Si una prueba nueva falla de inmediato, averigua primero quién se equivoca: la prueba o la aplicación.
+
+##### Ejemplo
+
+> Propón los recorridos críticos del usuario para las pruebas de extremo a extremo
+
+En una tienda en línea, el agente encuentra nueve recorridos, entre ellos cambiar el avatar. Conservas el inicio de sesión, el pago y el reembolso, y añades el rechazo del banco, que no estaba en la lista. El agente escribe primero la prueba del pago: el comprador encuentra un producto, paga en modo de prueba y ve el pedido en el historial. Para comprobar la prueba, pides desactivar temporalmente el guardado del pedido. La página de confirmación se sigue abriendo, pero la prueba falla en el historial. Así sabes que detectará un pedido perdido aunque la pantalla parezca correcta.
+
 #### Pruebas de propiedades
 
 Con un prompt normal, pide al agente que pruebe una regla con muchas entradas generadas. Decide de antemano qué debe cumplirse para cualquier entrada válida. Guarda el contraejemplo como prueba de regresión.
@@ -154,7 +166,21 @@ Un procedimiento `/verify` guardado en el proyecto también puede incorporarse a
 
 #### Continuar hasta el resultado: `/goal`
 
-`/goal` es un comando integrado para tareas largas con una condición verificable de finalización. Tras cada respuesta, un modelo evalúa si se ha cumplido y continúa cuando hace falta. Acuerda antes un límite de recursos y señales de falta de progreso. Comprueba la finalización mediante artefactos del entorno: el juicio del modelo por sí solo no demuestra que la aplicación funcione ([documentación](https://code.claude.com/docs/en/goal)).
+`/goal` es un comando integrado para tareas largas con una condición verificable de finalización. Tras cada respuesta, un modelo evalúa si se ha cumplido y continúa cuando hace falta. Acuerda antes un límite de recursos y señales de falta de progreso. El modelo evaluador no ejecuta herramientas y solo ve la conversación. Por eso debes comprobar la finalización mediante artefactos del entorno ([documentación](https://code.claude.com/docs/en/goal)).
+
+##### Ejemplo
+
+```text
+/goal corrige la exportación hasta que pasen los escenarios de aceptación
+```
+
+### Codex
+
+Comprobado con la [documentación de Codex sobre trabajos largos](https://learn.chatgpt.com/codex/long-running-work) el 2026-12-26.
+
+#### Continuar hasta el resultado: `/goal`
+
+`/goal` es un comando integrado para una tarea que requiere muchos pasos. El texto del objetivo sirve como primer prompt y como criterio de finalización, así que nombra en él las pruebas o mediciones con las que Codex puede comprobarse. En los modelos compatibles, el comando activa Persistent mode: Codex sigue trabajando sin un prompt nuevo y puede agotar tus límites bastante antes. Los permisos no se amplían. Acepta el resultado a partir de los registros de ejecución, como en cualquier otra sesión.
 
 ##### Ejemplo
 
@@ -189,6 +215,7 @@ Recibes una implementación en la que el bug de la zona horaria ya se encontró 
 - **Las herramientas de agentes** pueden admitir objetivos de sesión, Stop hooks y subagentes de revisión.
 - **El harness de Anthropic para agentes de larga duración** vincula los estados de las funcionalidades con comprobaciones y ejecuta una prueba de humo al comienzo de cada sesión.
 - **Los toolkits de SDD** incluyen criterios de aceptación en las especificaciones y las tareas, y Superpowers usa el ciclo TDD.
+- **Addy Osmani**, en [Testing for coding agents](https://addyo.substack.com/p/testing-for-coding-agents), describe cómo crear un conjunto de extremo a extremo, desde la lista de recorridos críticos hasta romper la funcionalidad a propósito.
 - **Cursor**, en [Bots for the last mile](https://cursor.com/blog/rollouts-and-security-reviewer), describe un plan de observación antes del merge y la comparación de señales de producción con los valores de referencia después del despliegue.
 
 ## Patrones relacionados

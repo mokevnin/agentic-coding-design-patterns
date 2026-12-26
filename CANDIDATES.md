@@ -95,12 +95,12 @@ article per framework.
 | adversarial-review | rejected | Merged into `writer-reviewer` (author decision 2026-07-23): difference in degree, not structure. | [cc-bp] |
 | prototype-to-answer | done | Build a throwaway prototype to answer a design question ("does this state model even fly?") before the real implementation — verify the design, not the code. | [mp] |
 | agent-workflow-evals | done | Maintain a small suite of representative tasks that measures whether agent instructions and skills still produce correct, bounded, and efficient behavior after changes. | [agent-evals] |
-| linear-code-walkthrough | candidate | Explain an existing execution path with actual repository snippets, then use an interactive explanation for algorithms that remain difficult to understand. Compare the explanation with the implementation. Absorbs `interactive-code-explanation` (author decision 2026-11-21); the goal is human understanding rather than a defect verdict or a new design experiment. | [sw-walkthrough], [sw-interactive] |
+| linear-code-walkthrough | candidate | Explain an existing execution path with actual repository snippets, then use an interactive explanation for algorithms that remain difficult to understand. Compare the explanation with the implementation. Absorbs `interactive-code-explanation` (author decision 2026-11-21); the goal is human understanding rather than a defect verdict or a new design experiment. | [sw-walkthrough], [sw-interactive], [addy-decay], [addy-judgment] |
 | interactive-code-explanation | rejected | Merged into `linear-code-walkthrough` (author decision 2026-11-21): The remaining candidate covers both source walkthroughs and interactive algorithm explanations. | [sw-interactive] |
 | benchmark-guided-optimization | done | Measured Optimization: keep the evaluator and workloads fixed, compare repeated trials, preserve correctness and resource limits, and stop at an explicit total budget. Measures the application rather than the agent workflow. Author decision 2026-11-07; RU, EN and ES chapters complete. | [kagan-ratchet], [autoresearch-program], [google-adk-optimization] |
 | approved-scenario-fixtures | candidate | Use a reviewed test runner and domain-readable fixtures containing inputs and expected outputs, so a developer reviews behavior changes rather than masses of generated assertion code. Complements TDD with a concrete human review surface. Expectations require independent approval; blindly updating snapshots invalidates the check. | [acp-scenarios] |
 | held-out-acceptance-scenarios | candidate | Maintain separate acceptance scenarios outside the implementing agent's editable and fully visible context, while keeping requirements explicit, to check generalization beyond its working tests. Unlike `writer-reviewer`, independence comes from the acceptance evidence; unlike workflow evals, the subject is the delivered application. Inspired by StrongDM's holdout analogy; exact access boundaries are our proposed adaptation. | [sdm-factory] |
-| mutation-guided-test-hardening | candidate | Deliberately mutate production code and use surviving mutations to direct the agent toward missing or weak assertions. Unlike TDD, this challenges the tests' detection power after they exist. Neither a mutation score nor killing every mutant proves adequate requirements coverage. | [mf-sensors] |
+| mutation-guided-test-hardening | candidate | Deliberately mutate production code and use surviving mutations to direct the agent toward missing or weak assertions. Unlike TDD, this challenges the tests' detection power after they exist. Neither a mutation score nor killing every mutant proves adequate requirements coverage. | [mf-sensors], [addy-quality], [addy-review] |
 | actionable-diagnostics | rejected | Merged into `quality-gates` (author decision 2026-11-21): Repair guidance is already part of the review-comment subsection and the billing diagnostic example. | [mf-sensors], [bc-pragmatic] |
 | hindsight-rewrite | rejected | Merged into `reflection` (author decision 2026-11-21): A replacement implementation is a bounded variant with the original preserved and shared checks. | [bc-prompting] |
 
@@ -118,6 +118,8 @@ article per framework.
 | refactoring | done | Work with an agent to investigate a concrete maintenance difficulty, choose one structural improvement, capture the existing contract and verify it before and after editing. Extracted from `scheduled-maintenance` and the implementation guidance in `agents-md-phrases`; cadence stays in maintenance, persistent rules stay in the appendix. | [mp] |
 | scheduled-maintenance | done | Recurring agent passes, each with its own cadence, scope and runner (cloud, local, with you), that catch drift in code, docs and the agent's own setup and return small PRs or tickets. Weekly for anything that follows the code, monthly for instructions and tool upkeep; retro runs right after a bad session, not on a schedule. Claude Code and Codex specifics live in separate subsections. Includes `feedback-flywheel` through retrospectives and subsequent workflow evaluation; per-task cleanup stays with `reviewable-agent-delivery`. | [oai-harness], [mp] |
 | guided-manual-procedure | candidate | Have the agent generate an interactive procedure for human-only steps, collect their results, and put them in the required configuration. Unlike agent bootstrap, the human performs the inaccessible actions; distinguish script validation from successful completion of the procedure. | [mp-wizard] |
+| risk-zones | candidate | A person maps the codebase into zones by the cost of an error and the strength of the checks: autonomous work, tests first, or a human on every step. The zone sets how the agent works and how deeply a human reads the result; it is relaxed only after characterization tests exist and the owner has reviewed the first changes. Unlike `executable-guardrails`, this decides where human attention goes rather than which actions are possible; unlike `triage-state-machine`, it classifies code rather than incoming tasks. | [addy-brownfield], [addy-reads], [addy-review] |
+| software-factory | candidate | The developer sets up a standing flow: agents take tasks marked ready, work in isolation, run the checks and stop at a human decision. Covers intake limited by review capacity, the outcome of each run (shipped, flawed, blocked, needs a human) and when a queue is not worth building. Builds on `triage-state-machine` (labels), `isolated-parallel-work` (isolation) and `scheduled-maintenance` (cadence). Only the developer-side setup is in scope; how agents coordinate internally stays out. Raised by the author 2026-12-26. | [addy-factory], [addy-judgment], [addy-autonomy] |
 | reviewable-agent-delivery | done | Deliver a scoped change with rationale, evidence tied to the final revision and actionable human review feedback. Includes a bounded pass removing task-created residue, followed by checks. Absorbs `agent-residue-cleanup` (author decision 2026-11-21). Unlike `writer-reviewer`, this defines the human delivery artifact and acceptance cycle. | [aipb-pr], [seml-cleanup], [mp], [cc-shipping], [cc-verification] |
 | feedback-flywheel | rejected | Merged into `scheduled-maintenance` (author decision 2026-11-21): Retrospectives now close the loop by checking later sessions and retaining only useful changes. | [rg-flywheel], [bc-pragmatic] |
 | verified-recovery-points | candidate | Preserve coherent, verified recovery points before risky work and choose a scoped recovery when a later attempt fails. Unlike `isolated-parallel-work`, this handles recovery inside one task; unlike `progress-file`, it restores state rather than describing it. A chapter must cover effects outside Git and preservation of unrelated work. | [seml-rollback] |
@@ -154,7 +156,7 @@ an agent.
 | orchestrator-workers | A lead model spawns and coordinates sub-agents. Agent-architecture. | [bea] |
 | tool-use | Ng's canonical pattern; largely a model capability, not a developer move. | [ng] |
 | planning | Ng frames it as agent-side autonomy; overlaps `explore-plan-code-commit` on the human side. | [ng] |
-| multi-agent-collaboration | Developer-side isolation mechanics are accepted as `isolated-parallel-work`; general multi-agent orchestration remains out of scope. | [ng], [cc-bp], [parallel-claude] |
+| multi-agent-collaboration | Developer-side isolation mechanics are accepted as `isolated-parallel-work`; general multi-agent orchestration remains out of scope. The developer-side task flow is the candidate `software-factory`. | [ng], [cc-bp], [parallel-claude] |
 | react | Interleave reasoning traces and actions in one loop — the canonical agentic-cycle. Model-internal. | [react] |
 | reflexion | Verbal self-reflection stored in an episodic memory buffer across trials. Agent-internal origin of `reflection`. | [reflexion] |
 | tree-of-thoughts | Deliberate reasoning over a tree of thoughts with look-ahead / backtracking. Model-internal. | [tot] |
@@ -163,6 +165,20 @@ an agent.
 | structure-vs-autonomy | Design axis: successful agentic software sits between a rigid DAG and full autonomy. Meta-principle, could inform task-setting. | [llamaindex] |
 
 ## Sources
+
+### Addy Osmani articles, 2026-12-26
+
+Existing chapters absorbed end-to-end suites, flaky tests, characterization tests, plan deviations and refuting review findings. Model checking (TLA+) for concurrent designs stays a research lead from `[addy-testing]`. The author works on Claude Code at Anthropic, so tool-specific advice was checked against documentation.
+
+- `[addy-testing]` — [Testing for coding agents](https://addyo.substack.com/p/testing-for-coding-agents).
+- `[addy-reads]` — [The Code Nobody Reads](https://addyo.substack.com/p/the-code-nobody-reads).
+- `[addy-brownfield]` — [Brownfield Agentic Engineering](https://addyo.substack.com/p/brownfield-agentic-engineering).
+- `[addy-decay]` — [Agentic Skill Decay](https://addyo.substack.com/p/agentic-skill-decay).
+- `[addy-judgment]` — [Human judgment doesn't leave the software factory. It relocates.](https://addyo.substack.com/p/human-judgment-doesnt-leave-the-software)
+- `[addy-quality]` — [Agentic Code Quality](https://addyo.substack.com/p/agentic-code-quality).
+- `[addy-factory]` — [Software Factories, Light and Dark](https://addyo.substack.com/p/software-factories-light-and-dark).
+- `[addy-autonomy]` — [Agentic Autonomy Levels](https://addyo.substack.com/p/agentic-autonomy-levels).
+- `[addy-review]` — [Agentic Code Review](https://addyo.substack.com/p/agentic-code-review).
 
 ### Claude Code guides, 2026-12-17
 
