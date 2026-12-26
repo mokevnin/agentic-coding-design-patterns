@@ -1,13 +1,36 @@
-/* Diagrams follow the paragraphs they illustrate with the same rhythm as figures. */
-.vp-doc .mermaid-diagram {
+/* The book has long chapters of short sections: smaller headings, a rule between. */
+:root {
+  --sl-content-width: 44rem;
+  --sl-text-h1: 2rem;
+  --sl-text-h2: 1.5rem;
+  --sl-text-h3: 1.25rem;
+  --sl-text-h4: 1.1rem;
+}
+
+mermaid-diagram {
+  display: block;
   margin: 1.5em 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+mermaid-diagram[data-mermaid-error] {
+  color: var(--sl-color-red);
+  font-family: var(--sl-font-mono);
+  text-align: start;
+  white-space: pre;
 }
 
 /*
  * Mermaid has no config key for custom CSS, so what the palette in
- * mermaid.config*.json cannot express lives here, for both modes.
+ * book/mermaid.*.json cannot express lives here, for both modes.
  */
-.mermaid-diagram {
+mermaid-diagram {
   --diagram-main: #4a6fa5;
   --diagram-accent-fill: #f6f1e7;
   --diagram-accent-stroke: #a5764a;
@@ -17,7 +40,7 @@
   --diagram-muted-stroke: #5b6b7c;
 }
 
-.dark .mermaid-diagram {
+:root[data-theme='dark'] mermaid-diagram {
   --diagram-main: #7fa2d6;
   --diagram-accent-fill: #3a3124;
   --diagram-accent-stroke: #d4a574;
@@ -27,41 +50,41 @@
   --diagram-muted-stroke: #8b99aa;
 }
 
-.mermaid-diagram .node.accent :is(rect, polygon, path) {
+mermaid-diagram .node.accent :is(rect, polygon, path) {
   fill: var(--diagram-accent-fill);
   stroke: var(--diagram-accent-stroke);
 }
 
-.mermaid-diagram .node.warn :is(rect, polygon, path) {
+mermaid-diagram .node.warn :is(rect, polygon, path) {
   fill: var(--diagram-warn-fill);
   stroke: var(--diagram-warn-stroke);
 }
 
-.mermaid-diagram .node.muted :is(rect, polygon, path) {
+mermaid-diagram .node.muted :is(rect, polygon, path) {
   fill: var(--diagram-muted-fill);
   stroke: var(--diagram-muted-stroke);
 }
 
-.mermaid-diagram .cluster rect {
+mermaid-diagram .cluster rect {
   stroke: var(--diagram-muted-stroke);
   stroke-dasharray: 6 4;
 }
 
-.mermaid-diagram .cluster-label {
+mermaid-diagram .cluster-label {
   fill: var(--diagram-muted-stroke);
 }
 
 /* A bordered edge label reads as one more node. */
-.mermaid-diagram .edgeLabel rect {
+mermaid-diagram .edgeLabel rect {
   stroke: none;
 }
 
 /* One color for every sankey node: the default palette suggests categories. */
-.mermaid-diagram .mermaid-sankey .node rect {
+mermaid-diagram .mermaid-sankey .node rect {
   fill: var(--diagram-main);
 }
 
 /* Mermaid sets multiply inline, which hides the flows on a dark page. */
-.dark .mermaid-diagram .mermaid-sankey .link {
+:root[data-theme='dark'] mermaid-diagram .mermaid-sankey .link {
   mix-blend-mode: normal !important;
 }

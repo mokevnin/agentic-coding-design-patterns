@@ -1,120 +1,111 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { createMarkdownRenderer, type HeadConfig, type MarkdownEnv } from 'vitepress';
-import { createSeo, describe, truncate } from '../book/.vitepress/seo.ts';
+import {
+  describe,
+  type HeadTag,
+  pageHead,
+  replaceMetadata,
+  sitemapItem,
+  truncate
+} from '../src/book/seo.ts';
 
-const newSeo = () =>
-  createSeo({
-    baseUrl: 'https://example.org/book/',
-    siteName: 'Book',
-    siteDescription: 'About the book',
-    locales: ['ru', 'en', 'es'],
-    defaultLocale: 'en',
-    image: 'assets/og/{locale}.png',
-    imageWidth: 1200,
-    imageHeight: 630,
-    descriptionSections: ['назначение']
-  });
+const ROOT = 'https://mokevnin.github.io/agentic-coding-design-patterns/';
 
-// The page list is read once per instance, so each case gets its own.
-const headFor = (page: string, pages: string[], pageData: { description: string }) =>
-  newSeo().transformHead({
-    page,
-    siteConfig: { pages, rewrites: { map: { 'ru/README.md': 'ru/index.md' } } },
-    pageData: { title: 'T', ...pageData }
-  });
-
-const find = (head: HeadConfig[], attributes: Record<string, string>) =>
-  head.find(([, attrs]) =>
+const find = (head: HeadTag[], attributes: Record<string, string>) =>
+  head.find(({ attrs = {} }) =>
     Object.entries(attributes).every(([key, value]) => attrs[key] === value)
-  )?.[1];
+  )?.attrs;
+
+const chapter = {
+  locale: 'ru',
+  page: 'grilling',
+  title: 'Гриллинг',
+  description: 'Суть.',
+  translations: ['ru', 'en']
+};
 
 test('the description is the first paragraph of the preferred section', () => {
   const html =
-    '<h1 id="t">Title</h1><p>Lead.</p>' +
+    '<p>Lead.</p>' +
     '<h2 id="problem">Problem</h2><p>The problem.</p>' +
-    '<h2 id="intent">Intent</h2><p><em>A note.</em></p><p>The intent.</p>';
+    '<div class="sl-heading-wrapper"><h2 id="intent">Intent</h2><a href="#intent"></a></div>' +
+    '<p><em>A note.</em></p><p>The intent.</p>';
   assert.equal(describe(html, ['intent', 'problem']), 'The intent.');
   assert.equal(describe(html, ['propósito', 'problem']), 'The problem.');
 });
 
+test('a section without a paragraph does not borrow one from the next', () => {
+  const html = '<h2 id="intent">Intent</h2><ul></ul><h2 id="next">Next</h2><p>Other.</p>';
+  assert.equal(describe(html, ['intent']), '');
+});
+
 test('without a listed section the description skips an all-italic note', () => {
-  const html = '<h1 id="t">Tool</h1><p><em>Checked on 2026-11-01.</em></p><p>What it is.</p>';
+  const html = '<p><em>Checked on 2026-11-01.</em></p><p>What it is.</p>';
   assert.equal(describe(html, ['intent']), 'What it is.');
 });
 
 test('a long description is cut on a word boundary', () => {
-  const text = `${'word '.repeat(40)}end`;
-  const result = truncate(text);
+  const result = truncate(`${'word '.repeat(40)}end`);
   assert.ok(result.length <= 160, String(result.length));
   assert.match(result, /word…$/);
 });
 
-test('the markdown plugin puts the description into the frontmatter', async () => {
-  const md = await createMarkdownRenderer(process.cwd(), {
-    config(renderer) {
-      renderer.use(newSeo().markdown);
-    }
-  });
-  const source = '# Гриллинг\n\n## Назначение\n\nСуть.';
-  const page = { path: 'ru/grilling.md', relativePath: 'ru/grilling.md', cleanUrls: false };
-  const env: MarkdownEnv = { ...page };
-  const html = await md.renderAsync(source, env);
-  assert.match(html, /<p>Суть\.<\/p>/);
-  assert.equal(env.frontmatter?.description, 'Суть.');
-
-  const written: MarkdownEnv = { ...page };
-  await md.renderAsync(`---\ndescription: Written by hand.\n---\n${source}`, written);
-  assert.equal(written.frontmatter?.description, 'Written by hand.');
-});
-
 test('head tags carry the description, canonical, hreflang and x-default links', () => {
-  const head = headFor('ru/grilling.md', ['ru/grilling.md', 'en/grilling.md', 'ru/README.md'], {
-    description: 'Суть.'
-  });
-
+  const head = pageHead(chapter);
   assert.equal(find(head, { name: 'description' })?.content, 'Суть.');
   assert.equal(find(head, { property: 'og:description' })?.content, 'Суть.');
-  assert.equal(find(head, { rel: 'canonical' })?.href, 'https://example.org/book/ru/grilling.html');
-  assert.equal(find(head, { hreflang: 'en' })?.href, 'https://example.org/book/en/grilling.html');
-  assert.equal(
-    find(head, { hreflang: 'x-default' })?.href,
-    'https://example.org/book/en/grilling.html'
-  );
+  assert.equal(find(head, { rel: 'canonical' })?.href, `${ROOT}ru/grilling.html`);
+  assert.equal(find(head, { hreflang: 'en' })?.href, `${ROOT}en/grilling.html`);
+  assert.equal(find(head, { hreflang: 'x-default' })?.href, `${ROOT}en/grilling.html`);
   assert.equal(find(head, { hreflang: 'es' }), undefined);
-  assert.equal(
-    find(head, { property: 'og:image' })?.content,
-    'https://example.org/book/assets/og/ru.png'
-  );
+  assert.equal(find(head, { property: 'og:image' })?.content, `${ROOT}assets/og/ru.png`);
 });
 
 test('a page with no description falls back to the site description', () => {
-  const head = headFor('ru/SUMMARY.md', ['ru/SUMMARY.md'], { description: '' });
-  assert.equal(find(head, { name: 'description' })?.content, 'About the book');
+  const head = pageHead({ ...chapter, description: '' });
+  assert.match(String(find(head, { name: 'description' })?.content), /^Design patterns/);
 });
 
-// VitePress's mergeHead keeps one meta per key: its id, else its first
-// attribute other than content.
-const headKey = ([type, attrs]: HeadConfig) => {
-  if (attrs.id) {
-    return `id=${attrs.id}`;
-  }
-  if (type === 'meta') {
-    const name = Object.keys(attrs).find((key) => key !== 'content');
-    return name && `${name}=${attrs[name]}`;
-  }
-  return undefined;
-};
+test("the book's metadata replaces Starlight's and leaves other tags alone", () => {
+  const head = replaceMetadata(
+    [
+      { tag: 'title', content: 'Home | Book' },
+      { tag: 'meta', attrs: { name: 'description', content: 'old' } },
+      { tag: 'meta', attrs: { property: 'og:url', content: 'old' } },
+      { tag: 'link', attrs: { rel: 'canonical', href: 'old' } },
+      { tag: 'link', attrs: { rel: 'sitemap', href: '/sitemap-index.xml' } }
+    ],
+    { ...chapter, page: 'README' }
+  );
+  assert.ok(!JSON.stringify(head).includes('"old"'));
+  assert.ok(find(head, { rel: 'sitemap' }));
+  assert.equal(head[0].content, 'Agentic Design Patterns');
+  assert.equal(find(head, { rel: 'canonical' })?.href, `${ROOT}ru/`);
+  assert.equal(find(head, { hreflang: 'x-default' })?.href, ROOT);
+});
 
-test('every locale alternate survives VitePress head deduplication', () => {
-  const head = headFor('ru/grilling.md', ['ru/grilling.md', 'en/grilling.md', 'es/grilling.md'], {
-    description: 'Суть.'
+test('the sitemap lists canonical URLs', () => {
+  const links = (page: string) => [
+    { lang: 'en', url: ROOT },
+    { lang: 'en', url: `${ROOT}en${page}` },
+    { lang: 'ru', url: `${ROOT}ru${page}` }
+  ];
+  assert.deepEqual(sitemapItem({ url: `${ROOT}ru/grilling`, links: links('/grilling').slice(1) }), {
+    url: `${ROOT}ru/grilling.html`,
+    links: [
+      { lang: 'en', url: `${ROOT}en/grilling.html` },
+      { lang: 'ru', url: `${ROOT}ru/grilling.html` },
+      { lang: 'x-default', url: `${ROOT}en/grilling.html` }
+    ]
   });
-  const keys = head.map(headKey).filter(Boolean);
-  assert.deepEqual(keys, [...new Set(keys)]);
-  const alternates = head
-    .filter(([, attrs]) => attrs.property === 'og:locale:alternate')
-    .map(([, attrs]) => attrs.content);
-  assert.deepEqual(alternates, ['en_US', 'es_ES']);
+  assert.deepEqual(sitemapItem({ url: `${ROOT}ru`, links: links('') }), {
+    url: `${ROOT}ru/`,
+    links: [
+      { lang: 'en', url: `${ROOT}en/` },
+      { lang: 'ru', url: `${ROOT}ru/` },
+      { lang: 'x-default', url: ROOT }
+    ]
+  });
+  assert.equal(sitemapItem({ url: ROOT, links: links('') }).links, undefined);
 });

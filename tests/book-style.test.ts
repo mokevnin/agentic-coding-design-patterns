@@ -2,9 +2,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { createMarkdownRenderer } from 'vitepress';
-import { describe } from '../book/.vitepress/seo.ts';
-import { toolProfile } from '../book/.vitepress/tool-profile.ts';
+import { describe } from '../src/book/seo.ts';
+import { renderChapter } from './render.ts';
 
 test('chapters describe tools without release numbers or links to pinned revisions', () => {
   const releaseNumber = /(?<![\w.])v?\d+\.\d+\.\d+(?!\w|\.\d)/;
@@ -23,27 +22,21 @@ test('chapters describe tools without release numbers or links to pinned revisio
 });
 
 test('tool profiles render their own verification date without changing the description', async () => {
-  const md = await createMarkdownRenderer(process.cwd(), {
-    config: (renderer) => {
-      renderer.use(toolProfile);
-    }
-  });
   const source = '# Example\n\nFirst paragraph.';
+  const frontmatter = {
+    kind: 'tool',
+    checked_on: '2025-01-02',
+    checked_against: 'https://example.org/'
+  };
   for (const [locale, expected] of [
     ['ru', '2 января'],
     ['es', '2 de enero'],
     ['en', 'January 2']
   ]) {
-    const page = { relativePath: `${locale}/example.md` };
-    const html = await md.renderAsync(
-      `---\nkind: tool\nchecked_on: 2025-01-02\nchecked_against: https://example.org/\n---\n${source}`,
-      page
-    );
+    const page = `${locale}/openspec.md`;
+    const html = await renderChapter(source, page, frontmatter);
     assert.ok(html.includes('<time datetime="2025-01-02">' + expected), html);
     assert.equal(describe(html, []), 'First paragraph.');
-    assert.doesNotMatch(
-      await md.renderAsync(source, { relativePath: page.relativePath }),
-      /<time /
-    );
+    assert.doesNotMatch(await renderChapter(source, page), /<time /);
   }
 });

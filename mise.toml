@@ -33,7 +33,7 @@ run = [
 ]
 
 [tasks.serve]
-description = "Local preview with hot reload (VitePress dev server)"
+description = "Local preview with hot reload (Astro dev server)"
 run = "pnpm start"
 
 [tasks.build]
@@ -69,4 +69,4 @@ run = [
 
 [tasks.clean]
 description = "Remove build output and installed deps"
-run = "rm -rf dist node_modules"
+run = "rm -rf dist .astro node_modules"

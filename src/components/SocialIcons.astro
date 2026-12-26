@@ -1,0 +1,58 @@
+---
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+
+const channels = [
+  { label: 'Hexlet AI Club', href: 'https://t.me/hexletclub' },
+  { label: 'Organized Programming', href: 'https://t.me/orgprog' }
+];
+---
+
+<details class="telegram">
+  <summary>Telegram</summary>
+  <ul>
+    {channels.map(({ label, href }) => <li><a {href}>{label}</a></li>)}
+  </ul>
+</details>
+<Default />
+
+<script>
+  // A menu closes when the reader clicks past it.
+  document.addEventListener('click', ({ target }) => {
+    for (const menu of document.querySelectorAll<HTMLDetailsElement>('details.telegram[open]')) {
+      if (!menu.contains(target as Node)) menu.open = false;
+    }
+  });
+</script>
+
+<style>
+  .telegram {
+    position: relative;
+    font-size: var(--sl-text-sm);
+  }
+  summary {
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  ul {
+    position: absolute;
+    z-index: 1;
+    inset-inline-end: 0;
+    margin: 0.5rem 0 0;
+    padding: 0.5rem 0;
+    list-style: none;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    box-shadow: var(--sl-shadow-md);
+  }
+  a {
+    display: block;
+    padding: 0.25rem 1rem;
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a:hover {
+    color: var(--sl-color-white);
+  }
+</style>
