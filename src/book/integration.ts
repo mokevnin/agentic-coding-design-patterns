@@ -1,6 +1,6 @@
 // Site plumbing that Starlight has no option for.
 
-import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 
@@ -35,6 +35,17 @@ export function bookSite(): AstroIntegration {
             })
         );
       }
+    }
+  };
+}
+
+/** Search consoles know the sitemap by its old address. List this after the sitemap plugin. */
+export function sitemapAlias(): AstroIntegration {
+  return {
+    name: 'sitemap-alias',
+    hooks: {
+      'astro:build:done': ({ dir }) =>
+        copyFile(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir))
     }
   };
 }
