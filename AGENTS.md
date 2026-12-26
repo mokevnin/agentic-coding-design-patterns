@@ -21,9 +21,10 @@ Operating guide for agents (and humans) working in this repository.
 
 ## SEO and link previews
 
-- `src/book/seo.ts` builds the per-page head tags (`meta description`, canonical, `hreflang`, Open Graph and Twitter) and the sitemap entries. `src/routeData.ts` puts them on the page in place of Starlight's own.
+- `src/book/seo.ts` builds the per-page head tags (`meta description`, canonical, `hreflang`, Open Graph, Twitter and the schema.org JSON-LD from `src/book/schema.ts`) and the sitemap entries. `src/routeData.ts` puts them on the page in place of Starlight's own.
 - A `description:` in a page's frontmatter overrides the one taken from the text. A locale page with no prose (the table of contents) takes its locale home page's description.
 - The public URL and base path live in `src/book/site.ts`; change `ORIGIN` and `BASE` there when the site moves to its own domain. Page URLs keep their `.html`, and locale home pages stay at `<locale>/`: `src/book/integration.ts` moves them there after the build.
+- When a chapter is renamed or removed, add its old name to `MOVED_PAGES` in `src/book/site.ts`: the old address then redirects to the page that took over. `/sitemap.xml` is a copy of `sitemap-index.xml` for search consoles that know the old address.
 - The description is the first paragraph of a pattern's intent section, or an anti-pattern's problem section; other pages use their first paragraph, skipping an all-italic note. The section heading ids per locale are `DESCRIPTION_SECTIONS` in `src/book/seo.ts`: add the id there when a new chapter kind opens differently. That paragraph should state the chapter's point on its own.
 - Preview cards are `book/assets/og/<locale>.png`, rendered from `src/og-card.html`; the command to rerender one is at the top of that file.
 

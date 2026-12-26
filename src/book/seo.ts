@@ -1,11 +1,20 @@
 // Search and link-preview metadata for every page: a description taken from
-// the chapter itself, canonical and hreflang links, and Open Graph and Twitter
-// card tags. They replace the ones Starlight writes.
+// the chapter itself, canonical and hreflang links, Open Graph and Twitter card
+// tags, and schema.org JSON-LD. They replace the ones Starlight writes.
 
 import { isTag, type Element } from 'domhandler';
 import { DomUtils, parseDocument } from 'htmlparser2';
 
-import { BASE, DEFAULT_LOCALE, ORIGIN, pagePath, SITE_DESCRIPTION, SITE_NAME } from './site.ts';
+import { jsonLd, structuredData } from './schema.ts';
+import {
+  BASE,
+  DEFAULT_LOCALE,
+  type Locale,
+  ORIGIN,
+  pagePath,
+  SITE_DESCRIPTION,
+  SITE_NAME
+} from './site.ts';
 
 const ROOT = `${ORIGIN}${BASE}/`;
 
@@ -76,7 +85,7 @@ export function describe(html: string, sections = DESCRIPTION_SECTIONS) {
 }
 
 export interface Page {
-  locale?: string; // None: the language picker at the site root.
+  locale?: Locale; // None: the language picker at the site root.
   page: string; // File name without .md; README is the locale's home page.
   title: string;
   description: string;
@@ -89,6 +98,7 @@ export function pageHead({ locale, page, title, description, translations }: Pag
   const own = locale ? url(locale) : ROOT;
   const language = locale ?? DEFAULT_LOCALE;
   const text = description || truncate(SITE_DESCRIPTION);
+  const image = `${ROOT}assets/og/${language}.png`;
   const others = translations.filter((other) => other !== language);
 
   const link = (attrs: Record<string, string>): HeadTag => ({ tag: 'link', attrs });
@@ -117,11 +127,27 @@ export function pageHead({ locale, page, title, description, translations }: Pag
     meta('property', 'og:locale', OG_LOCALES[language] ?? language),
     ...others.map((other) => meta('property', 'og:locale:alternate', OG_LOCALES[other] ?? other)),
     meta('property', 'og:description', text),
-    meta('property', 'og:image', `${ROOT}assets/og/${language}.png`),
+    meta('property', 'og:image', image),
     meta('property', 'og:image:alt', SITE_NAME),
     meta('property', 'og:image:width', '1200'),
     meta('property', 'og:image:height', '630'),
-    meta('name', 'twitter:card', 'summary_large_image')
+    meta('name', 'twitter:card', 'summary_large_image'),
+    {
+      tag: 'script',
+      attrs: { type: 'application/ld+json' },
+      content: jsonLd(
+        structuredData({
+          kind: !locale ? 'root' : isHome ? 'edition' : 'chapter',
+          url: own,
+          editionUrl: locale ? ORIGIN + pagePath(locale, 'README') : ROOT,
+          siteUrl: ROOT,
+          lang: language,
+          title,
+          description: text,
+          image
+        })
+      )
+    }
   ];
 }
 

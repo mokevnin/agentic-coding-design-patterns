@@ -3,14 +3,16 @@ import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 
-import { bookSite } from './src/book/integration.ts';
+import { bookSite, sitemapAlias } from './src/book/integration.ts';
 import { bookHast, bookMdast } from './src/book/markdown.ts';
 import { sitemapItem } from './src/book/seo.ts';
 import {
   BASE,
   DEFAULT_LOCALE,
   LOCALES,
+  MOVED_PAGES,
   ORIGIN,
+  pagePath,
   REPO_URL,
   SITE_DESCRIPTION,
   SITE_NAME
@@ -23,6 +25,11 @@ export default defineConfig({
   // Keep the .html URLs the book has always had.
   trailingSlash: 'ignore',
   build: { format: 'file' },
+  redirects: Object.fromEntries(
+    LOCALES.flatMap((locale) =>
+      Object.entries(MOVED_PAGES).map(([from, to]) => [`/${locale}/${from}`, pagePath(locale, to)])
+    )
+  ),
   // Loaded on demand, so the dev server would only find it, and reload, on the first diagram.
   vite: { optimizeDeps: { include: ['mermaid'] } },
   markdown: {
@@ -69,6 +76,7 @@ export default defineConfig({
         defaultLocale: DEFAULT_LOCALE,
         locales: Object.fromEntries(LOCALES.map((locale) => [locale, locale]))
       }
-    })
+    }),
+    sitemapAlias()
   ]
 });

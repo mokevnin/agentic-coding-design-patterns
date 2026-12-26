@@ -2,7 +2,7 @@ import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 import { getCollection, getEntry } from 'astro:content';
 
 import { describe, type HeadTag, replaceMetadata } from './book/seo.ts';
-import { BASE, LOCALES, SITE_NAME } from './book/site.ts';
+import { BASE, type Locale, LOCALES, SITE_NAME } from './book/site.ts';
 
 const chapters = await getCollection('docs');
 const ids = new Set(chapters.map((chapter) => chapter.id));
@@ -22,7 +22,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 
   route.siteTitleHref = locale ? `${BASE}/${locale}/` : `${BASE}/`;
   route.head = replaceMetadata(route.head as HeadTag[], {
-    locale: file ? locale : undefined,
+    locale: file ? (locale as Locale) : undefined,
     page,
     title: file ? entry.data.title : SITE_NAME,
     description: own || describe(home?.rendered?.html ?? ''),

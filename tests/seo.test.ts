@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 
 import {
@@ -9,6 +10,7 @@ import {
   sitemapItem,
   truncate
 } from '../src/book/seo.ts';
+import { LOCALES, MOVED_PAGES } from '../src/book/site.ts';
 
 const ROOT = 'https://mokevnin.github.io/agentic-coding-design-patterns/';
 
@@ -23,7 +25,7 @@ const chapter = {
   title: 'Гриллинг',
   description: 'Суть.',
   translations: ['ru', 'en']
-};
+} as const;
 
 test('the description is the first paragraph of the preferred section', () => {
   const html =
@@ -108,4 +110,24 @@ test('the sitemap lists canonical URLs', () => {
     ]
   });
   assert.equal(sitemapItem({ url: ROOT, links: links('') }).links, undefined);
+});
+
+test('a chapter is described as an article of its book', () => {
+  const head = pageHead({ ...chapter, title: '</script>' });
+  const script = head.find(({ tag }) => tag === 'script')?.content ?? '';
+  assert.ok(!script.includes('</script>'));
+  const [article, book, breadcrumbs] = JSON.parse(script)['@graph'];
+  assert.equal(article['@type'], 'TechArticle');
+  assert.equal(article.url, `${ROOT}ru/grilling.html`);
+  assert.deepEqual(article.isPartOf, { '@id': book['@id'] });
+  assert.equal(breadcrumbs.itemListElement[0].item, `${ROOT}ru/`);
+});
+
+test('a moved page leads to a chapter and does not hide one', () => {
+  for (const locale of LOCALES) {
+    for (const [from, to] of Object.entries(MOVED_PAGES)) {
+      assert.ok(existsSync(`book/${locale}/${to}.md`), `${locale}/${to}`);
+      assert.ok(!existsSync(`book/${locale}/${from}.md`), `${locale}/${from}`);
+    }
+  }
 });
