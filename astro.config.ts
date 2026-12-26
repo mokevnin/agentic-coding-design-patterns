@@ -38,6 +38,7 @@ export default defineConfig({
     starlight({
       title: SITE_NAME,
       description: SITE_DESCRIPTION,
+      favicon: '/assets/cover/favicon.svg',
       defaultLocale: DEFAULT_LOCALE,
       // No root locale: the site root is the language picker.
       locales: {
