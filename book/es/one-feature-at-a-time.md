@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [feature-list-harness, give-agent-a-way-to-verify, progress-file, one-shotting]
-source_rev: 8b49e83488f16f3ca7d9690fd31bb9be3ef9720b
+source_rev: 245eba969d2ac2af060b93e01cdec4ea097ac854
 ---
 
 # Una funcionalidad a la vez
@@ -36,7 +36,7 @@ El tamaño de la funcionalidad debe dejar sitio para la verificación y las corr
 
 ## Estructura
 
-La parte superior del diagrama muestra varias funcionalidades empezadas sin comprobación.
+Sin la restricción, el agente empieza varias funcionalidades a la vez y no verifica ninguna.
 
 ```mermaid
 ---
@@ -60,7 +60,7 @@ flowchart TB
   p2 -.- note
 ```
 
-La parte inferior muestra pasadas consecutivas, cada una con un resultado terminado. El progreso se mide por el número de escenarios verificados.
+Con la restricción, cada pasada termina con una funcionalidad verificada. El progreso se mide por el número de escenarios verificados.
 
 ## Participantes / Componentes
 

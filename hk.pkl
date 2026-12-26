@@ -34,6 +34,11 @@ local checks = new Mapping<String, Step> {
         glob = List("*.md", "book/**", "templates/**")
         check = "lychee --offline --no-progress '*.md' 'book/**/*.md' 'templates/**/*.md'"
     }
+    // Parses every ```mermaid fence with the Mermaid release the linter bundles.
+    ["mermaid"] {
+        glob = List("book/**/*.md", "templates/**/*.md", "*.md")
+        check = "mermaid-lint --quiet --render {{files}}"
+    }
     ["merge-conflicts"] = Builtins.check_merge_conflict
     ["case-conflicts"] = Builtins.check_case_conflict
     ["symlinks"] = Builtins.check_symlinks

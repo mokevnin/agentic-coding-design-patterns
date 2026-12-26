@@ -2,3 +2,66 @@
 .vp-doc .mermaid-diagram {
   margin: 1.5em 0;
 }
+
+/*
+ * Mermaid has no config key for custom CSS, so what the palette in
+ * mermaid.config*.json cannot express lives here, for both modes.
+ */
+.mermaid-diagram {
+  --diagram-main: #4a6fa5;
+  --diagram-accent-fill: #f6f1e7;
+  --diagram-accent-stroke: #a5764a;
+  --diagram-warn-fill: #f9eded;
+  --diagram-warn-stroke: #a54a4a;
+  --diagram-muted-fill: #f4f5f6;
+  --diagram-muted-stroke: #5b6b7c;
+}
+
+.dark .mermaid-diagram {
+  --diagram-main: #7fa2d6;
+  --diagram-accent-fill: #3a3124;
+  --diagram-accent-stroke: #d4a574;
+  --diagram-warn-fill: #3d2627;
+  --diagram-warn-stroke: #d98080;
+  --diagram-muted-fill: #2a2e36;
+  --diagram-muted-stroke: #8b99aa;
+}
+
+.mermaid-diagram .node.accent :is(rect, polygon, path) {
+  fill: var(--diagram-accent-fill);
+  stroke: var(--diagram-accent-stroke);
+}
+
+.mermaid-diagram .node.warn :is(rect, polygon, path) {
+  fill: var(--diagram-warn-fill);
+  stroke: var(--diagram-warn-stroke);
+}
+
+.mermaid-diagram .node.muted :is(rect, polygon, path) {
+  fill: var(--diagram-muted-fill);
+  stroke: var(--diagram-muted-stroke);
+}
+
+.mermaid-diagram .cluster rect {
+  stroke: var(--diagram-muted-stroke);
+  stroke-dasharray: 6 4;
+}
+
+.mermaid-diagram .cluster-label {
+  fill: var(--diagram-muted-stroke);
+}
+
+/* A bordered edge label reads as one more node. */
+.mermaid-diagram .edgeLabel rect {
+  stroke: none;
+}
+
+/* One color for every sankey node: the default palette suggests categories. */
+.mermaid-diagram .mermaid-sankey .node rect {
+  fill: var(--diagram-main);
+}
+
+/* Mermaid sets multiply inline, which hides the flows on a dark page. */
+.dark .mermaid-diagram .mermaid-sankey .link {
+  mix-blend-mode: normal !important;
+}
