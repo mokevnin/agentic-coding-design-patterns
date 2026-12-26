@@ -10,7 +10,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import * as cheerio from 'cheerio';
+import { isTag } from 'domhandler';
+import { DomUtils, parseDocument } from 'htmlparser2';
 import {
   createMarkdownRenderer,
   type HeadConfig,
@@ -66,18 +67,21 @@ export function truncate(text: string) {
  * such as a tool chapter's "checked on" line.
  */
 export function describe(html: string, sections: string[]) {
-  const $ = cheerio.load(html, null, false);
-  const content = $.root();
+  const blocks = parseDocument(html).children.filter(isTag);
 
   const heading = sections
-    .map((id) => content.children(`h2[id="${id}"]`))
-    .find((match) => match.length > 0);
-  const paragraphs = heading ? heading.first().nextUntil('h2', 'p') : content.children('p');
-  for (const element of paragraphs) {
-    const node = $(element);
-    const text = node.text();
-    const italic = node.children('em');
-    if (text.trim() && !(italic.length === 1 && italic.text() === text)) {
+    .map((id) => blocks.findIndex((block) => block.name === 'h2' && block.attribs.id === id))
+    .find((index) => index !== -1);
+  for (const block of heading === undefined ? blocks : blocks.slice(heading + 1)) {
+    if (heading !== undefined && block.name === 'h2') {
+      break;
+    }
+    if (block.name !== 'p') {
+      continue;
+    }
+    const text = DomUtils.textContent(block);
+    const italic = block.children.filter((child) => isTag(child) && child.name === 'em');
+    if (text.trim() && !(italic.length === 1 && DomUtils.textContent(italic[0]) === text)) {
       return truncate(text);
     }
   }

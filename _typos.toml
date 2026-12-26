@@ -9,3 +9,7 @@ extend-exclude = [
   "skills-lock.json",
   "pnpm-lock.yaml"
 ]
+
+[default.extend-words]
+# The workflow linter's name (formerly jactionlint), not a misspelt "arbiter".
+arbitre = "arbitre"

@@ -52,7 +52,7 @@ Operating guide for agents (and humans) working in this repository.
 
 ## Checks
 
-- `mise run check` runs every check (jactionlint, betterleaks, typos, rumdl, agnix, mermaid-lint, oxlint, oxfmt, syncpack, TypeScript, tests, local links, merge/case conflicts and symlinks) and must pass before a change is done; CI runs the same task, and the hk `pre-commit` hook runs the same steps on staged files. Steps live in `hk.pkl`. `mise run fix` applies the safe autofixes. Tool versions are pinned in `mise.toml` and `mise.lock`; pnpm is read from `package.json`. Oxfmt formats code and configuration; rumdl owns Markdown.
+- `mise run check` runs every check (arbitre, betterleaks, typos, rumdl, agnix, mermaid-lint, oxlint, oxfmt, syncpack, TypeScript, tests, local links, merge/case conflicts and symlinks) and must pass before a change is done; CI runs the same task, and the hk `pre-commit` hook runs the same steps on staged files. Steps live in `hk.pkl`. `mise run fix` applies the safe autofixes. Tool versions are pinned in `mise.toml` and `mise.lock`; pnpm is read from `package.json`. Oxfmt formats code and configuration; rumdl owns Markdown.
 - `.agents/skills/` (and the `.claude/skills/` symlinks into it) are vendored and pinned by hash in `skills-lock.json`: refresh the Engineering and Productivity collections with `mise run update-skills`. Never edit vendored skills by hand.
 - Prefer an existing tool over a hand-written script, and install tools through `mise`, never through shell fallback chains.
 - Never disable a lint rule to get a change through. An exception is narrow (one path, one rule), carries a reason in the config, and needs a human decision.

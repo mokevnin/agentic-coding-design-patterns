@@ -43,7 +43,9 @@ source_rev:              # for NON-canonical locales only (see below)
 ## Translation
 
 - The canonical locale is `ru`. A pattern is written in Russian first.
+
 - To translate, copy `book/ru/<slug>.md` to `book/<locale>/<slug>.md`, translate the text, and add a link to `book/<locale>/SUMMARY.md` in the same group. Use the matching template under `templates/<locale>/` for the localized headings.
+
 - In the translation's front matter set `source_rev` — the git SHA of the ru chapter at the time of translating, so staleness can be tracked:
 
   ```sh
