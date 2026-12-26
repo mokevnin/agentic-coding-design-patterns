@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [scheduled-maintenance, give-agent-a-way-to-verify, design-it-twice, domain-context-file, tracer-bullet-tickets, agents-md-phrases]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Refactoring
@@ -83,6 +83,8 @@ Start where a change is already difficult. The agent shows which places you have
 An agent aiming for the smallest diff may repeat a flaw in the surrounding code. Allow it to propose a broader improvement and explain the benefit; you choose its scope with the cause of the difficulty and current requirements in mind.
 
 The plan should expose the existing contract and a check that observes it. For a calculation, that may mean results and rounding; for a refund, also repeated requests, the order of writes and messages, and error handling. If checks already fail, establish why first: you need an understood baseline. After editing, the agent runs the relevant checks and the project's full `check`.
+
+If coverage is missing, have a separate session pin down the current behavior before the refactoring, including oddities users may rely on. Review those tests before any edits. A session that writes them alongside the new code can easily lock in its own implementation.
 
 If you can call the old and new calculations separately, [compare them on the same inputs](give-agent-a-way-to-verify.md). Record discrepancies before removing the old code. Fix bugs in the previous behavior as a separate task.
 
@@ -177,6 +179,8 @@ Find dead code and obsolete workarounds in payments
 While old and new ways of calling a service coexist, the agent may copy the old one. You keep correcting generated calls even though the target form is agreed. Planned compatibility may need both forms; the problem starts when new consumers keep using the path you decided to retire.
 
 Ask the agent to find the remaining consumers and propose how to finish the migration. Before moving them, prevent new uses of the old path with a [check](quality-gates.md) and point to the target example in shared instructions. Track the existing sites with a verifiable exit condition. Remove compatibility after migrating all required consumers and checking their contracts; use [tracer-bullet tickets](tracer-bullet-tickets.md) for a broad replacement.
+
+Finishing one module and deleting its old path is better than converting thirty files and leaving both forms in place. Passing tests do not prove the migration is complete: the new client may call the old one internally. Check the remaining calls and dependencies and, for a running service, how many requests still take the old path.
 
 ##### Example
 
@@ -302,6 +306,7 @@ flowchart TB
 ## Known uses
 
 - [OpenAI's refactoring guide](https://learn.chatgpt.com/use-cases/refactor-your-codebase) describes working on an existing codebase through small, verifiable passes.
+- **Addy Osmani**, in [Brownfield Agentic Engineering](https://addyo.substack.com/p/brownfield-agentic-engineering), recommends pinning down old code's behavior separately from changing it and migrating in complete units.
 - [Claude Code's bundled `/simplify` skill](https://code.claude.com/docs/en/commands) reviews selected code for simplification opportunities.
 - [Matt Pocock's `improve-codebase-architecture` skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md) connects codebase investigation to choosing an improvement with you.
 

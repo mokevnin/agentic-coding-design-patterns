@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [reflection, give-agent-a-way-to-verify, tdd-with-agent]
-source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Writer and Reviewer
@@ -95,13 +95,14 @@ For a small edit, you can start with [Reflection](reflection.md) and automated c
 
 ## Implementation
 
-1. Create a separate session or reviewer without the writer's conversation history. A fork that copies the whole conversation does not provide that independence; choose a mode without inherited history. Another model can provide an additional perspective.
+1. Create a separate session or reviewer without the writer's conversation history. A fork that copies the whole conversation does not provide that independence; choose a mode without inherited history. Another model can provide an additional perspective: a reviewer on the same model may miss what the writer missed.
 2. Pass the diff, the plan and the specification. Add links to the ADRs and the [Domain Vocabulary](domain-context-file.md) that explain the constraints.
 3. Ask for verifiable defects and requirement violations.
 4. For critical behavior, ask for counterexamples.
-5. Pass the confirmed findings to the writer and review the fixes again.
-6. Reject findings that the code or the requirements don't support.
-7. Keep agreed review rules independent of the change under review. If the PR also edits a rule, review that edit separately. Otherwise the writer could resolve a finding by weakening the criterion.
+5. If a bug in the code would be costly, give the findings to a second fresh reviewer and ask it to refute each one by running the code. Only those that survive move on. For an ordinary edit, this pass is excessive.
+6. Pass the confirmed findings to the writer and review the fixes again.
+7. Reject findings that the code or the requirements don't support.
+8. Keep agreed review rules independent of the change under review. If the PR also edits a rule, review that edit separately. Otherwise the writer could resolve a finding by weakening the criterion.
 
 The first review needs independence from the writer's reasoning. For a follow-up, keep the reviewer's own context. Supply the original counterexample and the changes since the finding. Have the reviewer check whether the defect is gone and whether the fix affects a neighboring scenario.
 

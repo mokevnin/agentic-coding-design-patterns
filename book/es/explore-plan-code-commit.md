@@ -2,7 +2,7 @@
 group: task-setting
 status: draft
 related: [spec-driven-development, premature-specification, writer-reviewer, reflection]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Cuatro fases
@@ -90,7 +90,8 @@ Un cambio de una línea o mecánico suele ser más fácil de pedir directamente,
 3. Antes de leer el plan, entrégalo para revisión a un subagente con contexto fresco, como en el patrón [Escritor y revisor](writer-reviewer.md). Los hallazgos con los que estés de acuerdo, el autor los incorpora al plan.
 4. Lee el plan. Precisa las restricciones ocultas, discute alternativas y tacha el trabajo sobrante.
 5. Aprueba el plan y nombra los comandos con los que el agente comprobará el resultado.
-6. Pide al agente que haga commit del resultado, prepare un pull request y actualice la documentación afectada por los cambios.
+6. Si el agente va a trabajar sin ti, decide de antemano qué hará cuando la realidad se aparte del plan. En los detalles elige la opción más fácil de deshacer y anota en el [diario de progreso](progress-file.md) qué cambió y por qué. Si cambian el contrato público, los datos o el alcance de la tarea, se detiene y te espera. Lee estas notas antes que el diff.
+7. Pide al agente que haga commit del resultado, prepare un pull request y actualice la documentación afectada por los cambios.
 
 Si trabajas con una herramienta de [desarrollo orientado a especificaciones](spec-driven-development.md), tiene comandos listos para estas fases. A continuación, lo que hace cada herramienta en cada fase.
 

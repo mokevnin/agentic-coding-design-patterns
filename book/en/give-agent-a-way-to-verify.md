@@ -2,7 +2,7 @@
 group: verification
 status: draft
 related: [tdd-with-agent, quality-gates, writer-reviewer, reflection, explore-plan-code-commit, premature-success, one-shotting]
-source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Feedback Loop
@@ -32,7 +32,7 @@ The agent makes an edit, runs the check, and fixes the failure it finds. You cho
 The degree of automation of the loop can be chosen per task.
 
 1. **An instruction in the prompt** asks the agent to run the checks and fix the failures it finds.
-2. **A session goal** sets a condition the agent returns to after every step.
+2. **A session goal** sets a condition the agent returns to after every step. A model usually judges whether the condition holds, so make the check itself part of the goal instead of describing only the outcome.
 3. **A deterministic gate** blocks completion until the required check passes.
 4. **A second opinion** adds a review in a fresh context to check completeness and quality (see [Writer and Reviewer](writer-reviewer.md)).
 
@@ -98,6 +98,18 @@ In [OpenSpec](openspec.md), [Superpowers](superpowers.md), and [Matt Pocock's sk
 
 ### What doesn't depend on the agent
 
+#### End-to-end scenarios
+
+Use a plain prompt to have the agent build a small set of end-to-end tests for the journeys that would cost you most if they broke: sign-in, payment, refund. The agent drafts the list from the code, and you edit it. The code shows what the application can do but not what matters to the business. Check the expected result of each journey too, or the test will lock in an existing bug.
+
+Start with a complex journey that goes through sign-in, the database and an external service. It settles how to prepare data and run the check with one command, and the other tests will copy its structure. Read this test carefully for that reason. Each test creates its own data, finds a button by its label the way a user does, and waits for the relevant event instead of pausing for two seconds. Once the test passes, break the feature on purpose and make sure the test fails. If a new test fails right away, first find out which one is wrong: the test or the application.
+
+##### Example
+
+> Suggest the critical user journeys for end-to-end tests
+
+For an online store, the agent finds nine journeys, including changing an avatar. You keep sign-in, payment and refund, and add a declined card, which was missing from the list. The agent writes the payment test first: a customer finds a product, pays in test mode and sees the order in the history. To test the test, you ask the agent to disable saving the order temporarily. The confirmation page still opens, but the test fails at the order history. It will catch a lost order even when the screen looks right.
+
 #### Property tests
 
 Use a plain prompt to check a rule over many generated inputs. Decide in advance what must hold for every valid input. Keep a failing example as a regression test.
@@ -154,7 +166,21 @@ A project-recorded `/verify` procedure can also become part of Claude's pre-comm
 
 #### Continuing toward a result: `/goal`
 
-`/goal` is a built-in command for substantial work with a verifiable completion condition. After each reply, a model checks whether the condition holds and continues if needed. Agree on a resource limit and signs of stalled progress beforehand. Check completion against environment artifacts: the model's judgment alone does not establish that the app works ([documentation](https://code.claude.com/docs/en/goal)).
+`/goal` is a built-in command for substantial work with a verifiable completion condition. After each reply, a model checks whether the condition holds and continues if needed. Agree on a resource limit and signs of stalled progress beforehand. The evaluating model runs no tools and sees only the conversation. Check completion against environment artifacts for that reason ([documentation](https://code.claude.com/docs/en/goal)).
+
+##### Example
+
+```text
+/goal fix the export until its acceptance scenarios pass
+```
+
+### Codex
+
+Checked against the [Codex documentation on long-running work](https://learn.chatgpt.com/codex/long-running-work) on 2026-12-26.
+
+#### Continuing toward a result: `/goal`
+
+`/goal` is a built-in command for a task that takes many steps. The goal text becomes both the first prompt and the completion criteria, so name the tests or measurements Codex can use to check itself. On supported models the command turns on Persistent mode: Codex keeps working without a new prompt and may use up your limits noticeably sooner. It does not widen permissions. Accept the result from the run records, as in any other session.
 
 ##### Example
 
@@ -189,6 +215,7 @@ You receive an implementation in which the time zone bug has already been found 
 - **Agent tools** can support session goals, Stop hooks, and review subagents.
 - **Anthropic's harness for long-running agents** ties feature statuses to checks and runs a smoke test at the start of each session.
 - **SDD toolkits** include acceptance criteria in specifications and tasks, and Superpowers uses the TDD cycle.
+- **Addy Osmani**, in [Testing for coding agents](https://addyo.substack.com/p/testing-for-coding-agents), describes building an end-to-end suite, from the list of critical journeys to breaking the feature on purpose.
 - **Cursor**, in [Bots for the last mile](https://cursor.com/blog/rollouts-and-security-reviewer), describes a monitoring plan before merge and a comparison of production signals with the baseline after deployment.
 
 ## Related patterns

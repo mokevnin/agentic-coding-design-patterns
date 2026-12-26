@@ -2,7 +2,7 @@
 group: context
 status: draft
 related: [agents-md-memory, give-agent-a-way-to-verify, quality-gates, isolated-parallel-work]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Límites ejecutables
@@ -36,6 +36,8 @@ Separa las reglas en **recomendaciones** e **invariantes**. Deja las recomendaci
 Un límite debe comprobar una condición estrecha y explicar el motivo de la negativa. Junto con la negativa, devuelve un siguiente paso permitido. Así el agente puede seguir trabajando dentro del área permitida sin confirmaciones constantes.
 
 Si apruebas mecánicamente cada ejecución de tests, revisa primero ese límite repetitivo. Permite las comprobaciones habituales en el directorio de trabajo y conserva la publicación como decisión aparte. Comprueba la política con una acción permitida y otra prohibida: reducir las preguntas ayuda cuando se mantienen los límites necesarios. Así reduces la [fatiga de aprobación](https://aipatternbook.com/approval-fatigue).
+
+Si tu agente lo permite, otro modelo puede encargarse de las aprobaciones: evalúa la acción y la deja pasar o la detiene. Recibes menos preguntas, pero su decisión sigue siendo probabilística y algunas acciones pueden ejecutarse sin esa evaluación. Úsalo para el trabajo cotidiano. Asegura un invariante con una regla de denegación o un sandbox: una prohibición mencionada solo en la conversación puede perderse junto con los mensajes antiguos.
 
 ## Estructura
 
@@ -159,6 +161,8 @@ Este hook protege el momento del commit. No prohíbe escribir el archivo y se pu
 - **GitHub Copilot hooks** ejecutan comandos en puntos clave de la sesión. El hook previo a la herramienta puede permitir o rechazar la llamada; otros hooks comprueban el estado y llevan la auditoría.
 - **Claude Code sandboxing** fija restricciones del sistema de archivos y de la red a nivel del SO, incluidos los procesos hijos, y permite trabajar libremente dentro del área permitida.
 - **Claude Code** suele permitir que la acción continúe si falla el hook o se agota el tiempo. Para una restricción obligatoria, [bloquea la acción en caso de fallo](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails). Los hilos en la nube de [Projects](https://code.claude.com/docs/en/claude-projects#what-threads-pick-up-from-your-repositories) omiten los hooks y permisos de la configuración del repositorio.
+- **[Auto mode](https://code.claude.com/docs/en/permission-modes) en Claude Code** envía las acciones a un modelo clasificador, pero normalmente aprueba sin él los cambios de archivos en el directorio de trabajo. Las [reglas propias del clasificador](https://code.claude.com/docs/en/auto-mode-config) no se leen de la configuración compartida del proyecto, así que expresa una prohibición del equipo como regla de denegación de permisos.
+- **[Auto-review](https://learn.chatgpt.com/codex/sandboxing/auto-review) en Codex** evalúa las acciones que necesitan aprobación. La mayoría de las acciones ya permitidas se ejecutan sin esa evaluación. La documentación advierte de que el revisor puede equivocarse y aconseja mantener el sandbox.
 - **Git hooks y la CI** aplican el mismo principio al formato del commit, a las pruebas y a las reglas de la rama.
 
 Los mecanismos se describen en la documentación de [GitHub Copilot hooks](https://docs.github.com/en/copilot/concepts/customizations/hooks) y en el artículo sobre [Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing).

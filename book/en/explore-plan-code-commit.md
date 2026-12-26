@@ -2,7 +2,7 @@
 group: task-setting
 status: draft
 related: [spec-driven-development, premature-specification, writer-reviewer, reflection]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Four Phases
@@ -90,7 +90,8 @@ A one-line or mechanical edit is usually easier to ask for directly, without a s
 3. Before reading the plan, hand it for review to a subagent with a fresh context, as in the [Writer and Reviewer](writer-reviewer.md) pattern. The author works the findings you agree with into the plan.
 4. Read the plan. Clarify hidden constraints, discuss alternatives and strike out unnecessary work.
 5. Approve the plan and name the commands the agent will use to check the result.
-6. Ask the agent to commit the result, prepare a pull request and update the documentation the changes affect.
+6. If the agent will work without you, decide in advance what it should do when reality departs from the plan. For small matters, it picks the option that is easier to undo and records what it changed and why in the [progress journal](progress-file.md). If the public contract, data or task scope changes, it stops and waits for you. Read these notes before the diff.
+7. Ask the agent to commit the result, prepare a pull request and update the documentation the changes affect.
 
 If you work with a [spec-driven development](spec-driven-development.md) tool, it has ready-made commands for these phases. Below is what each tool does in each phase.
 

@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [explore-plan-code-commit, writer-reviewer, quality-gates, bounded-retry-escalation]
-source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Entrega para revisión
@@ -67,6 +67,8 @@ Cuando el revisor pida una corrección, conserva su contraejemplo. En la siguien
 
 Revisa el diff desde el punto en que la rama se separó de la de destino y examina los archivos sin confirmar. El agente puede haber dejado mensajes de depuración o una exportación con datos de un cliente. Elimina los restos de los experimentos y conserva la prueba que reproduce el fallo. Si desconoces el origen de un cambio ajeno a la tarea, déjalo fuera de la PR y consulta con su autor.
 
+Si encargas al agente el commit y el envío, examina el árbol de trabajo antes de empezar: todo lo que haya allí puede acabar en el commit. Una comprobación por nombre no detectará una clave dentro de un archivo normal, así que añade un escáner de secretos a las [puertas de calidad](quality-gates.md). Comprueba también la fusión automática. Si está activada, la PR se fusionará en cuanto pasen las comprobaciones obligatorias, aunque todavía no hayas visto los últimos cambios del agente.
+
 Pide al agente que redacte la descripción a partir del diff final. Si entregas el trabajo sin una PR, adjunta la misma información al ticket o al parche.
 
 #### Ejemplo
@@ -108,7 +110,7 @@ El agente adjunta la entrada, el CSV resultante y el enlace a la ejecución de l
 ## Usos conocidos
 
 - El [skill `pr` de Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md) propone mostrar el comportamiento antes y después del cambio, valorar si se puede revertir e identificar a quién afecta.
-- En [Claude Code](https://code.claude.com/docs/en/ship-command), `/ship` y `/steward` pueden subir correcciones a la rama de la PR. Antes de fusionar, contrasta el último diff con los resultados de las pruebas.
+- En [Claude Code](https://code.claude.com/docs/en/ship-command), `/ship` y `/steward` pueden subir correcciones a la rama de la PR. `/ship` puede incluir en el commit todos los archivos sin confirmar y busca secretos solo por el nombre del archivo. Antes de fusionar, contrasta el último diff con los resultados de las pruebas.
 - En [Codex](https://learn.chatgpt.com/docs/code-review) puedes examinar el diff y comentar una línea concreta. Vuelve a revisar esa sección tras la corrección.
 
 ## Patrones relacionados

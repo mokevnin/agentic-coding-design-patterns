@@ -2,7 +2,7 @@
 group: context
 status: draft
 related: [context-engineering, domain-context-file, bloated-agents-md, private-agent-memory, scheduled-maintenance]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Project Memory
@@ -87,6 +87,8 @@ The root file stores shared commands; the nested file refines the rules for its 
 Create _AGENTS.md_ in the repository root. Record verified commands and conventions that are hard to infer from code. For example, "run `make test` before committing" specifies an observable action.
 
 Keep the file short and add rules based on observed failures. Move area-specific rules to nested _AGENTS.md_ files; state in the root file which tasks require reading them. Keep team instructions in git and personal settings in the agent's user configuration.
+
+Before adding a rule after a mistake, find out whether the agent had the information it needed. Ask it: "What would you have needed to see to get this right the first time?" The answer may be a log, a ticket or a mockup it cannot access. In that case, give it access to the source: a rule in the file is no substitute. The agent's answer is a guess, so test it on the next similar task.
 
 The [AGENTS.md](https://agents.md/) convention provides a shared filename, but discovery depends on the tool. Verify that the required file loaded before relying on a rule. Check changed instructions on real tasks.
 

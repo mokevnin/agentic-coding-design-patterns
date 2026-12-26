@@ -2,7 +2,7 @@
 group: context
 status: draft
 related: [agents-md-memory, give-agent-a-way-to-verify, quality-gates, isolated-parallel-work]
-source_rev: a3174ffcb165391da9ac632aed854333a355b0f7
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Executable Guardrails
@@ -36,6 +36,8 @@ Separate rules into **guidance** and **invariants**. Keep guidance in project me
 A guardrail should check a narrow condition and explain the reason for a denial. Along with the denial, return an allowed next step. The agent can then keep working inside the allowed area without constant approvals.
 
 If you approve every test run mechanically, revisit that recurring boundary first. Allow normal checks in the working directory while keeping publication a separate decision. Test the policy with an allowed and a prohibited action: fewer prompts help only when the necessary limits remain. This reduces [approval fatigue](https://aipatternbook.com/approval-fatigue).
+
+If your agent supports it, a separate model can handle approvals: it assesses an action and lets it through or stops it. You get fewer questions, but its decision is still probabilistic, and some actions may run without that assessment at all. Use it for everyday work. Enforce an invariant with a deny rule or a sandbox: a prohibition stated only in the conversation can disappear along with old messages.
 
 ## Structure
 
@@ -159,6 +161,8 @@ This hook protects the moment of the commit. It does not prevent writing the fil
 - **GitHub Copilot hooks** run commands at key points of a session. A pre-tool hook can allow or deny a tool call; other hooks check state and keep an audit.
 - **Claude Code sandboxing** sets file system and network restrictions at the OS level, including child processes, and allows free work inside the allowed area.
 - **Claude Code** often lets an action proceed if a hook crashes or times out. For a mandatory restriction, [block the action on failure](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails). Cloud threads in [Projects](https://code.claude.com/docs/en/claude-projects#what-threads-pick-up-from-your-repositories) skip hooks and permission rules from repository settings.
+- **[Auto mode](https://code.claude.com/docs/en/permission-modes) in Claude Code** sends actions to a classifier model but usually approves file edits in the working directory without it. [Custom classifier rules](https://code.claude.com/docs/en/auto-mode-config) are not read from shared project settings, so express a team-wide prohibition as a permission deny rule.
+- **[Auto-review](https://learn.chatgpt.com/codex/sandboxing/auto-review) in Codex** assesses actions that need approval. Most actions that are already permitted run without it. The documentation warns that the reviewer can make mistakes and advises keeping the sandbox in place.
 - **Git hooks and CI** apply the same principle to commit format, tests, and branch rules.
 
 The mechanisms are described in the [GitHub Copilot hooks](https://docs.github.com/en/copilot/concepts/customizations/hooks) documentation and the article on [Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing).

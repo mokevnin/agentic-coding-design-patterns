@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [explore-plan-code-commit, writer-reviewer, quality-gates, bounded-retry-escalation]
-source_rev: 703e56cc6a5579322276467df3c5b1b597df3b0b
+source_rev: 72373d8e1d00c87a40318652401db283567453d9
 ---
 
 # Reviewable Delivery
@@ -67,6 +67,8 @@ When a reviewer requests a fix, keep their counterexample. Use it in the next ro
 
 Review the diff from where the branch diverged from its target and inspect uncommitted files. The agent may have left debug output or an export containing customer data. Remove traces of experiments and keep the test that reproduces the defect. If you cannot identify the author of an unrelated edit, leave it out of the PR and check with its author.
 
+If you have the agent commit and push, inspect the working tree before it starts: everything there may end up in the commit. A filename check will miss a key inside an ordinary file, so add a secret scanner to your [quality gates](quality-gates.md). Check auto-merge as well. If it is on, the PR merges as soon as the required checks pass, even if you have not seen the agent's latest edits.
+
 Ask the agent to draft the description from the final diff. If you hand off work without a PR, attach the same information to the ticket or patch.
 
 #### Example
@@ -108,7 +110,7 @@ The agent attaches the input file, the resulting CSV and a link to the test run 
 ## Known uses
 
 - [Matt Pocock’s `pr` skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md) asks for before-and-after evidence, reversibility and the scope of impact.
-- In [Claude Code](https://code.claude.com/docs/en/ship-command), `/ship` and `/steward` can push fixes to the PR branch. Compare the latest diff with the check results before merging.
+- In [Claude Code](https://code.claude.com/docs/en/ship-command), `/ship` and `/steward` can push fixes to the PR branch. `/ship` can commit every uncommitted file and looks for secrets by filename only. Compare the latest diff with the check results before merging.
 - In [Codex](https://learn.chatgpt.com/docs/code-review), you can inspect the diff and leave a comment on a specific line. Review that section again after the fix.
 
 ## Related patterns
