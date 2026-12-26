@@ -21,7 +21,7 @@ local checks = new Mapping<String, Step> {
         fix = "syncpack fix"
     }
     ["typecheck"] {
-        glob = List("*.ts", "tsconfig.json", "mermaid.config*.json", "package.json", "pnpm-lock.yaml")
+        glob = List("*.ts", "tsconfig.json", "src/**", "package.json", "pnpm-lock.yaml")
         check = "pnpm typecheck"
     }
     // Run the book tests on chapter edits as well as changes to the site and tests.

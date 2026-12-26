@@ -6,20 +6,23 @@
   "license": "CC-BY-SA-4.0",
   "type": "module",
   "scripts": {
-    "start": "vitepress dev book",
-    "build": "vitepress build book",
-    "preview": "vitepress preview book",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
     "test": "node --test tests/",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "astro sync && tsc --noEmit",
     "deps:update": "ncu -u && pnpm update --latest"
   },
   "devDependencies": {
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/starlight": "^0.43.4",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/types": "^21.3.0",
     "@mermaid-lint/cli": "^0.86.0",
-    "@mokevnin/vitepress-mermaid": "github:mokevnin/vitepress-mermaid#semver:^v0.1.0",
     "@types/node": "^26.6.12",
+    "astro": "^7.5.3",
     "domhandler": "^6.0.1",
     "github-slugid": "^1.0.1",
     "htmlparser2": "^12.0.0",
@@ -28,8 +31,7 @@
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
     "syncpack": "^15.6.0",
-    "typescript": "^7.1.2",
-    "vitepress": "^2.0.0-alpha.21"
+    "typescript": "^7.1.2"
   },
   "packageManager": "pnpm@12.31.0"
 }

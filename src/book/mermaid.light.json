@@ -1,6 +1,5 @@
 {
   "theme": "base",
-  "fontFamily": "Arial, 'Liberation Sans', Helvetica, sans-serif",
   "themeVariables": {
     "fontSize": "16px",
     "primaryColor": "#eef3f9",

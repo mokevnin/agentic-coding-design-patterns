@@ -5,15 +5,15 @@ Operating guide for agents (and humans) working in this repository.
 ## Language
 
 - Book content lives in `book/<locale>/` (ru/en/es); localized chapter skeletons in `templates/<locale>/`.
-- Everything else — READMEs, configs, CI, and the `book/` chrome outside locale folders — is written in **English**.
+- Everything else — READMEs, configs, CI, `src/`, and the `book/` files outside locale folders — is written in **English**.
 - Book prose addresses the reader as «вы» in `ru` ("you" in `en`), never «ты»: the reader acts instead of an abstract third-person «разработчик» («вы утверждаете план», «включите режим планирования»). The developer may still appear as a named role in lists of participants and in diagrams. The `es` edition addresses the reader as «tú».
 
 ## Diagrams
 
 - Diagrams are written as ```` ```mermaid ```` fences directly in the chapter, so the labels are translated together with the prose and GitHub renders them in the repo.
-- [vitepress-mermaid](https://github.com/mokevnin/vitepress-mermaid) turns the fences into a `<Mermaid>` component that draws the diagram in the reader's browser and redraws it when dark mode is toggled. `mise run check` parses and test-renders every fence with [mermaid-lint](https://github.com/jasonworden/mermaid-lint); `mise run build` does not. The linter cannot judge the picture: open the page after editing a diagram, in light and dark mode.
-- Shared palette and theme live in `mermaid.config.json`. Use the `accent`, `warn` and `muted` classes (`node:::accent`) instead of per-diagram `classDef`.
-- Dark mode uses a dark palette: `mermaid.config.dark.json` holds only the keys that differ and is merged over `mermaid.config.json` in `book/.vitepress/theme/mermaid-palette.ts`. A new color or class in the light config needs its dark counterpart there. The `accent`/`warn`/`muted` classes and other rules Mermaid has no config key for are plain CSS in `book/.vitepress/theme/style.css`, with a `.dark` value for each color. `fontFamily` is ignored: diagrams use the page font.
+- `src/book/markdown.ts` turns the fences into a `<mermaid-diagram>` element, and `src/book/mermaid.ts` draws it in the reader's browser and redraws it when dark mode is toggled. `mise run check` parses and test-renders every fence with [mermaid-lint](https://github.com/jasonworden/mermaid-lint); `mise run build` does not. The linter cannot judge the picture: open the page after editing a diagram, in light and dark mode.
+- Shared palette and theme live in `src/book/mermaid.light.json`. Use the `accent`, `warn` and `muted` classes (`node:::accent`) instead of per-diagram `classDef`.
+- `src/book/mermaid.dark.json` holds only the keys that differ in dark mode and is merged over the light config. A new color or class in the light config needs its dark counterpart there. The `accent`/`warn`/`muted` classes and other rules Mermaid has no config key for are plain CSS in `src/styles/book.css`, with a `[data-theme='dark']` value for each color. Diagrams use the page font.
 - Beyond `flowchart`, the types that survive this pipeline and the palette are `sequenceDiagram`, `stateDiagram-v2`, `gitGraph`, `quadrantChart`, `pie` and `sankey-beta`.
 - `sankey-beta` accepts **ASCII only in node names** — quoting does not help, and Cyrillic or even Spanish accents raise a parse error. Its `title:` and `%%` comments do take non-ASCII. Where it is used, node labels stay English with a `%% TODO` to localize them once upstream is fixed.
 - Types that silently drop the frontmatter `title:` the book uses as a caption: `sankey-beta`, `mindmap`, `timeline`, `kanban`, `block-beta`, `architecture-beta`. Put the thesis in the paragraph under the diagram instead. `treemap-beta` scales label size with box area, so the smallest — usually most important — share is the least readable.
@@ -21,12 +21,17 @@ Operating guide for agents (and humans) working in this repository.
 
 ## SEO and link previews
 
-- `book/.vitepress/seo.ts` adds per-page head tags in VitePress's `transformHead`: `meta description`, canonical, `hreflang` and Open Graph/Twitter tags. `sitemap.xml` is VitePress's own, with an x-default alternate added.
-- The description is written into the page's frontmatter by a markdown-it plugin while the page renders, not computed in `transformHead`: the VitePress client rewrites `meta description` to the frontmatter description (or the site's) on hydration. A `description:` in a page's frontmatter overrides it. A locale page with no prose (the table of contents) takes its locale home page's description.
-- VitePress keeps one `meta` per key (its `id`, else its first attribute besides `content`), so a repeated meta such as `og:locale:alternate` needs a distinct `id` on each tag.
-- The public URL, base path and preview image live in `book/.vitepress/config.ts`; change `BASE_URL` and `base` there when the site moves to its own domain.
-- The description is the first paragraph of a pattern's intent section, or an anti-pattern's problem section; other pages use their first paragraph, skipping an all-italic note. The section heading ids per locale are `descriptionSections` in the same config: add the id there when a new chapter kind opens differently. That paragraph should state the chapter's point on its own.
-- Preview cards are `book/assets/og/<locale>.png`, rendered from `book/.vitepress/og-card.html`; the command to rerender one is at the top of that file.
+- `src/book/seo.ts` builds the per-page head tags (`meta description`, canonical, `hreflang`, Open Graph and Twitter) and the sitemap entries. `src/routeData.ts` puts them on the page in place of Starlight's own.
+- A `description:` in a page's frontmatter overrides the one taken from the text. A locale page with no prose (the table of contents) takes its locale home page's description.
+- The public URL and base path live in `src/book/site.ts`; change `ORIGIN` and `BASE` there when the site moves to its own domain. Page URLs keep their `.html`, and locale home pages stay at `<locale>/`: `src/book/integration.ts` moves them there after the build.
+- The description is the first paragraph of a pattern's intent section, or an anti-pattern's problem section; other pages use their first paragraph, skipping an all-italic note. The section heading ids per locale are `DESCRIPTION_SECTIONS` in `src/book/seo.ts`: add the id there when a new chapter kind opens differently. That paragraph should state the chapter's point on its own.
+- Preview cards are `book/assets/og/<locale>.png`, rendered from `src/og-card.html`; the command to rerender one is at the top of that file.
+
+## Site
+
+- The site is [Astro Starlight](https://starlight.astro.build/). Chapters stay in `book/` as Markdown that reads well on GitHub, with a `#` title and relative links between files; `src/book/loader.ts` and `src/book/markdown.ts` adapt them at build time. Never add Starlight-only syntax to a chapter.
+- The sidebar comes from the three `SUMMARY.md` files, which must list the same chapters in the same order: a mismatch fails the build.
+- After changing a plugin in `src/book/markdown.ts`, delete `.astro` and `node_modules/.astro`: Astro caches rendered chapters.
 
 ## Markdown formatting
 
@@ -61,8 +66,8 @@ Operating guide for agents (and humans) working in this repository.
 
 - Use mise 2026.11.3 or newer; CI pins 2026.11.8. Commit `mise.lock` alongside tool updates; it covers Linux x64 and macOS arm64.
 - `mise run setup` — install locked deps, pinned linters and git hooks
-- `mise run serve` — local preview with hot reload (VitePress dev server)
-- `mise run build` — static build into `./dist`; VitePress fails it on a dead link between pages
+- `mise run serve` — local preview with hot reload (Astro dev server)
+- `mise run build` — static build into `./dist`; a link to a missing chapter fails it
 - `mise run preview` — serve the `./dist` build locally
 - `mise run update` — bump project tools and dependencies; when hk changes, also update both versioned Pkl imports in `hk.pkl`
 

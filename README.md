@@ -1,6 +1,6 @@
 # Agentic Coding Design Patterns
 
-A catalog of patterns in the spirit of the "Gang of Four" (GoF) about **how a developer works with an AI agent when writing code**. It is a book written in Markdown and published as a website with [VitePress](https://vitepress.dev/).
+A catalog of patterns in the spirit of the "Gang of Four" (GoF) about **how a developer works with an AI agent when writing code**. It is a book written in Markdown and published as a website with [Astro Starlight](https://starlight.astro.build/).
 
 📖 **Online:** <https://mokevnin.github.io/agentic-coding-design-patterns/>
 
@@ -9,14 +9,15 @@ A catalog of patterns in the spirit of the "Gang of Four" (GoF) about **how a de
 ## Repository layout
 
 ```text
-book/                 — the book root (VitePress source directory)
-  .vitepress/         — site config: locales, sidebar, SEO, theme and Mermaid palette
+book/                 — the book: plain Markdown and its assets
   README.md           — language picker at the site root
   <locale>/
     SUMMARY.md        — table of contents: groups = headings, patterns = links; builds the sidebar
     README.md         — locale landing page
     <slug>.md         — a chapter (flat list, no group folders)
   assets/<slug>/      — diagrams and code samples shared across languages
+src/                  — site code: chapter loader, sidebar, SEO, styles and Mermaid palette
+astro.config.ts       — site config
 templates/<locale>/   — localized pattern.md and anti-pattern.md skeletons
 ```
 
@@ -34,7 +35,7 @@ same across all locales.
 
 ```sh
 mise run setup    # locked toolchain, dependencies and git hooks
-mise run serve    # local preview with hot reload (VitePress dev server)
+mise run serve    # local preview with hot reload (Astro dev server)
 mise run check    # the same quality gates as CI
 mise run build    # static build into ./dist
 mise run preview  # serve the ./dist build locally

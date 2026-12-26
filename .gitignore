@@ -1,7 +1,7 @@
 npm-cache/
 node_modules/
 dist/
-book/.vitepress/cache/
+.astro/
 *.pdf
 *.epub
 .DS_Store

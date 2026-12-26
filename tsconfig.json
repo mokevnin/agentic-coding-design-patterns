@@ -1,15 +1,7 @@
 {
+  "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "target": "ESNext",
-    "module": "preserve",
-    "strict": true,
-    "skipLibCheck": true,
-    "noEmit": true,
-    "erasableSyntaxOnly": true,
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "resolveJsonModule": true,
-    "types": ["node", "vitepress/client"]
+    "types": ["node"]
   },
-  "include": ["book/.vitepress/**/*.ts", "tests/**/*.ts", "commitlint.config.ts"]
+  "include": [".astro/types.d.ts", "*.ts", "src/**/*.ts", "tests/**/*.ts"]
 }
