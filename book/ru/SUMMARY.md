@@ -55,6 +55,7 @@
 * [Воспроизводимый старт агента](reproducible-agent-bootstrap.md)
 * [Изолированная параллельная работа](isolated-parallel-work.md)
 * [Рефакторинг](refactoring.md)
+* [Зоны риска](risk-zones.md)
 * [Результат для ревью](reviewable-agent-delivery.md)
 * [Ограниченные попытки](bounded-retry-escalation.md)
 * [Плановое обслуживание](scheduled-maintenance.md)

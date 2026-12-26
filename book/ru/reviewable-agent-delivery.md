@@ -1,7 +1,7 @@
 ---
 group: project-org
 status: draft
-related: [explore-plan-code-commit, writer-reviewer, quality-gates, bounded-retry-escalation]
+related: [explore-plan-code-commit, writer-reviewer, quality-gates, bounded-retry-escalation, risk-zones]
 source_rev:
 ---
 
@@ -117,3 +117,4 @@ flowchart TB
 
 - [Писатель и рецензент](writer-reviewer.md) помогает найти дефекты до передачи работы человеку.
 - [Ограниченные попытки](bounded-retry-escalation.md) помогают остановить повторяющиеся исправления.
+- [Зоны риска](risk-zones.md) определяют, какие изменения вы читаете целиком, а где опираетесь на проверки.

@@ -1,7 +1,7 @@
 ---
 group: project-org
 status: draft
-related: [wayfinder, give-agent-a-way-to-verify, domain-context-file]
+related: [wayfinder, give-agent-a-way-to-verify, domain-context-file, risk-zones]
 source_rev:
 ---
 
@@ -137,3 +137,4 @@ stateDiagram-v2
 - [Петля обратной связи](give-agent-a-way-to-verify.md) помогает проверить заявление до исполнения.
 - [Словарь домена](domain-context-file.md) позволяет искать дубликаты по смыслу понятий.
 - [Одна фича за раз](one-feature-at-a-time.md) ограничивает работу над готовой очередью.
+- [Зоны риска](risk-zones.md) помогают решить, можно ли отдать готовую задачу агенту без вашего участия.
