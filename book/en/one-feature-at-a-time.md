@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [feature-list-harness, give-agent-a-way-to-verify, progress-file, one-shotting]
-source_rev: 8b49e83488f16f3ca7d9690fd31bb9be3ef9720b
+source_rev: 245eba969d2ac2af060b93e01cdec4ea097ac854
 ---
 
 # One Feature at a Time
@@ -36,7 +36,7 @@ A feature's size should leave room for verification and fixes. With this limit, 
 
 ## Structure
 
-The upper part of the diagram shows several features started without a check.
+Without the constraint, the agent starts several features at once and verifies none of them.
 
 ```mermaid
 ---
@@ -60,7 +60,7 @@ flowchart TB
   p2 -.- note
 ```
 
-The lower part shows consecutive passes, each with a finished result. Progress is measured by the number of verified scenarios.
+With the constraint, every pass ends with one verified feature. Progress is measured by the number of verified scenarios.
 
 ## Participants / Components
 
