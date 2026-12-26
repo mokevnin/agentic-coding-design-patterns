@@ -1,5 +1,5 @@
 ---
-source_rev: c9d53200df921e91f61fbad600875aa5052b9adf
+source_rev: 8b51142dbcf91dd78e3e0b3e5edcaca8b04262d0
 ---
 
 # Cómo leer este libro
@@ -44,6 +44,7 @@ Busca en la tabla una situación parecida a la tuya y empieza por el patrón de 
 | El trabajo es demasiado grande o se desborda | [Una funcionalidad a la vez](one-feature-at-a-time.md) y [tickets trazadores](tracer-bullet-tickets.md) | Partes pequeñas, y el agente verifica cada una por completo | Más partes pequeñas y conexiones entre ellas que vigilar |
 | El trabajo debe continuar en una sesión nueva | [Diario de progreso](progress-file.md) o [traspaso de sesión](handoff.md) | La sesión nueva empieza donde se detuvo la anterior | Un documento desactualizado confundirá a la sesión nueva |
 | No está claro si la idea funcionará en la práctica | [Prototipo desechable](prototype-to-answer.md) | La respuesta a una pregunta de diseño concreta | El prototipo habrá que tirarlo |
+| Hay más cambios de los que puedes leer | [Zonas de riesgo](risk-zones.md) | Lees con atención el código donde un error saldría caro y en el resto te apoyas en las comprobaciones | Hay que revisar el mapa de zonas junto con el código |
 
 Algunos patrones resuelven problemas parecidos, pero en momentos distintos del trabajo. Por ejemplo, el agente actualiza el diario de progreso a medida que avanza. Y antes de cambiar de sesión, le pides al agente que prepare un documento de traspaso. La sesión nueva puede leer ambos documentos y saber qué está hecho y desde qué paso continuar.
 

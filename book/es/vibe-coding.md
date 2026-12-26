@@ -1,8 +1,8 @@
 ---
 kind: anti-pattern
 status: draft
-related: [prototype-to-answer, spec-driven-development, premature-success]
-source_rev: 41f20b64d89358e2498c46bae2c21a0f13ac74f4
+related: [prototype-to-answer, spec-driven-development, premature-success, risk-zones]
+source_rev: 8b51142dbcf91dd78e3e0b3e5edcaca8b04262d0
 ---
 
 # Vibe coding
@@ -80,3 +80,4 @@ El diagrama tiene en cuenta la vida del código y el coste del error. Un prototi
 - [Desarrollo orientado a especificaciones](spec-driven-development.md) conserva los requisitos para verificar la implementación.
 - [Éxito prematuro](premature-success.md) describe declarar el trabajo terminado sin una verificación de extremo a extremo.
 - [One-shotting](one-shotting.md) describe la expectativa de un producto terminado tras una sola pasada.
+- [Zonas de riesgo](risk-zones.md) ayudan a elegir la profundidad de la verificación para cada parte de un proyecto en producción.

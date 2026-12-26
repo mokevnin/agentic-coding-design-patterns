@@ -1,8 +1,8 @@
 ---
 kind: anti-pattern
 status: draft
-related: [prototype-to-answer, spec-driven-development, premature-success]
-source_rev: 41f20b64d89358e2498c46bae2c21a0f13ac74f4
+related: [prototype-to-answer, spec-driven-development, premature-success, risk-zones]
+source_rev: 8b51142dbcf91dd78e3e0b3e5edcaca8b04262d0
 ---
 
 # Vibe Coding
@@ -80,3 +80,4 @@ The diagram takes into account the lifetime of the code and the cost of a mistak
 - [Spec-Driven Development](spec-driven-development.md) keeps the requirements for verifying the implementation.
 - [Premature Success](premature-success.md) describes declaring the work done without an end-to-end check.
 - [One-Shotting](one-shotting.md) describes expecting a finished product after a single pass.
+- [Risk Zones](risk-zones.md) help choose the depth of verification for each part of a production project.

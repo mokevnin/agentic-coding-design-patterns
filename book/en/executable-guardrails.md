@@ -1,8 +1,8 @@
 ---
 group: context
 status: draft
-related: [agents-md-memory, give-agent-a-way-to-verify, quality-gates, isolated-parallel-work]
-source_rev: 72373d8e1d00c87a40318652401db283567453d9
+related: [agents-md-memory, give-agent-a-way-to-verify, quality-gates, isolated-parallel-work, risk-zones]
+source_rev: 8b51142dbcf91dd78e3e0b3e5edcaca8b04262d0
 ---
 
 # Executable Guardrails
@@ -174,3 +174,4 @@ The mechanisms are described in the [GitHub Copilot hooks](https://docs.github.c
 - [Quality Gates](quality-gates.md) check the code the agent leaves behind rather than its actions in the environment.
 - [Isolated Parallel Work](isolated-parallel-work.md) uses worktrees whose boundaries can be enforced with a sandbox and permissions.
 - [Bloated Memory](bloated-agents-md.md) describes an accumulation of prohibitions that are better moved into executable mechanisms.
+- [Risk Zones](risk-zones.md) show which parts of the code to protect with a hard block first.

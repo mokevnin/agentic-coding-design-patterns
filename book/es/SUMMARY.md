@@ -55,6 +55,7 @@
 * [Inicio reproducible del agente](reproducible-agent-bootstrap.md)
 * [Trabajo paralelo aislado](isolated-parallel-work.md)
 * [Refactorización](refactoring.md)
+* [Zonas de riesgo](risk-zones.md)
 * [Entrega para revisión](reviewable-agent-delivery.md)
 * [Intentos acotados](bounded-retry-escalation.md)
 * [Mantenimiento programado](scheduled-maintenance.md)

@@ -21,5 +21,4 @@ Puedes escribir en español, inglés o ruso; necesitas una cuenta de GitHub para
 | Refuerzo de pruebas mediante mutaciones — detectar fallos que las pruebas no descubren y mejorar sus aserciones. | `mutation-guided-test-hardening` | [Comentar / votar](https://github.com/mokevnin/agentic-coding-design-patterns/issues/15) |
 | Puntos de recuperación — conservar estados verificados para deshacer intentos fallidos en pasos acotados. | `verified-recovery-points` | [Comentar / votar](https://github.com/mokevnin/agentic-coding-design-patterns/issues/19) |
 | Procedimiento manual guiado — pedir al agente una guía interactiva para las acciones humanas y recoger sus resultados. | `guided-manual-procedure` | Debate aún no abierto |
-| Zonas de riesgo — clasificar el código por el coste de un error y decidir dónde trabaja solo el agente y dónde participas en cada paso. | `risk-zones` | Debate aún no abierto |
 | Flujo de tareas para agentes — configurar la cola, las comprobaciones y el punto en que decide una persona. | `software-factory` | Debate aún no abierto |

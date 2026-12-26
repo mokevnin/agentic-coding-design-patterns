@@ -1,8 +1,8 @@
 ---
 group: project-org
 status: draft
-related: [wayfinder, give-agent-a-way-to-verify, domain-context-file]
-source_rev: 6dad340eb767f81de0fb2e097944b3a9324f5c9d
+related: [wayfinder, give-agent-a-way-to-verify, domain-context-file, risk-zones]
+source_rev: 8b51142dbcf91dd78e3e0b3e5edcaca8b04262d0
 ---
 
 # Issue Triage
@@ -137,3 +137,4 @@ For a repeat request about customizing emails, the agent finds the earlier rejec
 - [Feedback Loop](give-agent-a-way-to-verify.md) helps verify a claim before execution.
 - [Domain Vocabulary](domain-context-file.md) lets you search for duplicates by the meaning of concepts.
 - [One Feature at a Time](one-feature-at-a-time.md) limits the work on the ready queue.
+- [Risk Zones](risk-zones.md) help decide whether a ready task can go to the agent without your involvement.

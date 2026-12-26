@@ -1,8 +1,8 @@
 ---
 group: project-org
 status: draft
-related: [wayfinder, give-agent-a-way-to-verify, domain-context-file]
-source_rev: 6dad340eb767f81de0fb2e097944b3a9324f5c9d
+related: [wayfinder, give-agent-a-way-to-verify, domain-context-file, risk-zones]
+source_rev: 8b51142dbcf91dd78e3e0b3e5edcaca8b04262d0
 ---
 
 # Triaje de tareas
@@ -137,3 +137,4 @@ Ante una solicitud repetida sobre la personalización de los correos, el agente 
 - [Bucle de retroalimentación](give-agent-a-way-to-verify.md) ayuda a comprobar la afirmación antes de la ejecución.
 - [Vocabulario del dominio](domain-context-file.md) permite buscar duplicados por el sentido de los conceptos.
 - [Una funcionalidad a la vez](one-feature-at-a-time.md) limita el trabajo sobre la cola lista.
+- [Zonas de riesgo](risk-zones.md) ayudan a decidir si una tarea lista puede ir al agente sin tu participación.

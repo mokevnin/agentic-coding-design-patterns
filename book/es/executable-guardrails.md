@@ -1,8 +1,8 @@
 ---
 group: context
 status: draft
-related: [agents-md-memory, give-agent-a-way-to-verify, quality-gates, isolated-parallel-work]
-source_rev: 72373d8e1d00c87a40318652401db283567453d9
+related: [agents-md-memory, give-agent-a-way-to-verify, quality-gates, isolated-parallel-work, risk-zones]
+source_rev: 8b51142dbcf91dd78e3e0b3e5edcaca8b04262d0
 ---
 
 # Límites ejecutables
@@ -174,3 +174,4 @@ Los mecanismos se describen en la documentación de [GitHub Copilot hooks](https
 - [Puertas de calidad](quality-gates.md) comprueban el código que deja el agente, no sus acciones en el entorno.
 - [Trabajo paralelo aislado](isolated-parallel-work.md) usa worktrees cuyos límites se pueden fijar con el sandbox y los permisos.
 - [Memoria hinchada](bloated-agents-md.md) describe la acumulación de prohibiciones que conviene llevar a mecanismos ejecutables.
+- [Zonas de riesgo](risk-zones.md) muestran qué partes del código conviene proteger primero con un bloqueo estricto.
