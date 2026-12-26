@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [one-feature-at-a-time, writer-reviewer, give-agent-a-way-to-verify]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: 081906fcd523508f0728ea831f11e2048e028330
 ---
 
 # Isolated Parallel Work
@@ -103,6 +103,7 @@ If two changes constantly need each other's uncommitted results, do them sequent
 ## Implementation
 
 1. Identify self-contained results. For each task, write down the completion criterion, the ownership scope, and the dependencies.
+
 2. Pin the starting point and create separate branches with worktrees.
 
    ```bash
@@ -112,12 +113,19 @@ If two changes constantly need each other's uncommitted results, do them sequent
    ```
 
    `git worktree list` shows all active directories and branches. Git will not let you accidentally use the same branch in two worktrees unless you force past the protection.
+
 3. Run the project's standard setup in each directory. A command like `make setup` should bring a fresh worktree to a reproducible green state; configuring every instance by hand does not scale.
+
 4. Give the agent the task and the rules for working in its assigned directory. Specify which files it may change and what verified result it must return.
+
 5. Separate the external environment. Assign different ports, container names, test databases, and temporary directories. Secrets are best mounted read-only or replaced with safe local values.
+
 6. Each agent verifies its change inside its branch and creates one meaningful commit. Unfinished state is not passed to neighbors as a dependency.
+
 7. The integrator picks the order based on dependencies. Before merging, each branch pulls in the current target branch, resolves conflicts, and repeats its check.
+
 8. After each merge, run a check of the combined state. Two green branches do not guarantee a green composition.
+
 9. After integration, remove clean worktrees with the standard command.
 
    ```bash

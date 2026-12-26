@@ -2,7 +2,7 @@
 group: project-org
 status: draft
 related: [one-feature-at-a-time, writer-reviewer, give-agent-a-way-to-verify]
-source_rev: 36ee2bf04cbdd601e144e1a907d618883cd462d0
+source_rev: 081906fcd523508f0728ea831f11e2048e028330
 ---
 
 # Trabajo paralelo aislado
@@ -103,6 +103,7 @@ Si dos cambios necesitan constantemente los resultados sin commit del otro, hazl
 ## Implementación
 
 1. Separa resultados autónomos. Para cada tarea, anota el criterio de finalización, el ámbito de responsabilidad y las dependencias.
+
 2. Fija el punto de partida y crea ramas separadas con worktrees.
 
    ```bash
@@ -112,12 +113,19 @@ Si dos cambios necesitan constantemente los resultados sin commit del otro, hazl
    ```
 
    `git worktree list` muestra todos los directorios y ramas activos. Git no deja usar por accidente la misma rama en dos worktrees salvo que se fuerce la omisión de esta protección.
+
 3. Ejecuta en cada directorio la preparación estándar del proyecto. Un comando como `make setup` debe llevar un worktree nuevo a un estado verde reproducible; configurar cada instancia a mano no escala.
+
 4. Entrega al agente la tarea y las reglas de trabajo en el directorio asignado. Indica qué archivos puede cambiar y qué resultado verificado debe devolver.
+
 5. Separa el entorno externo. Asigna puertos, nombres de contenedores, bases de pruebas y directorios temporales distintos. Es mejor montar los secretos como solo lectura o sustituirlos por valores locales seguros.
+
 6. Cada agente verifica su cambio dentro de su rama y crea un único commit con sentido. El estado inacabado no se pasa a las tareas vecinas como dependencia.
+
 7. El integrador elige el orden según las dependencias. Antes de fusionar, cada rama incorpora la rama objetivo actual, resuelve los conflictos y repite su comprobación.
+
 8. Después de cada fusión, ejecuta la comprobación del estado común. Dos ramas verdes no garantizan una composición verde.
+
 9. Tras la integración, elimina los worktrees limpios con el comando estándar.
 
    ```bash
