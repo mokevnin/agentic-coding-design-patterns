@@ -1,8 +1,8 @@
 ---
 group: project-org
 status: draft
-related: [explore-plan-code-commit, writer-reviewer, quality-gates, bounded-retry-escalation]
-source_rev: 72373d8e1d00c87a40318652401db283567453d9
+related: [explore-plan-code-commit, writer-reviewer, quality-gates, bounded-retry-escalation, risk-zones]
+source_rev: 8b51142dbcf91dd78e3e0b3e5edcaca8b04262d0
 ---
 
 # Reviewable Delivery
@@ -117,3 +117,4 @@ The agent attaches the input file, the resulting CSV and a link to the test run 
 
 - [Writer and Reviewer](writer-reviewer.md) helps find defects before a person takes over.
 - [Bounded Retries](bounded-retry-escalation.md) helps stop repetitive fixes.
+- [Risk Zones](risk-zones.md) determine which changes you read in full and where you rely on checks.

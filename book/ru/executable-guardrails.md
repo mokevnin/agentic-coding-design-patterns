@@ -1,7 +1,7 @@
 ---
 group: context
 status: draft
-related: [agents-md-memory, give-agent-a-way-to-verify, quality-gates, isolated-parallel-work]
+related: [agents-md-memory, give-agent-a-way-to-verify, quality-gates, isolated-parallel-work, risk-zones]
 source_rev:
 ---
 
@@ -174,3 +174,4 @@ $ echo $?
 - [Шлюзы качества](quality-gates.md) проверяют код, который агент оставил, а не его действия в окружении.
 - [Изолированная параллельная работа](isolated-parallel-work.md) использует worktree, границы которых можно закрепить песочницей и правами.
 - [Раздутая память](bloated-agents-md.md) описывает накопление запретов, которые полезнее перенести в исполняемые механизмы.
+- [Зоны риска](risk-zones.md) показывают, какие участки кода закрывать жёстким запретом в первую очередь.

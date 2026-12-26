@@ -55,6 +55,7 @@
 * [Reproducible Agent Bootstrap](reproducible-agent-bootstrap.md)
 * [Isolated Parallel Work](isolated-parallel-work.md)
 * [Refactoring](refactoring.md)
+* [Risk Zones](risk-zones.md)
 * [Reviewable Delivery](reviewable-agent-delivery.md)
 * [Bounded Retries](bounded-retry-escalation.md)
 * [Scheduled Maintenance](scheduled-maintenance.md)

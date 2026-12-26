@@ -1,8 +1,8 @@
 ---
 group: project-org
 status: draft
-related: [explore-plan-code-commit, writer-reviewer, quality-gates, bounded-retry-escalation]
-source_rev: 72373d8e1d00c87a40318652401db283567453d9
+related: [explore-plan-code-commit, writer-reviewer, quality-gates, bounded-retry-escalation, risk-zones]
+source_rev: 8b51142dbcf91dd78e3e0b3e5edcaca8b04262d0
 ---
 
 # Entrega para revisión
@@ -117,3 +117,4 @@ El agente adjunta la entrada, el CSV resultante y el enlace a la ejecución de l
 
 - [Escritor y revisor](writer-reviewer.md) ayuda a detectar fallos antes de pasar el trabajo a una persona.
 - [Intentos acotados](bounded-retry-escalation.md) ayuda a detener correcciones repetitivas.
+- [Zonas de riesgo](risk-zones.md) determinan qué cambios lees por completo y dónde te apoyas en las comprobaciones.

@@ -1,5 +1,5 @@
 ---
-source_rev: c9d53200df921e91f61fbad600875aa5052b9adf
+source_rev: 8b51142dbcf91dd78e3e0b3e5edcaca8b04262d0
 ---
 
 # How to read this book
@@ -44,6 +44,7 @@ Find a situation in the table that resembles yours and start with the pattern in
 | The work is too large or keeps spreading | [One Feature at a Time](one-feature-at-a-time.md) and [Tracer-Bullet Tickets](tracer-bullet-tickets.md) | Small pieces, each of which the agent verifies as a whole | More small pieces and links between them to keep track of |
 | Work must continue in a new session | [Progress Journal](progress-file.md) or [Session Handoff](handoff.md) | The new session starts where the previous one stopped | An outdated document will confuse the new session |
 | It's unclear whether an idea will work in practice | [Throwaway Prototype](prototype-to-answer.md) | An answer to a specific design question | The prototype has to be thrown away |
+| There are more changes than you can read | [Risk Zones](risk-zones.md) | You read code carefully where an error would be costly and rely on checks elsewhere | The zone map needs revisiting along with the code |
 
 Some patterns solve similar problems, but at different moments of the work. For example, the agent updates the progress journal as the work goes on. Before switching sessions, you ask the agent to prepare a handoff document. The new session can read both documents and learn what has already been done and which step to continue from.
 

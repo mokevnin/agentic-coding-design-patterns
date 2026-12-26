@@ -1,7 +1,7 @@
 ---
 kind: anti-pattern
 status: draft
-related: [prototype-to-answer, spec-driven-development, premature-success]
+related: [prototype-to-answer, spec-driven-development, premature-success, risk-zones]
 source_rev:
 ---
 
@@ -80,3 +80,4 @@ quadrantChart
 - [Спеко-ориентированная разработка](spec-driven-development.md) сохраняет требования для проверки реализации.
 - [Преждевременный успех](premature-success.md) описывает объявление готовности без сквозной проверки.
 - [Уан-шот](one-shotting.md) описывает ожидание готового продукта после одного прохода.
+- [Зоны риска](risk-zones.md) помогают выбрать глубину проверки отдельно для каждой части рабочего проекта.
