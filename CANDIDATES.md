@@ -101,6 +101,7 @@ article per framework.
 | approved-scenario-fixtures | candidate | Use a reviewed test runner and domain-readable fixtures containing inputs and expected outputs, so a developer reviews behavior changes rather than masses of generated assertion code. Complements TDD with a concrete human review surface. Expectations require independent approval; blindly updating snapshots invalidates the check. | [acp-scenarios] |
 | held-out-acceptance-scenarios | candidate | Maintain separate acceptance scenarios outside the implementing agent's editable and fully visible context, while keeping requirements explicit, to check generalization beyond its working tests. Unlike `writer-reviewer`, independence comes from the acceptance evidence; unlike workflow evals, the subject is the delivered application. Inspired by StrongDM's holdout analogy; exact access boundaries are our proposed adaptation. | [sdm-factory] |
 | mutation-guided-test-hardening | candidate | Deliberately mutate production code and use surviving mutations to direct the agent toward missing or weak assertions. Unlike TDD, this challenges the tests' detection power after they exist. Neither a mutation score nor killing every mutant proves adequate requirements coverage. | [mf-sensors], [addy-quality], [addy-review] |
+| executable-invariants | candidate | State the rules of the code as checks that run (preconditions, postconditions, invariants, properties) and exercise them with many generated inputs or the existing suite. Unlike `mutation-guided-test-hardening`, which measures whether tests notice a fault, this looks for faults the examples never reach. An invariant that only repeats the implementation proves nothing. | [turso-specs], [turso-simulator] |
 | actionable-diagnostics | rejected | Merged into `quality-gates` (author decision 2026-11-21): Repair guidance is already part of the review-comment subsection and the billing diagnostic example. | [mf-sensors], [bc-pragmatic] |
 | hindsight-rewrite | rejected | Merged into `reflection` (author decision 2026-11-21): A replacement implementation is a bounded variant with the original preserved and shared checks. | [bc-prompting] |
 
@@ -165,6 +166,13 @@ an agent.
 | structure-vs-autonomy | Design axis: successful agentic software sits between a rigid DAG and full autonomy. Meta-principle, could inform task-setting. | [llamaindex] |
 
 ## Sources
+
+### Reader discussion, 2026-12-27
+
+Cases from Turso, described by a reader in [issue 15](https://github.com/mokevnin/agentic-coding-design-patterns/issues/15).
+
+- `[turso-specs]` — Turso, [Check documented invariants with anodized specs](https://github.com/tursodatabase/turso/pull/13879).
+- `[turso-simulator]` — Turso, [Concurrent simulator](https://github.com/tursodatabase/turso/tree/main/testing/concurrent-simulator).
 
 ### Addy Osmani articles, 2026-12-26
 
