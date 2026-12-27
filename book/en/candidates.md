@@ -19,6 +19,7 @@ Russian, English, and Spanish are welcome; participation requires a GitHub accou
 | Approved scenarios — review readable inputs and expected results instead of many test functions. | `approved-scenario-fixtures` | [Discuss / vote](https://github.com/mokevnin/agentic-coding-design-patterns/issues/13) |
 | Independent acceptance — check the result with scenarios the implementing agent cannot reshape to fit its code. | `held-out-acceptance-scenarios` | [Discuss / vote](https://github.com/mokevnin/agentic-coding-design-patterns/issues/14) |
 | Mutation-guided test hardening — find faults that tests miss and strengthen their assertions. | `mutation-guided-test-hardening` | [Discuss / vote](https://github.com/mokevnin/agentic-coding-design-patterns/issues/15) |
+| Executable invariants — write the rules of the code as checks and run them against many generated inputs. | `executable-invariants` | [Discuss / vote](https://github.com/mokevnin/agentic-coding-design-patterns/issues/58) |
 | Recovery points — preserve verified states so failed attempts can be undone in bounded steps. | `verified-recovery-points` | [Discuss / vote](https://github.com/mokevnin/agentic-coding-design-patterns/issues/19) |
 | Guided manual procedure — have the agent prepare an interactive procedure for human actions and collect their results. | `guided-manual-procedure` | Discussion not opened yet |
 | Task flow for agents — set up the queue, the checks and the point where a human decides. | `software-factory` | Discussion not opened yet |
