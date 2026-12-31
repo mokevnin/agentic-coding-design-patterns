@@ -6,8 +6,8 @@ The book is built from Markdown with [Astro Starlight](https://starlight.astro.b
 
 0. Check [CANDIDATES.md](CANDIDATES.md) first. New ideas start there as a `candidate` row; adding a chapter means moving the idea to `accepted`. Rejected ideas stay documented so we don't reconsider them by accident.
 1. Pick a kebab-case `slug` (e.g. `chain-of-thought`). It becomes the file name in every locale and the key under `book/assets/`.
-2. Create the chapter in the canonical locale: copy [`templates/ru/pattern.md`](templates/ru/pattern.md) to `book/ru/<slug>.md` and fill it in. Do not change the section headings — they are the same across all chapters of that language.
-3. Add a link in `book/ru/SUMMARY.md` under the right group heading (line order = order in the book).
+2. Create the chapter in the language you prefer (`ru`, `en` or `es`): copy `templates/<locale>/pattern.md` to `book/<locale>/<slug>.md` and fill it in. Do not change the section headings — they are the same across all chapters of that language.
+3. Add a link in `book/<locale>/SUMMARY.md` under the right group heading (line order = order in the book).
 4. Draw diagrams as ```` ```mermaid ```` fences right in the chapter — they are drawn in the reader's browser and translated together with the surrounding text. `mise run check` catches a syntax error; look at the picture itself in `mise run serve`. Use the shared `accent` / `warn` / `muted` classes (`node:::accent`) so every diagram in the book shares one palette; the theme lives in `src/book/mermaid.light.json`, and its dark-mode counterpart in `src/book/mermaid.dark.json`.
 5. Anything that is genuinely a file — images, sample code — goes in `book/assets/<slug>/` and is referenced with a relative path `../assets/<slug>/...`.
 6. Preview with `mise run serve`.
@@ -18,8 +18,8 @@ The book has no margin notes or comment threads: an addition becomes part of the
 
 1. Decide where it belongs. A new step, variant, consequence, or pitfall of the same technique goes into the matching template section of that chapter (`Implementation`, `Consequences and trade-offs`, `Anti-patterns and common mistakes`, and so on). If the idea works on its own and is useful outside this pattern, it is a candidate for a separate chapter — add it to [CANDIDATES.md](CANDIDATES.md) and link it from `Related patterns` instead.
 2. For anything larger than a wording fix, open an issue first and describe the addition and the experience behind it, so the placement can be agreed before you write.
-3. Edit `book/ru/<slug>.md` first. Keep the template headings; extend a section rather than adding a new one.
-4. Update `book/en/` and `book/es/` in the same PR if you can; otherwise say so in the PR and the maintainer will translate. Refresh `source_rev` in every translation you touch.
+3. Edit `book/<locale>/<slug>.md` in the language you prefer. Keep the template headings; extend a section rather than adding a new one.
+4. Update the other two languages in the same PR if you can; otherwise say so in the PR and the maintainer will translate. Refresh `source_rev` in every translation you touch.
 
 Anti-patterns go into the separate "Anti-patterns" chapter and use `templates/<locale>/anti-pattern.md`.
 
@@ -36,20 +36,20 @@ The site takes the title from the first `#` and navigation from `SUMMARY.md`. A 
 group: task-setting      # area (mirrors the heading in SUMMARY.md)
 status: draft            # draft | review | translated | done
 related: [some-slug]
-source_rev:              # for NON-canonical locales only (see below)
+source_rev:              # for translations only (see below)
 ---
 ```
 
 ## Translation
 
-- The canonical locale is `ru`. A pattern is written in Russian first.
+- The three editions are equal: a chapter can be written in any of `ru`, `en` and `es` first, then translated to the others.
 
-- To translate, copy `book/ru/<slug>.md` to `book/<locale>/<slug>.md`, translate the text, and add a link to `book/<locale>/SUMMARY.md` in the same group. Use the matching template under `templates/<locale>/` for the localized headings.
+- To translate, copy `book/<source>/<slug>.md` to `book/<locale>/<slug>.md`, translate the text, and add a link to `book/<locale>/SUMMARY.md` in the same group. Use the matching template under `templates/<locale>/` for the localized headings.
 
-- In the translation's front matter set `source_rev` — the git SHA of the ru chapter at the time of translating, so staleness can be tracked:
+- In the translation's front matter set `source_rev` — the git SHA of the chapter you translated from, at the time of translating, so staleness can be tracked:
 
   ```sh
-  git log -1 --format=%H -- book/ru/<slug>.md
+  git log -1 --format=%H -- book/<source>/<slug>.md
   ```
 
 ## Conventions
