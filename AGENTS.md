@@ -78,6 +78,6 @@ Operating guide for agents (and humans) working in this repository.
 - A new chapter ships in `ru`, `en` and `es` in the same pass, each with its `SUMMARY.md` entry.
 - Patterns are flat files `book/<locale>/<slug>.md`; grouping lives only in `book/<locale>/SUMMARY.md`.
 - Shared binary assets in `book/assets/<slug>/`, referenced via `../assets/<slug>/...`. Diagrams are not assets — see above.
-- Canonical locale is `ru`: write a pattern in Russian first, then translate.
+- No locale is canonical: write a pattern in any of `ru`, `en` and `es`, then translate it to the others.
 - New pattern ideas are tracked in [CANDIDATES.md](CANDIDATES.md) — check it before writing a chapter, and record accepted/rejected there.
 - See [CONTRIBUTING.md](CONTRIBUTING.md) for the full authoring workflow.
