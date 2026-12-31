@@ -157,6 +157,7 @@ The clarification preserves access for corporate students whose enrollments are 
 - **Domain-Driven Design** by Eric Evans introduces the ubiquitous language and bounded contexts on which this pattern builds.
 - **The ADR convention** by Michael Nygard and tools like adr-tools help preserve the reasons for architectural decisions.
 - **Kiro** attaches product context through the product.md steering file.
+- **ClickHouse Loom** exports a team's vocabulary as a file that is reviewed in Git and shared by the agents connected to it.
 
 ## Related patterns
 
